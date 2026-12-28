@@ -1,6 +1,11 @@
 # Journal des versions
 
-## 0.5.2
+## 0.5.3
+- Musiques réorchestrées pour un grand orchestre : mêmes mélodies, jusqu'à trente pistes par morceau, des cordes aux timbales, dans une même salle de concert
+- Chaque morceau progresse, du plus intime au plus ample, et dure plus longtemps ; les aigus sont adoucis et la guitare saturée a disparu des combats
+- Corrigé : impossible de remonter dans les listes d'Objets, Équipe, Quêtes, Bestiaire et Aide
+- Navigation : gauche sort d'un sous-menu et droite y entre, y compris en combat et en boutique ; la molette fait défiler les listes ; une touche maintenue s'arrête au bout
+- Confirmation avant de remplacer une autre sauvegarde
 - Corrigé : personnages superposés ou présents trop tôt quand un dialogue commence dès l'arrivée dans un lieu (Luigi avait quatre bras !)
 
 ## 0.5.1

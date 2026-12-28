@@ -87,7 +87,7 @@ cmake --build build
 ./build/fabrique zones data ma_foret
 ```
 
-L'outil trace les chemins, les escaliers, les échelles et les ponts, puis vérifie que tout est accessible. `fabrique verif data` contrôle toutes les zones. Il refait aussi le reste : `modeles`, `textures`, `decor`, `objets`, `sons`. Les musiques viennent de `tools/fabrique/musique.py`.
+L'outil trace les chemins, les escaliers, les échelles et les ponts, puis vérifie que tout est accessible. `fabrique verif data` contrôle toutes les zones. Il refait aussi le reste : `modeles`, `textures`, `decor`, `objets`, `sons`. Les musiques viennent de `tools/fabrique/musique.py` : les mélodies et accords sont dans `partitions.json`, l'orchestration de chaque passage dans `ORCH`. Il faut fluidsynth, ffmpeg, et les modules Python mido, numpy et scipy.
 
 - `graine` : un nombre au hasard ; le changer donne un autre tracé.
 - `biome` : campagne, foret, collines, marais, chateau, grotte, clairiere, mars, marsville, serre, glace, cristal, ruines, volcan, ruche, chineville, bambou, riziere, fleuve, lanternes, montagne, neige, muraille, racines, relique, labo, marsnuit, hangar, station, jardin, temple, nevadaville, sel, fantome, canyon, mine, nuit, base, memoire, vide, tour.
