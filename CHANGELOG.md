@@ -1,5 +1,8 @@
 # Journal des versions
 
+## 0.5.1
+- Générique : un jeu de Luigi LAPLACE, scénario de Justine Francart, studio RezoPC
+
 ## 0.5.0
 - Nouvelle histoire complète : cinq actes, quarante chapitres et des quêtes secondaires, de Valclair à la forteresse de Crados
 - Deux nouveaux héros jouables : Timéo, épée courte et bouclier, et Aurora, la cousine d'Effy, avec son bâton de cristal

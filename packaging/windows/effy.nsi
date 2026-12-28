@@ -17,7 +17,7 @@ VIProductVersion "${VERSION}.0"
 VIAddVersionKey /LANG=1036 "ProductName" "Effy's Adventure"
 VIAddVersionKey /LANG=1036 "FileDescription" "Installation d'Effy's Adventure"
 VIAddVersionKey /LANG=1036 "FileVersion" "${VERSION}"
-VIAddVersionKey /LANG=1036 "LegalCopyright" "Luigi Laplace, GPL-3.0"
+VIAddVersionKey /LANG=1036 "LegalCopyright" "Luigi LAPLACE, GPL-3.0"
 !define MUI_ICON "${SRC}\packaging\windows\effy.ico"
 !define MUI_UNICON "${SRC}\packaging\windows\effy.ico"
 !define MUI_FINISHPAGE_RUN
@@ -94,7 +94,7 @@ Section
   ${EndIf}
   WriteRegStr HKLM "${KEY}" "DisplayName" "Effy's Adventure"
   WriteRegStr HKLM "${KEY}" "DisplayVersion" "${VERSION}"
-  WriteRegStr HKLM "${KEY}" "Publisher" "Luigi Laplace"
+  WriteRegStr HKLM "${KEY}" "Publisher" "RezoPC"
   WriteRegStr HKLM "${KEY}" "DisplayIcon" "$INSTDIR\effys-adventure.exe"
   WriteRegStr HKLM "${KEY}" "InstallLocation" "$INSTDIR"
   WriteRegStr HKLM "${KEY}" "UninstallString" '"$INSTDIR\desinstaller.exe"'

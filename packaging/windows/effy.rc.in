@@ -10,8 +10,8 @@ BEGIN
   BEGIN
    VALUE "FileDescription", "Effy's Adventure"
    VALUE "ProductName", "Effy's Adventure"
-   VALUE "CompanyName", "Luigi Laplace"
-   VALUE "LegalCopyright", "Luigi Laplace, GPL-3.0"
+   VALUE "CompanyName", "RezoPC"
+   VALUE "LegalCopyright", "Luigi LAPLACE, GPL-3.0"
   END
  END
  BLOCK "VarFileInfo"

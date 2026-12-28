@@ -1,6 +1,6 @@
 <p align="center"><img src="docs/icone.png" width="180" alt="Effy's Adventure"></p>
 <h1 align="center">Effy's Adventure</h1>
-<p align="center"><b>Une petite fille, une épée, et tout l'univers à sauver.</b><br>Jeu de rôle 3D libre pour Windows et Linux — un jeu de <b>Luigi Laplace</b>, pour Effy</p>
+<p align="center"><b>Une petite fille, une épée, et tout l'univers à sauver.</b><br>Jeu de rôle 3D libre pour Windows et Linux — un jeu de <b>Luigi LAPLACE</b>, pour Effy<br>Scénario : <b>Justine Francart</b> — Studio <b>RezoPC</b></p>
 <p align="center"><a href="../../releases/latest"><b>Télécharger le jeu</b></a> · <a href="README.en.md">English</a></p>
 
 ![Écran-titre](docs/captures/titre.jpg)
@@ -75,6 +75,6 @@ Les dialogues et les zones sont de simples fichiers texte. Les modèles (GLB), t
 
 ## Crédits
 
-Idée et personnages : **Luigi Laplace**. Scénario : sa compagne. D'après et pour **Effy**.
+Un jeu de **Luigi LAPLACE**. Scénario : **Justine Francart**. Studio : **RezoPC**. D'après et pour **Effy**.
 Programmation, modèles, musiques et décors réalisés avec Claude. Instruments : banque de sons FluidR3.
 Licence [GPL-3.0](LICENSE). Composants tiers : [THIRD_PARTY.md](THIRD_PARTY.md).

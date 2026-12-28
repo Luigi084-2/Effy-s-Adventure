@@ -1,5 +1,5 @@
 # Dialogues et scènes. « qui: texte » pour parler, « > commande » pour agir. Voir docs/CREER.md.
-# Scénario original : la famille d'Effy.
+# Scénario : Justine Francart.
 
 # ============================== ACTE I : LES MYSTÈRES DU VILLAGE ==============================
 @reveil

@@ -1,6 +1,6 @@
 <p align="center"><img src="docs/icone.png" width="180" alt="Effy's Adventure"></p>
 <h1 align="center">Effy's Adventure</h1>
-<p align="center"><b>A little girl, a sword, and a whole universe to save.</b><br>A free 3D role-playing game for Windows and Linux, by <b>Luigi Laplace</b>, for Effy</p>
+<p align="center"><b>A little girl, a sword, and a whole universe to save.</b><br>A free 3D role-playing game for Windows and Linux, by <b>Luigi LAPLACE</b>, for Effy</p>
 <p align="center"><a href="../../releases/latest"><b>Download</b></a> · <a href="README.md">Français</a></p>
 
 ![Title screen](docs/captures/titre.jpg)
@@ -32,4 +32,4 @@ The game's text is currently in French. Dialogue and areas are plain text files;
 
 Build: `cmake -S . -B build -DCMAKE_BUILD_TYPE=Release && cmake --build build`
 
-Idea and characters: **Luigi Laplace**. Story: his partner. Programming, models, music and scenery made with Claude. Instruments: FluidR3 soundfont. Licence: [GPL-3.0](LICENSE).
+A game by **Luigi LAPLACE**. Story: **Justine Francart**. Studio: **RezoPC**. Programming, models, music and scenery made with Claude. Instruments: FluidR3 soundfont. Licence: [GPL-3.0](LICENSE).
