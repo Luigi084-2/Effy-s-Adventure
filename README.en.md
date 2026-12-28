@@ -5,13 +5,15 @@
 
 ![Title screen](docs/captures/titre.jpg)
 
-One morning, Effy's computer receives a message from Mars: Crados, a giant gorilla, wants to put out every star. Effy takes down her great-grandmother's sword and sets off with Belle the cat, Maurice the alien, Vicky the terrier and Fox the fox.
+One morning, Effy's computer receives a message from Mars: Crados, a giant gorilla, wants to put out every star. Effy takes down her great-grandmother's sword and sets off with Belle the cat, Maurice the alien, Vicky the terrier, Fox the fox, her friend Timéo and her cousin Aurora.
 
-- Four regions (countryside, Mars, China, Nevada), 40 areas and a 50-floor tower
+- A full story in five acts and forty chapters, with side quests and optional conversations: more than twenty hours
+- Seven heroes, each with their own weapons, techniques and special attack
+- Five regions (countryside, Mars, China, Nevada, Crados' fortress), 57 areas and a 50-floor tower
 - Stairs, ladders, rope bridges, terraces and ravines to explore
 - Turn-based battles with time gauges; enemies are visible on the map
 - Round minimap, and a full level map in the menu
-- Every companion's weapon, claws or fangs can be upgraded five times at the forge
+- Every companion's weapon can be upgraded five times at the forge
 - Magic spheres for every party member, growing with you; levels up to 99
 - Help cards the first time you meet an item, a weapon or a sphere
 - Vulkan renderer with OpenGL 3.3 fallback, from integrated graphics to high-end cards
@@ -25,8 +27,9 @@ The game's text is currently in French. Dialogue and areas are plain text files;
 |---|---|
 | ![Village](docs/captures/famille.jpg) | ![Ladder](docs/captures/echelle.jpg) |
 | ![Level map](docs/captures/carte.jpg) | ![Forge](docs/captures/forge.jpg) |
+| ![Shop](docs/captures/kiosque.jpg) | ![Barracks](docs/captures/casernes.jpg) |
 | ![Great Wall](docs/captures/escalier.jpg) | ![Battle](docs/captures/combat.jpg) |
 
 Build: `cmake -S . -B build -DCMAKE_BUILD_TYPE=Release && cmake --build build`
 
-Idea, story and characters: **Luigi Laplace**. Programming, models, music and scenery made with Claude. Instruments: FluidR3 soundfont. Licence: [GPL-3.0](LICENSE).
+Idea and characters: **Luigi Laplace**. Story: his partner. Programming, models, music and scenery made with Claude. Instruments: FluidR3 soundfont. Licence: [GPL-3.0](LICENSE).

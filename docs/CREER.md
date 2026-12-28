@@ -52,8 +52,15 @@ wen|Voix lointaine: Le nom affiché peut être changé après la barre.
 | `noir`, `blanc`, `clair`, `tremble` | Effets d'écran |
 | `anim qui victoire` | Animation : `victoire`, `magie`, `coup` |
 | `scene nom` | Passe à une autre scène |
+| `acte Acte I \| Titre`, `chapitre 3 Titre` | Affiche un grand carton de titre |
+| `evolue` | Fait passer l'épée d'Effy à sa forme suivante |
+| `quitte personnage` | Retire un héros de l'équipe |
+| `cache id` | Fait disparaître un personnage ou un objet |
+| `stop` | Termine la scène |
 
-Conditions : `drapeau`, `!drapeau`, `tue:zonzonne>=10`, `objet:the>=3`, `niveau>=20`, `sous>=500`, `tour>=50`. Plusieurs conditions sur la même ligne doivent toutes être vraies.
+Scènes appelées toutes seules : `feu:01_nom` au repos près d'un cristal, et `apres_combat:mars` (ou une autre région) après certains combats. Leur première ligne peut être `> quand condition`.
+
+Conditions : `equipe:timeo`, `drapeau`, `!drapeau`, `tue:zonzonne>=10`, `objet:the>=3`, `niveau>=20`, `sous>=500`, `tour>=50`. Plusieurs conditions sur la même ligne doivent toutes être vraies.
 
 ## `data/zones.txt` : lieux
 
@@ -83,10 +90,13 @@ cmake --build build
 L'outil trace les chemins, les escaliers, les échelles et les ponts, puis vérifie que tout est accessible. `fabrique verif data` contrôle toutes les zones. Il refait aussi le reste : `modeles`, `textures`, `decor`, `objets`, `sons`. Les musiques viennent de `tools/fabrique/musique.py`.
 
 - `graine` : un nombre au hasard ; le changer donne un autre tracé.
-- `biome` : campagne, foret, collines, marais, chateau, grotte, clairiere, mars, marsville, serre, glace, cristal, ruines, volcan, ruche, chineville, bambou, riziere, fleuve, lanternes, montagne, neige, muraille, jardin, temple, nevadaville, sel, fantome, canyon, mine, nuit, base, memoire, vide, tour.
+- `biome` : campagne, foret, collines, marais, chateau, grotte, clairiere, mars, marsville, serre, glace, cristal, ruines, volcan, ruche, chineville, bambou, riziere, fleuve, lanternes, montagne, neige, muraille, racines, relique, labo, marsnuit, hangar, station, jardin, temple, nevadaville, sel, fantome, canyon, mine, nuit, base, memoire, vide, tour.
 - `pnj id modele endroit angle scene Nom affiché si condition`
+- Modèles des personnages : `pnj:a` à `pnj:o`, `alien:1`, un héros, `bete:chat` (panda, coyote, blaireau, écureuil sans accent), ou un décor à examiner comme `objet:levier`.
 - `declencheur endroit rayon scene si condition`
 - `endroit` : `x,z`, `p:0.5` (au milieu du chemin), `b:0` (bout d'une branche) ou `fin`.
+
+Un habitant dont la scène commence par `boutique_` reçoit un kiosque SHOP dans les villages : il se tient derrière le comptoir, tourné selon son angle.
 
 Une `boutique` sans aucun article devient une forge : on n'y fait qu'améliorer ses armes.
 

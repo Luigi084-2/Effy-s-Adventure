@@ -1,100 +1,206 @@
 # Dialogues et scènes. « qui: texte » pour parler, « > commande » pour agir. Voir docs/CREER.md.
+# Scénario original : la famille d'Effy.
 
-# ============================== TERRE ==============================
+# ============================== ACTE I : LES MYSTÈRES DU VILLAGE ==============================
 @reveil
+> si fin_histoire !epilogue_vu
+> scene fin_chambre
+> fin
 > si !reveil
 > drapeau reveil
-> attendre 0.8
-*: Un matin de printemps, au bout du chemin de Valclair…
-effy: Mmmh… Encore cinq minutes, Belle. J'étais en train de sauver l'univers.
+> attendre 0.6
+> acte Acte I | Les mystères du village
+> chapitre 1 Un message pas comme les autres
+*: Un matin de printemps, dans la maison d'Élodie. Effy est tranquillement dans sa chambre, avec Belle.
+effy: Encore une minute, Belle. Je finis ma partie.
 belle: Miaou.
-effy: Oui, d'accord. L'univers, et ton petit déjeuner.
+effy: Oui, tes croquettes aussi. Dans une minute.
 > son pc
 *: Bip. Bip-bip. BIIIP.
-effy: Tiens ? Je n'avais pas éteint mon ordinateur hier soir ?
-> objectif Regarde ce que raconte l'ordinateur, sur le bureau.
+effy: Tiens ? Un message ?
+> objectif Regarde le message sur l'ordinateur, sur le bureau.
 > fin
 
 @belle_dort
-belle: Rrrrr… Miaou.
+> si cadeau
+belle: Quoi encore ? Ah oui. L'univers. J'arrive.
+> sinon
+belle: Miaou.
 effy: Tu as entendu, toi aussi ? Ça vient de l'ordinateur.
+> fin
 
 @ordinateur
 > son pc
-effy: « Message en provenance de… Mars » ? C'est une blague de Timéo, ça !
-maurice|Voix grésillante: Allô ? Allô la Terre ? Est-ce que ce machin est branché ? Je vois un nez. Un très joli nez.
+*: EXPÉDITEUR INCONNU — MESSAGE D'URGENCE INTERGALACTIQUE.
+effy: « Urgence intergalactique »… C'est sûrement encore une blague de Timéo.
+> anim effy magie
+*: Effy ouvre le message. L'écran s'allume d'un coup, et un petit hologramme vert se met à flotter au-dessus du clavier.
+maurice|Hologramme(joie): Allô ? ALLÔ ? Ça marche ? Quelqu'un a ouvert ? Quelqu'un a OUVERT !
 effy(peur): Aaah ! Il y a un monsieur vert dans mon ordinateur !
-maurice|Voix grésillante(joie): Je m'appelle Maurice ! Je t'écris depuis Mars. Enfin, je te parle. Enfin, je panique, surtout.
-maurice|Voix grésillante: Un gorille. Très grand. Très méchant. Il s'appelle Crados, et il veut éteindre les étoiles. Toutes les étoiles.
-effy: Un gorille qui éteint les étoiles… Et pourquoi tu m'appelles, moi ?
-maurice|Voix grésillante: J'ai envoyé le message à huit milliards de personnes. Tu es la seule qui a répondu.
-> tremble
-maurice|Voix grésillante: Oh non, il coupe la ligne ! Écoute : un vaisseau est tombé près de chez toi. Viens me rejoindre ! Et prends ce cadeau, il traduit toutes les lang— bzzzt !
+maurice: Je m'appelle Maurice. Je viens de Mars. J'ai envoyé un message de détresse à huit milliards de personnes sur la Terre. Tu es la seule à l'avoir ouvert.
+effy: Huit milliards ? Et les autres ?
+maurice: Ils ont cru que c'était de la publicité.
+effy: Tu ressembles drôlement à ma peluche. Celle que papa m'a achetée au magasin de meubles.
+maurice: Je n'ai jamais été dans un magasin de meubles. Enfin… pas volontairement. Mais écoute-moi, c'est très grave !
+> musique grotte
+maurice: Un gorille maléfique, Crados, a construit une machine capable d'aspirer la lumière des étoiles. Toutes les étoiles. Il veut plonger l'univers dans le noir et en devenir le maître.
+effy: Toutes les étoiles ? Même le Soleil ?
+maurice: Surtout le Soleil. Il dit qu'il lui fait mal aux yeux. Effy, il faut que tu viennes sur Mars. J'ai besoin d'aide.
+effy: Moi ? Mais je suis une petite fille.
+maurice: Tu es la petite fille qui a ouvert le message. C'est déjà beaucoup.
+maurice: Oh ! Attends, Effy ! J'allais oublier ! J'ai quelque chose pour toi !
 > son glace
+> anim effy magie
+*: L'hologramme se met à briller. Une petite lumière verte traverse l'écran et enveloppe Effy, tout doucement, comme une couverture.
+effy: Ça chatouille ! Qu'est-ce que c'est ?
+maurice: Un pouvoir très spécial. Mais je ne te dirai pas lequel.
+effy: Oh, allez !
+maurice(joie): Tu le découvriras bien assez tôt !
+> son pc
+*: L'hologramme disparaît. La chambre redevient silencieuse.
 > attendre 0.6
-belle: … Il aurait pu nous dire où, exactement. « Près de chez toi », c'est vague.
-effy(peur): Belle ?! Tu… tu parles ?!
-belle: Je parle depuis toujours. C'est toi qui viens d'apprendre à écouter. Et sache que ces croquettes au saumon sont une honte.
-effy(joie): C'est le plus beau jour de ma vie !
-belle: Un gorille veut éteindre les étoiles, et c'est le plus beau jour de ta vie. Bon. Je viens avec toi, sinon tu vas oublier de manger.
+> musique zone
+> chapitre 2 Le cadeau mystérieux
+*: Effy reste devant son ordinateur, la bouche ouverte. Derrière elle, Belle se redresse et s'étire.
+belle: Bon, c'est pas tout ça, mais ça fait un moment que j'attends mes croquettes !
+effy(peur): QUOI ?!
+belle: Bah quoi ? Tu as perdu l'habitude de m'entendre ou quoi ?
+effy: Attends… tu comprends tout ce que je dis depuis toujours ?
+belle: Absolument ! Et je peux même te dire que tu parles parfois toute seule. Mais rassure-toi, je ne juge pas. Enfin… pas trop.
+effy(joie): Le cadeau de Maurice ! Je comprends le langage des animaux !
+belle: Formidable. Alors comprends ceci : cro-quettes.
+effy: Belle, il faut qu'on aille sur Mars. Un gorille veut éteindre toutes les étoiles de l'univers.
+belle: Sur Mars. À pied, j'imagine ?
+effy: On trouvera. S'il te plaît, viens avec moi !
+belle: Je te préviens : je ne cours pas après les souris extraterrestres, je ne dors pas dans une boîte en métal et je veux des croquettes pendant le voyage !
+effy(joie): Promis !
 > rejoint belle
-> drapeau ordinateur
-effy: L'épée de Mamy Jeannine ! Elle est accrochée au mur depuis toujours. Je crois qu'elle ne m'en voudra pas.
-*: Effy a pris l'épée de Mamy Jeannine, son arrière-grand-mère. Elle est rouillée, mais elle est à elle.
-> objectif Sors de la maison et demande au village si quelqu'un a vu tomber un vaisseau.
+> drapeau ordinateur cadeau
+> objectif Sors de la maison et va voir ta famille, au village.
+
+@bloque:chambre
+effy: Pas tout de suite ! L'ordinateur fait un bruit bizarre.
+
+@bloque:valclair
+belle: Tu comptes sauver l'univers les mains vides ? Va voir ton papa, chez lui. Il a toujours des trucs qui traînent.
 
 @arrivee_valclair
+> si retour_terre !retour_vu
+> scene retour_valclair
+> sinon
 > si !valclair_vu
 > drapeau valclair_vu
-belle: Tout le village est dehors. Quelqu'un a forcément vu quelque chose tomber du ciel.
-effy: Papou ! Il ne dort jamais, il regarde les étoiles toute la nuit.
+> chapitre 3 Le village et ses habitants
+effy: Bon. Avant de partir sur Mars, il faut prévenir tout le monde. Et trouver de quoi se défendre.
+belle: Et des provisions. J'insiste sur les provisions.
+> objectif Parle à ta famille, puis va voir Luigi, ton papa, dans sa maison.
+> fin
 > fin
 
 @maman
-> si fin_du_jeu
-maman(joie): Te voilà, ma grande aventurière ! Il y a du gâteau. Et un bol de lait pour le gorille.
+> si fin_histoire
+maman(joie): Ma gardienne des étoiles ! Tu as quand même oublié de ranger ta chambre.
 > soin
 > sinon
-> si ordinateur !maman_vue
+> si !maman_vue
 > drapeau maman_vue
-maman: Effy ? Où vas-tu avec cette épée ?
-effy: Sauver l'univers. Je rentre pour le goûter !
-maman: Avec ton pull bien fermé, alors. Et tu ne parles pas aux inconnus.
+maman: Effy ? Tu pars en promenade ?
+effy: Oui, maman. Assez loin, en fait. Il y a un gorille qui…
+maman: Un gorille. Bien sûr. Tu mets ton pull, tu restes près du chemin, et tu ne parles pas aux inconnus.
 belle: Et les extraterrestres, ça compte ?
-maman: … Effy, le chat vient de miauler d'une drôle de façon. Tiens, prends ça, on ne sait jamais.
+maman: Tiens, Belle est bavarde, aujourd'hui. Prends ça, ma puce. Et s'il t'arrive quoi que ce soit, tu rentres. D'accord ?
+effy: D'accord. Je t'aime, maman.
 > donne sante 3
 > donne pouvoir 1
+> sinon
+> si retour_terre
+maman: Sur Mars ! Ma fille est allée sur Mars, et elle n'a même pas pris d'écharpe !
+> soin
+*: Un câlin, un bol de soupe, et toute l'équipe est en pleine forme.
 > sinon
 maman: Tu as encore de la confiture sur la joue. Viens là, que je te requinque.
 > soin
 *: Toute l'équipe est en pleine forme !
 > fin
 > fin
+> fin
+
+@porte_luigi
+> si !epee
+*: « Maison de Luigi. Attention à la marche. Et au moteur dans l'entrée. »
+> aller maisonluigi
+> sinon
+*: « Maison de Luigi. Attention à la marche. Et au moteur dans l'entrée. »
+> choix Rester dehors | Entrer
+> si choix=2
+> aller maisonluigi
+> fin
+> fin
+
+@arrivee_luigi
+> si !luigi_vu
+> drapeau luigi_vu
+papa(joie): Salut ma puce ! Attention où tu poses les pieds, j'ai démonté la tondeuse. Elle marchait trop bien, c'était louche.
+effy: Papa, tu n'aurais pas quelque chose pour… une grande aventure ?
+*: Au-dessus de l'établi, quelque chose brille faiblement, accroché au mur.
+> objectif Regarde la vieille épée accrochée au mur de Luigi.
+> fin
 
 @papa
-> si fin_du_jeu
+papa: Regarde tout ce que tu veux, mais ne tire pas sur le fil rouge. Ni sur le bleu.
+
+@epee_mur
+> si !epee
+effy: Papa… c'est quoi, cette épée ?
+papa: Ah, celle-là ! C'est Mamie Jeannine qui me l'a offerte, quand j'étais jeune.
+effy: Une vraie ? Elle marche encore ?
+papa: Une épée, ça n'a pas de piles, tu sais. C'est même tout l'intérêt.
+effy: Je peux l'emprunter ? C'est pour sauver l'univers.
+papa: Hmm. Sauver l'univers. Et tu rentres à quelle heure ?
+effy: Dès qu'il est sauvé.
+*: Luigi décroche l'épée, souffle sur la poussière, et la regarde un long moment. Puis il la tend à Effy.
+papa: Elle a connu quelques aventures avant de finir accrochée à ce mur. Prends-en soin, elle a une histoire et une valeur sentimentale.
+> cache epee
+> drapeau epee
+> son epee
+> anim effy victoire
+*: Effy a reçu l'épée familiale !
+belle: J'espère qu'elle est plus efficace que son apparence. Parce que moi, je compte bien garder mes griffes propres !
+papa: Un dernier conseil. En forêt, dans les ruines, partout, regarde en l'air : les meilleures choses sont toujours en haut d'une échelle.
+> donne sous 40
+> donne pouvoir 1
+> objectif Va voir Mamie Jeannine, Mamou Gina et Papou Gérald, puis explore les environs.
+> sinon
+papa: Alors, elle te plaît, cette épée ?
+> fin
+
+@auto_sortie_luigi
+> efface vu:auto_sortie_luigi
+> si !epee
+effy: Attends… cette épée, sur le mur. Il faut que je demande à papa.
+> sinon
+> aller valclair -5.6,11.6;150
+> fin
+
+@papa_dehors
+> si fin_histoire
 papa(joie): Ma fille a sauvé l'univers ! Moi, ce matin, j'ai réparé la tondeuse. Chacun son échelle.
 > soin
 > sinon
-> si !papa_vu
-> drapeau papa_vu
-papa: Salut ma puce ! Dis donc, c'est l'épée de Mamy Jeannine, ça. Moi, je n'ai jamais eu le droit d'y toucher.
-effy: Papa, un gorille de l'espace veut détruire l'univers.
-papa: Ah. Et il a prévu ça pour quand ?
-effy: Bientôt.
-papa: Alors file. Mais écoute-moi bien : en montagne, dans les ruines, partout, regarde en l'air. Les meilleures choses sont toujours en haut d'une échelle.
-belle: Une échelle. Il en parle comme si j'avais des pouces.
-papa: Et si une machine refuse de marcher, on ne tape pas dessus. On l'écoute d'abord. Ensuite, on tape dessus.
-> donne sous 40
-> donne pouvoir 1
+> si retour_terre !papa_retour
+> drapeau papa_retour
+papa: Tu es allée sur Mars. Avec mon épée. Et elle a un cristal dedans, maintenant.
+effy: Elle est mieux, non ?
+papa: Elle est magnifique. Mamie va être folle de jalousie.
+> donne sous 1500
 > sinon
-papa: Je suis fier de toi, tu sais. Allez, montre-leur de quel bois on se chauffe dans la famille !
+papa: Si une machine refuse de marcher, on ne tape pas dessus. On l'écoute d'abord. Ensuite, on tape dessus.
 > fin
 > fin
 
 @gina
-> si fin_du_jeu
-gina(joie): Le gorille a fini mon gratin. Tout le plat ! Enfin quelqu'un qui sait manger.
+> si fin_histoire
+gina(joie): Maurice a repris trois fois du gratin. Voilà un garçon bien élevé, même vert.
 > soin
 > sinon
 > si !gina_vue
@@ -104,58 +210,79 @@ effy: Mamou, j'ai déjà mangé deux tartines.
 gina: Deux ! Pauvre petite, tu ne tiens plus debout. Tiens, mets ça dans ton sac. Et partage avec le chat.
 belle: Cette femme est la seule personne raisonnable de ce village.
 > donne sante 2
-gina: Et si ton Papou te réclame encore des champignons bleus, sois gentille, prends-lui-en. Mais il fera sa soupe dehors !
+gina: Si tu trouves des champignons bleus en chemin, rapporte-m'en trois. J'ai une recette qui remettrait un mort sur ses jambes.
+> quete champignons Les recettes de Mamou Gina : trois champignons bleus
+> sinon
+> si objet:champignon>=3 !champignons_ok
+> drapeau champignons_ok
+> retire champignon 3
+gina(joie): Trois beaux bleus ! Donne-moi cinq minutes. Et une cuillère en bois. Et éloigne ton grand-père.
+*: Une odeur de pluie et de beurre chaud envahit le village.
+> donne sante2 5
+> donne pouvoir 4
+> donne vitalite
+> quete_finie champignons
 > sinon
 gina: Tu as bonne mine, mon trésor. Un peu maigre. Reviens dîner quand tu auras sauvé tout le monde.
 > soin
 *: Rien que l'odeur du gratin vous remet sur pied !
 > fin
 > fin
+> fin
 
 @jeannine
-> si fin_du_jeu
-jeannine(joie): J'ai tricoté une écharpe pour ton gorille. Neuf mètres. Il avait froid au cou, là-haut, dans les étoiles.
+> si fin_histoire
+jeannine: L'étoile de la légende brille de nouveau, au-dessus de la forêt. Je la vois de ma fenêtre. Merci, ma petite.
 > sinon
 > si !jeannine_vue
 > drapeau jeannine_vue
-jeannine: Approche, ma petite Effy, que je te voie mieux… Oh, mais tu as l'épée !
-effy: Tu la connais, Mamy Jeannine ?
-jeannine: Je pense bien ! À ton âge, je chassais les vipères du jardin avec. Elles étaient moins grosses, il faut dire. Et moins bien coiffées.
-jeannine: Un secret, rien que pour toi : garde ton Élan pour les grosses bêtes. Rien ne sert de sortir le grand jeu pour une puce.
+jeannine: Approche, ma petite Effy, que je te voie mieux… Oh, mais c'est l'épée que j'ai donnée à ton papa !
+effy: Il me l'a prêtée. D'où elle vient, Mamie Jeannine ?
+jeannine: De loin. Assieds-toi, je vais te raconter une histoire. Une vraie.
+jeannine: Quand ma propre grand-mère était petite, une étoile est tombée près de la forêt. Pas une étoile filante, non. Une étoile qui s'est posée. Doucement. Comme si elle avait un volant.
+effy: Un volant ?
+jeannine: Le lendemain, plus rien. Sauf un grand rond d'herbe brûlée, et cette épée, plantée au milieu.
+belle: J'aime beaucoup cette histoire. Elle manque un peu de croquettes, mais je l'aime beaucoup.
+> quete etoile Le mystère de la vieille étoile : découvrir ce qui est tombé près de la forêt
 > donne plume 1
-jeannine: Et prends cette plume. Quand un ami tombe, elle le relève. J'en garde toujours une sur moi. À mon âge, on tombe souvent.
+jeannine: Prends cette plume. Quand un ami tombe, elle le relève. À mon âge, on tombe souvent.
 > sinon
-> si region_chine
-jeannine: La Chine ! J'ai toujours voulu y aller. Tu me ramèneras une lanterne ?
+> si inscription !etoile_ok
+> drapeau etoile_ok
+effy: Mamie, j'ai trouvé ton étoile ! C'était un vaisseau. Venu d'une autre planète !
+jeannine(joie): Je le SAVAIS ! Soixante ans que tout le monde me dit : « Mais oui, Mamie. » Ah ! Je vais aller voir Odette, tiens.
+> donne esprit
+> donne sous 300
+> quete_finie etoile
 > sinon
-jeannine: Va, ma petite. Moi, je surveille le puits. Il ne s'est encore jamais sauvé, mais on ne sait jamais.
+jeannine: Garde ton Élan pour les grosses bêtes, ma petite. Rien ne sert de sortir le grand jeu pour une puce.
 > fin
 > fin
 > fin
 
 @gerald
-> si !marcel_vu
-> drapeau marcel_vu
-gerald: Ah, ma petite Effy ! Tu as vu, cette nuit ? Une étoile est tombée derrière les collines. Une belle, avec des hublots.
-effy: Avec des hublots ? Papou, c'est notre vaisseau !
-gerald: Pour y aller, il faut traverser le bois, les collines, le marais, le vieux château… et la grotte. Une petite promenade, quoi.
-gerald: Mais attention : depuis que cette étoile est tombée, les insectes et les serpents sont devenus énormes. Et mal élevés.
-belle: Des insectes énormes. Enfin un peu de sport.
+> si !gerald_vu
+> drapeau gerald_vu
+gerald: Ah, ma petite Effy ! Tu tombes bien. Toi qui as de bonnes oreilles : tu n'entends rien, la nuit, du côté de la forêt ?
+effy: Quel genre de bruit, Papou ?
+gerald: Comme une grosse machine à laver qui aurait mal au ventre. Et les bêtes sont nerveuses. Un écureuil m'a volé mon béret, hier.
+gerald: Il y a un ancien chemin forestier, après le bois et les collines. Plus personne ne le prend. Si j'avais tes jambes, c'est là que j'irais voir.
 > donne sous 60
-gerald: Tiens, quelques sous. Passe chez Odette avant de partir. Et si tu trouves des champignons bleus, j'en cherche trois pour ma soupe !
-> quete champignons Trois champignons bleus pour Papou Gérald
+gerald: Et si jamais tu tombes sur un petit coffret, là-bas… Il est à moi. Je l'ai enterré en 1962. Je ne sais plus où. Ne l'ouvre pas !
+> quete coffret Le trésor de Papou Gérald : retrouver son coffret dans la vieille forêt
 > objectif Traverse le Bois des Murmures, au nord du village.
 > sinon
-> si objet:champignon>=3 !champignons_ok
-> drapeau champignons_ok
-> retire champignon 3
-gerald(joie): Mes champignons bleus ! Sens-moi ça ! On dirait la pluie sur un trottoir chaud.
-gerald: Prends cette sphère. Je l'ai trouvée en 1962, dans un nid de pie. Elle fait bzzz.
-> donne esprit
-> donne sous 300
-> quete_finie champignons
+> si objet:coffret !coffret_ok
+> retire coffret 1
+> drapeau coffret_ok
+gerald(joie): Mon coffret ! Soixante ans ! Tu ne l'as pas ouvert, au moins ?
+effy: Non ! Qu'est-ce qu'il y a dedans ?
+gerald: Des billes. Les plus belles du canton. Et l'une d'elles n'est pas vraiment une bille. Tiens, elle fait bzzz.
+> donne foudre
+> donne sous 500
+> quete_finie coffret
 > sinon
-> si fin_du_jeu
+> si fin_histoire
 gerald: Cette nuit, j'ai recompté les étoiles. Elles sont toutes là. Merci, ma petite.
 > sinon
 gerald: Le Bois des Murmures est au nord. S'il murmure trop fort, chante ! Il déteste ça.
@@ -164,22 +291,48 @@ gerald: Le Bois des Murmures est au nord. S'il murmure trop fort, chante ! Il d�
 > fin
 
 @boutique_valclair
-odette: Bonjour ma puce ! Des fioles, des plumes, des épées… Une épicerie, quoi.
-> si boss:grotte
+odette: Bonjour ma puce ! Des fioles, des plumes, des griffes… Une épicerie, quoi.
+> si retour_terre
+> boutique valclair3
+> sinon
+> si timeo_la
 > boutique valclair2
 > sinon
 > boutique valclair
+> fin
+> fin
+
+@ronron
+> si !ronron_vu
+> drapeau ronron_vu
+ronron: Ma pelote. Ma pelote ROUGE. Elle est partie. Elle a roulé, elle a roulé, et elle ne s'est pas retournée.
+belle: Il en fait des tonnes. C'est une pelote.
+ronron: Tu dis ça parce que tu n'as jamais aimé.
+effy: On va te la retrouver, Ronron. Elle a roulé vers où ?
+ronron: Vers les collines. Là où descend tout ce qui est rond.
+> quete pelote Le chat qui a perdu sa pelote : la retrouver dans les collines
+> sinon
+> si objet:pelote !pelote_ok
+> drapeau pelote_ok
+> retire pelote 1
+ronron(joie): ROSALIE ! C'est toi ! Tu as maigri !
+belle: Il lui a donné un prénom.
+> donne hate
+> donne sante 3
+> quete_finie pelote
+> sinon
+ronron: On ne se quittera plus jamais. Sauf pour manger.
+> fin
 > fin
 
 @basile
 > si !basile_vu
 > drapeau basile_vu
-basile: Montre-moi cette épée… Du beau travail ! Tu vois ces petits trous, sur la garde ? On y met des sphères magiques.
+basile: Montre-moi cette épée… L'épée de Luigi ! Regarde sur la garde, ces petits trous. On y met des sphères magiques.
 effy: Des sphères magiques ?
-basile: Des billes pleines de foudre ou de feu. Chaque arme en porte un certain nombre : plus elle est belle, plus elle a de trous.
+basile: Des billes pleines de foudre ou de feu. Plus une arme est belle, plus elle a de trous. Et celle-ci, crois-moi, elle va grandir avec toi. N'en change jamais.
 basile: Ouvre ton menu, va dans « Sphères », choisis un trou, et pose la bille. Tiens, en voilà une pour commencer.
 > donne soin
-basile: Et elles grandissent en combattant avec toi. Un peu comme les enfants, mais en plus rond.
 > quete zonzonnes Basile : chasser 10 Zonzonnes
 basile: Au fait, ces Zonzonnes m'empêchent de forger. Débarrasse-m'en de dix et tu auras une surprise.
 > sinon
@@ -190,8 +343,7 @@ basile(joie): Dix Zonzonnes ! J'entends enfin mon marteau. Voilà ta surprise, j
 > donne foudre
 > quete_finie zonzonnes
 > sinon
-basile: Une arme sans sphère, c'est comme une tartine sans confiture. Ça marche, mais c'est triste.
-basile: Tu veux que j'améliore quelque chose ? Épée, pistolet, griffes, crocs… je prends tout. Même les dents.
+basile: Tu veux que j'améliore quelque chose ? Épée, pistolet, griffes, harnais… je prends tout.
 > choix Améliorer une arme | Pas maintenant
 > si choix=1
 > boutique forge
@@ -202,65 +354,76 @@ basile: Tu veux que j'améliore quelque chose ? Épée, pistolet, griffes, crocs
 @timeo
 > si !timeo_vu
 > drapeau timeo_vu
-timeo: Effy ! T'as une ÉPÉE ? Trop bien ! Moi j'ai un bâton. Il est très bien aussi, mon bâton.
-effy: Tu gardes le village pendant mon absence, d'accord ? C'est une mission importante.
-timeo(joie): Mission acceptée, chef ! Tiens, c'est mon trésor. T'en auras plus besoin que moi.
+timeo: Effy ! T'as une ÉPÉE ? Une vraie ? Où tu vas ?
+effy: Me promener.
+timeo: Avec une épée. Et un sac plein de provisions. Et ton chat. Te promener.
+belle: Il est moins bête qu'il en a l'air.
+timeo: Pourquoi Belle miaule comme si elle parlait ? Bon. Moi, je n'ai rien vu. Et surtout, je ne vais pas te suivre. Pas du tout.
 > donne plume 1
 > sinon
-timeo: Rien à signaler, chef ! Une poule a traversé. Je l'ai laissée passer, elle avait l'air gentille.
+timeo: Je ne te suis pas ! J'étais là avant ! Je regarde juste… cet arbre.
 > fin
 
 @lison
-lison: Quand tu vois un cristal bleu qui flotte, approche-toi ! Il rend toutes les forces, et on peut y sauvegarder sa partie.
-lison: Moi, je m'en sers surtout pour lire le soir.
+lison: Quand tu vois un cristal bleu qui flotte, approche-toi ! Il rend toutes les forces, et on peut y sauvegarder sa partie. Avec des amis, on y papote, aussi.
 
-@bloque:chambre
-effy: Pas tout de suite ! L'ordinateur fait un bruit bizarre.
-
-@bloque:valclair
-effy: Je devrais d'abord regarder ce que dit l'ordinateur, dans ma chambre.
-
+# ---------- chapitre 4
 @tuto_combat
 > si !tuto_combat_vu
 > drapeau tuto_combat_vu
-belle: Voilà le Bois des Murmures. Tu vois ces bestioles qui se promènent ? Si on les touche, on se bat.
-belle: Chacun a une jauge de temps. Quand la tienne est pleine, c'est ton tour : épée, magie, objet, ou garde.
-effy: Et l'autre jauge, la rose ?
-belle: L'élan. Elle monte quand on prend des coups. Une fois pleine, on fait quelque chose de vraiment spectaculaire.
-belle: Et si ça tourne mal, on peut contourner les monstres, ou fuir. Ce n'est pas honteux. Je le fais tous les mardis, chez le vétérinaire.
-> objectif Traverse le Bois des Murmures. Le chemin continue vers le nord.
+> chapitre 4 Les animaux ne sont plus eux-mêmes
+belle: Il y a quelque chose qui cloche. Ces écureuils me regardent de travers. D'habitude, c'est moi qui regarde de travers.
+effy: Bonjour ! Vous nous laissez passer ?
+belle: Ils ne répondent même pas. Si on les touche, on se bat. Chacun a une jauge de temps : quand la tienne est pleine, c'est ton tour.
+belle: Tu peux attaquer, lancer une technique ou de la magie, te soigner ou te défendre. Et l'autre jauge, la rose, c'est l'Élan. Pleine, on fait quelque chose de spectaculaire.
+effy: On ne leur fera pas de mal, hein ?
+belle: On va juste leur remettre les idées en place. Moi, on me fait ça avec un balai.
+> objectif Traverse le Bois des Murmures et découvre ce qu'ont les animaux.
+> fin
+
+@noisette
+> si !noisette_vu
+> drapeau noisette_vu
+noisette: Personne ne passe ! C'est MON chemin ! Et MES noisettes ! Et MA… oh, ma tête…
+effy: Tu as mal ?
+noisette: Tu… tu me comprends ? Oui, j'ai mal. Comme si on criait dans mes oreilles. Ça a commencé quand j'ai touché le caillou noir. Celui qui brille la nuit.
+effy: Un caillou noir qui brille ?
+noisette: Il y en a d'autres, plus loin. Mon cousin a dormi contre. Il ne me reconnaît plus.
+> donne sante 2
+> soin
+> sinon
+noisette: Ça va mieux depuis que je t'ai parlé. Tu veux une noisette ? Non ? Ouf.
 > fin
 
 @tuto_sphere
 *: Une sphère magique ! Ouvre le menu, choisis « Sphères », puis un emplacement de l'arme, et pose la sphère dedans.
-*: Celui qui porte la sphère peut utiliser sa magie. Chaque combat gagné la fait grandir.
 
-@boss_scarabaron
-scarabaron|Baron Scarapince: Halte-là ! Ce bois, ces feuilles et cette petite flaque sont la propriété du Baron Scarapince !
-effy: Bonjour monsieur le Baron. On voudrait juste passer.
-scarabaron|Baron Scarapince: Passer ? Le grand Crados m'a promis une couronne si j'écrase tout ce qui a deux jambes !
-belle: J'en ai quatre.
-scarabaron|Baron Scarapince: … Crados n'avait pas prévu ce cas. CHARGEZ !
-> combat scarabaron
-scarabaron|Baron Scarapince: Ma carapace… Ma dignité… Prenez donc le chemin, il est à vous.
-effy: Il a parlé de Crados. Il est déjà venu ici !
+@boss_grandlapin
+grandlapin|Grand Lapin: GRRROUMPF !
+belle: Dis-moi que ce n'est pas un lapin.
+effy: C'est un lapin. Il est… il est énorme. Regarde, sur son dos ! Des cristaux noirs !
+grandlapin|Grand Lapin: PARTEZ ! Je ne sais plus… Je ne veux pas… ÇA FAIT MAL !
+effy: Tiens bon, Grand Lapin ! On va te les enlever !
+> combat grandlapin
+> son glace
+*: Les cristaux se brisent. Le grand lapin secoue ses oreilles, et rapetisse à vue d'œil.
+grandlapin|Lapin: Oh… Merci. J'ai mordu un arbre. Je crois que je vais aller m'excuser auprès de l'arbre.
+grandlapin|Lapin: Va voir le vieux blaireau, dans les collines. Il ne dort jamais, il voit tout. Surtout ce qui ne le regarde pas.
 > donne sous 200
-> objectif Passe les Collines du Vieux Moulin.
+> objectif Trouve le vieux blaireau, au bout des Collines du Vieux Moulin.
 
 @arrivee_collines
 > si !collines_vues
 > drapeau collines_vues
-effy(joie): On voit tout le pays, d'ici ! Et là-bas, de la fumée. C'est le vaisseau !
-belle: Il est de l'autre côté de la montagne. Le marais, le château, puis la grotte. Je déteste les endroits humides.
+effy(joie): On voit tout le pays, d'ici !
+belle: Et des lapins. Beaucoup de lapins. Tous de très mauvaise humeur. On se croirait chez le vétérinaire.
 > fin
 
 @meunier
 > si !meunier_vu
 > drapeau meunier_vu
 meunier: Bien le bonjour ! Depuis trois jours, mon moulin tourne à l'envers. Il me rend du blé.
-meunier: Une bête est entrée dans la grotte avec un gros truc brillant qui bat comme un cœur. Boum-boum, boum-boum. Pas moyen de dormir.
-effy: Un truc qui bat comme un cœur… Ça pourrait venir du vaisseau !
-meunier: Si vous allez là-bas, reprenez des forces. J'ai de la brioche.
+meunier: Et les lapins ont mangé mes chaussures. Pas les lacets : les chaussures. Reprenez des forces, j'ai de la brioche.
 > soin
 > donne sante 2
 > sinon
@@ -268,156 +431,595 @@ meunier: Encore un peu de brioche ? Allez, encore un peu de brioche.
 > soin
 > fin
 
+@cristaux_noirs
+> musique grotte
+*: Au bord du chemin, quelque chose dépasse de la terre : une grappe de cristaux, noirs comme la nuit, avec une lueur violette tout au fond.
+effy: Voilà les cailloux dont parlait Noisette. On dirait qu'ils… respirent.
+belle: Mes poils se dressent. Tous. Même ceux des pattes.
+effy: C'est ça qui rend les animaux malheureux. J'en prends un petit morceau, bien emballé. Maurice saura ce que c'est.
+> donne cristalnoir 1
+> drapeau cristaux_vus
+belle: Je te préviens, si un de ces machins me transforme en chat fou furieux, je te laisse te débrouiller toute seule !
+> musique zone
+
+@blaireau
+> si !blaireau_vu
+> drapeau blaireau_vu
+blaireau: Une petite d'homme qui parle comme il faut. J'aurai tout vu. Et pourtant, j'en ai vu.
+effy: Monsieur Blaireau, d'où viennent les cristaux noirs ?
+blaireau: De la vieille forêt. Trois nuits de suite, j'ai vu des lumières. Vertes, d'abord. Puis violettes. Et puis des choses sont sorties. Avec des pattes qui cliquettent.
+effy: Des choses qui cliquettent ?
+blaireau: Aucun animal ne cliquette, petite. Le passage est caché derrière les ronces. Je vais vous l'ouvrir. Mais moi, je n'y retourne pas.
+> son terre
+*: Le vieux blaireau écarte les ronces d'un coup d'épaule. Un sentier oublié s'enfonce sous les arbres.
+> objectif Entre dans la vieille forêt par le passage du blaireau.
+> sinon
+blaireau: Faites attention. Et ne marchez pas sur les champignons, je les connais personnellement.
+> fin
+
+@bloque:collines
+effy: Le chemin s'arrête dans les ronces. Le vieux blaireau doit savoir où il continue.
+
+# ---------- chapitre 5
+@arrivee_vieilleforet
+> si !vieilleforet_vue
+> drapeau vieilleforet_vue
+> chapitre 5 Le secret de la vieille forêt
+effy: Papou avait raison : personne n'est venu ici depuis très longtemps.
+belle: Et je comprends pourquoi. Il fait sombre, c'est humide, et quelque chose m'a frôlé la queue. Je refuse de savoir quoi.
+> objectif Explore la vieille forêt jusqu'au bout du chemin.
+> fin
+
+@inscription
+> drapeau inscription
+*: Sous le lierre et la mousse, un mur. Un mur en métal. Effy arrache quelques feuilles, et des lettres apparaissent.
+*: PROJET STELLAIRE — TECHNOLOGIE EXTRATERRESTRE.
+effy: Belle… C'est l'étoile de Mamie Jeannine. Celle qui avait un volant.
+belle: Donc, pendant que tout le village jouait à la pétanque, il y avait un truc de l'espace sous la forêt. Depuis cent ans.
+effy: Et les cristaux noirs viennent de là-dedans.
+> son pc
+*: Quelque part, derrière la porte, une petite lumière verte vient de s'allumer.
+> objectif Entre dans l'installation oubliée.
+
+@bloque:vieilleforet
+effy: Il y a quelque chose, là, sous la végétation. Regardons de plus près.
+
+# ---------- chapitre 6
+@arrivee_installation
+> si !installation_vue
+> drapeau installation_vue
+> chapitre 6 Timéo entre dans l'aventure
+> fin
+
+@timeo_foret
+> si !timeo_la
+> drapeau timeo_la installation_ouverte
+timeo: Effy ! Attends ! C'est moi ! Ne me donne pas de coup d'épée !
+effy: Timéo ?! Tu m'as suivie !
+timeo: Oui. Bon. Depuis le début. J'ai marché dans tout ce dans quoi vous avez marché, mais en moins bien.
+timeo: Et je ne suis pas venu les mains vides. Regarde ce que j'ai trouvé près du ruisseau. Une plaque de métal. Avec le même dessin que sur ce mur !
+effy(joie): Le même symbole ! Timéo, c'est peut-être la clé !
+> son pc
+> tremble
+*: Timéo pose la plaque contre la porte. Un grondement. Des lumières s'allument l'une après l'autre, au fond d'un long couloir.
+timeo: J'ai ouvert une base extraterrestre. Avec une plaque. MOI.
+effy: Il faut que je te dise un truc. Belle parle. Un gorille veut éteindre les étoiles. Et je pars sur Mars.
+timeo: … D'accord.
+effy: D'accord ?
+timeo: Je t'ai vue discuter vingt minutes avec un blaireau. J'ai eu le temps de m'habituer à l'idée. Je viens avec toi. J'ai mon épée et mon bouclier.
+belle: Il tremble des genoux.
+timeo: Qu'est-ce qu'elle dit ?
+effy: Que tu es très courageux.
+> donne plaque 1
+> rejoint timeo
+> objectif Explore l'installation oubliée.
+> fin
+
+@vicky_cage
+> si !vicky_la
+> si timeo_la
+vicky: Grrr ! Qui va là ? Je vous préviens, je mords ! Je suis coincé, mais je mords très bien coincé !
+effy: N'aie pas peur. Qu'est-ce qui t'est arrivé ?
+vicky: Je n'ai pas PEUR. Je monte la garde. Dans cette cage. Depuis trois jours. … D'accord, j'ai un peu peur.
+vicky: J'étais chez moi, dans mon bois. Des bêtes que je connais depuis tout petit m'ont attaqué. Elles avaient les yeux violets. Une machine à pattes m'a traîné ici.
+effy: On va te sortir de là. Timéo, aide-moi !
+> combat arachnobot dronette
+> son coffre
+> cache cage
+vicky(joie): LIBRE ! Merci ! Merci merci ! Je m'appelle Vicky. Yack-terrier. Ne riez pas, c'est une race très noble.
+belle: … Un chien.
+vicky: … Un chat.
+belle: Je n'ai rien contre les chiens. De loin.
+effy: Vicky, tu veux venir avec nous ? On cherche ce qui rend les animaux fous.
+vicky: Je veux retrouver mon bois comme il était. Et mordre le responsable. Dans cet ordre, ou dans l'autre. Je viens.
+belle: Et personne ne me demande mon avis. Très bien. Je dormirai avec un œil ouvert.
+> drapeau vicky_la
+> rejoint vicky
+*: Trois combattent à la fois, les autres se reposent. Tu peux changer les places dans le menu, à la page « Équipe ».
+> sinon
+vicky: Grrr ! Sortez-moi de là !
+> fin
+> fin
+
+@boss_sentinelle
+sentinelle|Sentinelle: ALERTE. ALERTE. PRÉSENCE NON AUTORISÉE. DERNIÈRE VISITE : IL Y A QUARANTE-DEUX MILLE JOURS.
+timeo: Elle compte en jours. Elle s'est ennuyée, la pauvre.
+sentinelle|Sentinelle: ACTIVATION DU PROTOCOLE : ÉCRASER.
+timeo: Je retire « la pauvre ».
+> combat sentinelle
+> son pc
+*: La machine s'éteint dans un dernier bip. Au centre de la salle, une carte en lumière se déploie : le village, la forêt, le marais… et un point qui clignote.
+> drapeau carte_vaisseau
+> chapitre 7 Le vaisseau oublié
+effy: Un vaisseau ! Il y a un vrai vaisseau spatial, caché derrière la montagne !
+timeo: C'est écrit « état : bof ». Il manque trois pièces. Une boussole stellaire, un condensateur, et le cœur du moteur.
+vicky: Les machines à pattes ont emporté des morceaux un peu partout. Je les ai vues. Une vers le marais, une vers le vieux château, une vers la grotte.
+effy: Alors on suit le chemin, et on ramasse tout.
+> donne sous 400
+> objectif Retrouve les trois pièces du vaisseau : dans le marais, au château et dans la grotte.
+
+@arrivee_marais
+> si !marais_vu
+> drapeau marais_vu
+belle: De l'eau. Partout. Des planches qui flottent au milieu de l'eau. C'est mon cauchemar du jeudi.
+timeo: Regardez, des traces de pattes en métal. La première pièce est par là !
+> fin
+
+@lucette
+> si !lucette_vue
+> drapeau lucette_vue
+lucette: Chut… tu entends ? Le marais ne chante plus. D'habitude, à cette heure, il fait « blop ».
+lucette: Une grosse araignée en fer est passée. Elle a perdu une boule de verre, là-bas, au bout du ponton. Je n'ai pas osé y toucher, elle tourne toute seule.
+effy(joie): C'est ce qu'on cherche ! Merci, madame !
+lucette: Tenez, du poisson séché, pour la route.
+belle(joie): Cette femme est une sainte.
+> soin
+> donne sante 3
+> quete vasouilles Lucette : chasser 8 Vasouilles
+> sinon
+> si tue:vasouille>=8 !vasouilles_ok
+> drapeau vasouilles_ok
+lucette(joie): Écoute ! « Blop ». Il rechante ! Tiens, j'ai pêché cette bille hier. Elle est trop dure pour les poissons.
+> donne terre
+> donne sous 400
+> quete_finie vasouilles
+> sinon
+lucette: Le secret de la pêche, c'est d'attendre. Le secret de l'attente, c'est d'avoir un sandwich.
+> soin
+> fin
+> fin
+
+@arrivee_chateau
+> si !chateau_vu
+> drapeau chateau_vu
+effy: Il y a quelqu'un ?
+*: CLAC. Une porte se ferme. CLAC. Une autre. Et une troisième, plus loin, avec un petit retard.
+belle: Elle prend son temps pour la troisième. C'est une artiste.
+> fin
+
+@piece_boussole
+*: Au bout du ponton, coincée entre deux roseaux, une petite boule de verre tourne toute seule.
+effy: La boussole stellaire ! Elle pointe… vers le ciel.
+timeo: Logique. C'est là qu'on va.
+> donne boussole 1
+> objectif Continue vers le vieux château : le condensateur doit y être.
+
 @arrivee_grotte
 > si !grotte_vue
 > drapeau grotte_vue
 effy: Hé ho !
 *: Hé ho… hé ho… hé ho… Et ta sœur ?
-effy: Belle… Les échos ne répondent pas, normalement.
-belle: Normalement, les chats non plus. Reste près de moi.
+timeo(peur): Les échos ne répondent pas, normalement !
+belle: Normalement, les chats non plus. Avance.
 > fin
 
 @boss_echo
 grandecho|Le Grand Écho: Qui vient ?… vient ?… vient ?
-effy: On cherche le cœur qui bat ! Il ne t'appartient pas !
-grandecho|Le Grand Écho: Pas ?… pas ?… pas ! Il me tient compagnie. Ici, personne ne me répond jamais. Que moi-même.
+effy: On cherche le cœur d'un moteur ! Celui qui bat, là, derrière toi !
+grandecho|Le Grand Écho: Pas à toi… à toi… à MOI ! Il me tient compagnie. Ici, personne ne me répond jamais. Que moi-même.
 belle: Il est tout seul depuis des siècles. Ça ne rend pas aimable.
-grandecho|Le Grand Écho: Crados a dit : gardez-le, et vous ne serez plus seul… seul… SEUL !
 > combat grandecho
 grandecho|Le Grand Écho: Vous… vous m'avez répondu. Coup pour coup. C'était presque une conversation.
-effy: Si tu nous rends le cœur, je reviendrai te raconter mes aventures. Promis.
+effy: Si tu nous donnes le cœur, je reviendrai te raconter mes aventures. Promis.
 grandecho|Le Grand Écho: Promis ?… Promis. Tenez.
 > donne moteur
-> objectif Rejoins la clairière où le vaisseau est tombé.
+> objectif Rejoins la clairière du vaisseau.
 
 @arrivee_clairiere
 > si !clairiere_vue
 > drapeau clairiere_vue
-effy(joie): Le voilà ! Un vrai vaisseau spatial ! Regarde, il a même des petites lumières !
-belle: Il a surtout un trou là où devrait être le moteur. Heureusement que nous avons le nôtre.
-> objectif Monte dans le vaisseau, au bout de la clairière.
+effy(joie): Le voilà ! Un vrai vaisseau spatial !
+timeo: Il a des herbes sur le toit. Et un nid. Et… c'est normal, le trou ?
+> son pc
+maurice|Voix de Maurice: Kssshhh… Effy ? Effy, tu m'entends ? J'ai capté la boussole ! Tu l'as retrouvée !
+effy: Maurice ! On a les trois pièces ! On arrive !
+maurice|Voix de Maurice: Dépêchez-vous ! Crados sait que quelqu'un a ouvert mon message. Il a envoyé une créature pour vous empêcher de partir ! Une grande, avec des… kssshhh… des ailes !
+vicky: Des ailes ?
+> tremble
+*: Une ombre immense passe devant le soleil.
+> objectif Chasse la créature de Crados pour libérer l'accès au vaisseau.
 > fin
+
+@boss_rapace
+rapace|Rapace de Crados: KRAAA ! Ordre du Maître ! Rien ne décolle ! Rien ne vole ! Sauf moi !
+effy: Tu n'es pas obligé d'obéir à Crados !
+rapace|Rapace de Crados: Il m'a donné ces cristaux. Regarde comme je suis GRAND ! Avant, on m'appelait « le petit vautour » !
+timeo: Bon. Cette fois, je n'ai même pas peur. … Si. Mais j'y vais quand même.
+> combat rapace
+> son glace
+rapace|Petit vautour: Kra… Oh. Je suis redevenu petit. Vous savez quoi ? Les branches sont bien plus confortables, à cette taille.
+rapace|Petit vautour: Il y en aura d'autres, sur votre route. Beaucoup d'autres. Bon vol, les sans-ailes.
+> donne sous 700
+> objectif Monte dans le vaisseau, au bout de la clairière.
 
 @vaisseau
 > si !decollage
-> drapeau decollage dest:clairiere
+> drapeau decollage dest:clairiere trajet_mars
 > retire moteur 1
+> retire boussole 1
+> retire condensateur 1
 > son pc
-*: Effy pose le Cœur de moteur à sa place. Boum-boum. Boum-boum. Les lumières s'allument une à une.
-belle: Tu sais piloter ce genre de machine ?
-effy: Il y a trois boutons : « En haut », « En bas » et « Mars ».
-belle: … Ils ont pensé à tout.
-effy(joie): Accroche-toi, Belle ! Maurice, on arrive !
+*: Effy pose le cœur du moteur à sa place. Boum-boum. Boum-boum. Timéo branche le condensateur. La boussole se met à chanter, tout bas.
+timeo: On laisse un mot à nos parents ?
+effy: Je leur ai dit que je partais sauver l'univers. Papa a demandé à quelle heure je rentrais.
+belle: Et mes croquettes ?
+effy: Un sac entier. Sous ton siège.
+belle: … Alors décollez. Qu'est-ce que vous attendez ?
 > son vaisseau
 > tremble
 > noir
-> attendre 1.2
-*: Et c'est ainsi que, par un bel après-midi de printemps, une petite fille et son chat quittèrent la Terre.
-> aller dunes
+> attendre 1.0
+> aller nef
+> sinon
+> si partir
+> efface partir
+> son vaisseau
+> noir
+> attendre 0.6
+> aller nef
 > sinon
 > voyage
 > fin
+> fin
 
-# ============================== MARS ==============================
-@arrivee_mars
-> si !mars_vue
-> drapeau mars_vue
+@boss_courantdair
+courantdair|Dame Courant-d'Air: Fermez cette porte ! On n'est pas dans une grange !
+effy: Pardon, madame ! On cherche un condensateur. Une petite boîte qui grésille.
+courantdair|Dame Courant-d'Air: Cette horreur ? Une chose à pattes l'a posée sur ma cheminée, sans dire bonjour. Depuis, mes rideaux me donnent des coups de jus.
+timeo: On peut vous en débarrasser !
+courantdair|Dame Courant-d'Air: On ne quitte pas un château sans danser. J'attends des invités depuis quatre cents ans. Vous ferez l'affaire. EN PISTE !
+> combat courantdair
+courantdair|Dame Courant-d'Air: Quelle danse ! Vous avez un pas de travers, mais beaucoup d'énergie.
+> donne condensateur 1
+> donne sous 350
+> donne pouvoir 2
+> objectif Entre dans la Grotte aux Échos et retrouve ce qui bat comme un cœur.
+
+# ============================== À BORD DU VAISSEAU ==============================
+@arrivee_nef
+> si trajet_mars !nef1_vu
+> drapeau nef1_vu
+> acte Acte II | Bienvenue sur Mars
+> chapitre 8 Destination inconnue
+effy(joie): On vole ! On VOLE ! Regardez, le village ! Il est tout petit !
+timeo: Je vois ma maison. Je vois ma mère. Elle regarde en l'air. Je crois qu'elle a compris.
+vicky: Le sol est très loin. J'aime bien quand le sol est près.
+belle: Il y a trois boutons : « En haut », « En bas » et « Mars ». Même un chien saurait piloter.
+vicky: Hé !
+> tremble
+> son terre
+*: BANG. Puis BANG, BANG. Quelque chose cogne contre la coque. Toutes les lumières passent au rouge.
+timeo(peur): Une pluie de météorites !
+effy: Restez calmes ! Il faut réparer. Le réacteur, la navigation et les boucliers !
+> objectif Répare le vaisseau : réacteur, navigation et boucliers. Puis reprends les commandes.
+> sinon
+> si trajet_terre !nef2_vu
+> drapeau nef2_vu
+> acte Acte III | Les secrets de la Terre
+> chapitre 15 Retour sur Terre
+maurice: Pas de météorites, aujourd'hui. Et la Terre qui grossit dans le hublot. Elle est plus bleue que dans les livres.
+effy: Les coordonnées de la Chine sont entrées, Maurice ?
+maurice: La forêt de bambous, au sud des montagnes. Crados y a installé quelque chose. Mais… attends. On nous appelle.
+> son pc
+timeo|Voix de Timéo: Allô le vaisseau ? Ici Timéo ! Je suis bien rentré, ma mère m'a serré dans ses bras pendant onze minutes. J'ai compté.
+timeo|Voix de Timéo: Effy, devine qui est au village ! Ta cousine ! Aurora ! Elle veut absolument te voir !
+effy(joie): AURORA ! Il faut qu'on passe à la maison !
+belle: Je vote pour. Il y a mon coussin, à la maison.
+> objectif Pose le vaisseau près du village, au poste de pilotage.
+> sinon
+> si trajet_chine !nef3_vu
+> drapeau nef3_vu
+aurora(joie): On voit la mer ! Et les nuages, par-dessus ! On dirait un bol de crème !
+effy: Tu n'as pas peur ?
+aurora: Un peu. Mais c'est une peur qui donne envie de regarder.
+timeo: Moi, je tiens le siège. Le siège a besoin de moi.
+> objectif Pose le vaisseau en Chine, au poste de pilotage.
+> sinon
+> si trajet_nevada !nef4_vu
+> drapeau nef4_vu
+> acte Acte IV | Le désert interdit
+> chapitre 24 Les coordonnées perdues
+maurice: Le Nevada. Du sable, des cailloux, et une ancienne installation militaire que personne ne veut voir sur les cartes.
+fox: Une base secrète. Avec un grand panneau « Base secrète », je suppose.
+maurice: Leurs radars nous verraient arriver. On ne pourra pas se poser à côté. Il y a une petite ville, à l'est. Il faudra traverser le désert à pied.
+belle: À pied. Dans le désert. Avec cette fourrure.
+> objectif Pose le vaisseau à Dusty Creek, au poste de pilotage.
+> sinon
+> si trajet_mars2 !nef5_vu
+> drapeau nef5_vu
+> acte Acte V | La dernière étoile
+> chapitre 31 Le retour vers Mars
+*: Personne ne parle. Par le hublot, le ciel a changé. Il y a des trous, dans le ciel.
+effy: Là, il y avait la Grande Ourse. Il lui manque trois étoiles.
+fox: Et le petit triangle, à gauche. Hier soir encore, je lui disais bonne nuit.
+> son pc
+vesta|Voix de Vesta: …Maurice… si tu nous entends… Crados… il est là… Des robots, partout. La capitale est attaquée. Les quartiers sont évacués… Dépêch…
+maurice(peur): Vesta ? VESTA ! Elle a coupé.
+effy: On arrive, Maurice. On arrive tout de suite.
+vicky: Je vais mordre quelqu'un. Je ne sais pas encore qui, mais il a déjà mal.
+> objectif Fonce vers Mars, au poste de pilotage !
+> sinon
+> si trajet_forteresse !nef6_vu
+> drapeau nef6_vu
+aurora: La trace est là. Comme un fil. Je le sens entre mes doigts.
+maurice: Une étoile morte. Plus aucune lumière, autour. Crados a construit sa forteresse au seul endroit où personne n'avait envie d'aller.
+timeo: Je voudrais dire quelque chose. J'ai très peur. Voilà. Et je viens quand même.
+effy: Moi aussi, Timéo. Tous les deux pareils.
+belle: … Si on s'en sort, j'accepte un câlin. UN. Collectif.
+> objectif Suis la trace d'Aurora jusqu'à l'étoile morte, au poste de pilotage.
+> fin
+> fin
+> fin
+> fin
+> fin
+> fin
+
+@nef_reacteur
+> si trajet_mars !dunes_vues
+> si !rep_reacteur
+effy: Il chauffe ! Il y a une manette « FROID », une manette « CHAUD », et une manette « SURTOUT PAS ».
+> choix Froid | Chaud | Surtout pas
+> si choix=1
+> drapeau rep_reacteur
+> son glace
+*: Pschhhhh. Le réacteur soupire de soulagement.
+> sinon
+> tremble
+timeo(peur): L'AUTRE ! L'AUTRE MANETTE !
+> fin
+> sinon
+effy: Le réacteur ronronne. Belle est jalouse.
+> fin
+> sinon
+*: Le réacteur ronronne gentiment.
+> fin
+
+@nef_navigation
+> si trajet_mars !dunes_vues
+> si !rep_navigation
+*: L'écran affiche : « Où voulez-vous aller ? » La planète Mars est… la petite rouge.
+> choix La petite rouge | La grosse avec des anneaux | La grosse boule jaune
+> si choix=1
+> drapeau rep_navigation
+> son ok
+*: « Excellent choix. Arrivée prévue : bientôt. »
+> sinon
+belle: La boule jaune, c'est le Soleil. Je dis ça pour ceux qui tiennent à leurs moustaches.
+> fin
+> sinon
+*: « Arrivée prévue : bientôt. »
+> fin
+> sinon
+*: « Bon voyage. Attachez vos chats. »
+> fin
+
+@nef_bouclier
+> si trajet_mars !dunes_vues
+> si !rep_bouclier
+timeo: Un bouclier ? Ça, je connais ! Laisse-moi faire !
+> son garde
+> drapeau rep_bouclier
+*: Timéo appuie sur tous les boutons à la fois. Par miracle, une bulle bleue enveloppe le vaisseau.
+timeo(joie): Voilà ! Exactement comme je l'avais prévu !
+> sinon
+*: La bulle bleue tient bon.
+> fin
+> sinon
+*: Boucliers : cent pour cent. Poussière sur le hublot : quarante pour cent.
+> fin
+
+@nef_poste
+> si trajet_mars !dunes_vues
+> si rep_reacteur rep_navigation rep_bouclier
+> musique mars
+*: Le vaisseau sort du nuage de cailloux. Et derrière le hublot, toute ronde, toute rouge, apparaît la planète Mars.
+effy: Elle est tellement belle…
+vicky: C'est une balle ?
+> son vaisseau
+> noir
 > attendre 0.6
+> aller dunes
+> sinon
+effy: Pas encore ! Il faut d'abord réparer le réacteur, la navigation et les boucliers.
+> fin
+> sinon
+> si trajet_terre !retour_terre
+> drapeau retour_terre
+> son vaisseau
+> noir
+> aller valclair 2,16;180
+> sinon
+> si trajet_chine !longyun_vue
+> drapeau dest:longyun
+> son vaisseau
+> noir
+> aller longyun vaisseau
+> sinon
+> si trajet_nevada !dusty_vu
+> drapeau dest:dusty
+> son vaisseau
+> noir
+> aller dusty vaisseau
+> sinon
+> si trajet_mars2 !lumeria2_vue
+> drapeau dest:lumeria2
+> son vaisseau
+> noir
+> aller lumeria2 vaisseau
+> sinon
+> si trajet_forteresse
+> drapeau dest:rivage
+> son vaisseau
+> noir
+> aller rivage
+> sinon
+> voyage
+> fin
+> fin
+> fin
+> fin
+> fin
+> fin
+
+# ============================== ACTE II : BIENVENUE SUR MARS ==============================
+@arrivee_mars
+> si !dunes_vues
+> drapeau dunes_vues
+> chapitre 9 Une planète pas si déserte
 effy: Waouh… Tout est rouge. Même le ciel !
 belle: Du sable. Du sable partout, à perte de vue. C'est la plus grande litière de l'univers. J'approuve.
-> objectif Trouve Maurice dans les dunes.
+timeo: Là-bas ! Des voitures qui volent ! Et une ville sous des bulles !
+vicky: Et là, juste devant, un serpent avec une casquette.
+> objectif Traverse les dunes jusqu'à Luméria, la capitale de Mars.
 > fin
-
-@maurice_mars
-> drapeau maurice_la
-maurice(joie): Le nez ! C'est le nez ! Je veux dire : c'est Effy !
-effy(joie): Maurice ! Tu es encore plus vert en vrai !
-maurice: Merci ! Tu es encore plus… rose. Et vous devez être le chat. J'ai lu sur vous. Vous êtes les chefs de la Terre, n'est-ce pas ?
-belle: Il est très bien renseigné, ce garçon.
-maurice: Pas de temps à perdre ! Crados a construit une prison dans les dunes. Il y enferme des animaux de la Terre, pour sa collection.
-effy: Des animaux de chez nous ? On va les sortir de là !
-maurice: J'ai mon pistolet laser. Je n'ai jamais tiré sur quelqu'un. Une fois, sur un grille-pain. Il l'avait cherché.
-> rejoint maurice
-> donne foudre
-> objectif Traverse les dunes et libère les prisonniers de Crados.
 
 @boss_geolier
-geolier|Geôlier Cobrouille: Pssss… Des visiteurs ? Les visites, c'est le jeudi.
-vicky: Hé ! Par ici ! Ouvrez-moi cette cage, que je lui morde la cravate !
-geolier|Geôlier Cobrouille: Silence, la saucisse sur pattes !
-vicky: SAUCISSE ?! Là, tu viens de signer ta feuille de punition !
-effy: Laisse-la partir tout de suite !
-geolier|Geôlier Cobrouille: Viens donc chercher la clé, petite. Je l'ai avalée.
+geolier|Douanier Cobrouille: Pssss… Halte ! Contrôle ! Papiers, passeports, carnets de vaccination !
+effy: On vient voir Maurice. C'est lui qui nous a invités.
+geolier|Douanier Cobrouille: Maurice ? Recherché. Dangereux. Un mètre quarante de pure subversion. Ordre du grand Crados : personne n'entre.
+belle: Et si on dit qu'on est en vacances ?
+geolier|Douanier Cobrouille: … Motif du séjour : BAGARRE !
 > combat geolier
-geolier|Geôlier Cobrouille: Burp… La clé… Ne dites rien à Crados… psssss…
-> son coffre
-vicky(joie): LIBRE ! Merci merci merci ! Je m'appelle Vicky ! C'est quoi ton nom ? C'est quoi son nom ? On mord qui, maintenant ?
-effy: Moi c'est Effy. Voici Maurice, et Belle.
-vicky: … Un chat.
-belle: … Un chien.
-vicky: Je ferai un effort. Mais seulement parce que vous m'avez sauvée.
-belle: Je dormirai avec un œil ouvert.
-> drapeau vicky_la
-> rejoint vicky
-maurice: Trois combattent à la fois, les autres se reposent. Tu peux changer les places dans le menu, à la page « Équipe ».
+geolier|Douanier Cobrouille: Burp… Tout est en règle. Bienvenue sur Mars. Le musée ferme à dix-sept heures.
 > donne sous 500
-> objectif Suis Maurice jusqu'à Arésia, la cité des Martiens.
+> objectif Entre dans Luméria et trouve Maurice.
 
-@vicky_cage
-vicky: Grrr ! Sortez-moi de là !
-
-@arrivee_aresia
-> si !aresia_vue
-> drapeau aresia_vue dest:aresia
-effy(joie): Une ville sous des dômes ! Et tout le monde te ressemble, Maurice !
-maurice: Pas du tout ! Moi, j'ai une ceinture.
-maurice: Allons voir la Doyenne Ziloune, près de la fontaine. Elle a huit cents ans et elle ne se trompe jamais. Sauf sur la météo.
-> objectif Parle à la Doyenne Ziloune, près de la fontaine d'Arésia.
+@arrivee_lumeria
+> si !lumeria_vue
+> drapeau lumeria_vue dest:lumeria
+effy(joie): Une ville sous des dômes ! Et tout le monde ressemble à ma peluche !
+timeo: Ils ont l'air inquiets, non ? Et la moitié des lampes sont éteintes.
+> objectif Va à la rencontre de Maurice, à l'entrée de Luméria.
+> sinon
+> si boss:labo !depart_terre
+> scene depart_mars
 > fin
+> fin
+
+@maurice_accueil
+> si !maurice_vu
+> drapeau maurice_vu
+maurice(joie): EFFY ! C'est toi ! Le nez ! Je reconnais le nez !
+effy(joie): Maurice ! Tu es encore plus vert en vrai !
+maurice: Merci ! Tu es encore plus… rose ! Oh, je suis si content ! Et vous devez être Belle. J'ai lu sur les chats. Vous êtes les chefs de la Terre, n'est-ce pas ?
+belle: Il est très bien renseigné, ce garçon. Vous avez prévu des croquettes ?
+maurice: Elle a miaulé quelque chose. C'est un poème ?
+effy: Elle demande des croquettes. Maurice, ton cadeau marche ! Je parle avec les animaux !
+maurice: Je le savais ! Enfin, je l'espérais. La dernière personne à l'essayer s'était mise à comprendre les tables.
+> chapitre 10 La cité de Luméria
+maurice: Voici Luméria, la capitale. Une immense centrale lui donne sa lumière. Mais depuis des semaines, les quartiers s'éteignent, un par un.
+maurice: Et les cristaux noirs apparaissent partout. Il faut aider les habitants, ils ont vu des choses. Commençons par Bloup, Vesta et Krik. Et le petit Pim, il raconte de drôles d'histoires.
+> objectif Aide les habitants de Luméria : Bloup, Vesta, Krik et Pim.
+> sinon
+> si boss:labo
+maurice: Prêt à partir ! J'ai fait ma valise. Elle est vide, mais elle est faite.
+> sinon
+> si parle_pim parle_vesta parle_krik parle_bloup
+maurice: Les mines sont de l'autre côté du Canyon de Rouille, des serres et de l'usine. Je vous guide par radio. Courage !
+> soin
+> sinon
+maurice: Bloup, Vesta, Krik et Pim. Ils ont tous vu quelque chose de louche.
+> fin
+> fin
+> fin
+
+@bloque:lumeria
+effy: Maurice devait nous attendre à l'entrée de la ville. Allons d'abord lui parler.
 
 @ziloune
 > si !ziloune_vue
 > drapeau ziloune_vue
-ziloune: Approche, enfant de la Terre. Voilà donc celle qui a répondu.
-ziloune: Quatre Étincelles tiennent l'univers debout. Une par monde. Elles allument les étoiles, comme quatre allumettes très patientes.
-ziloune: Crados veut les réunir pour les souffler, toutes à la fois. Comme les bougies d'un gâteau. Et après… plus rien.
-effy: Mais pourquoi quelqu'un voudrait faire ça ?
-ziloune: Il faudra le lui demander. On ne détruit pas le ciel sans une bonne raison d'être triste.
-ziloune: L'Étincelle de Mars dort au-delà du Canyon de Rouille. Il l'a confiée à la Reine Mandibulle. Va vite.
+ziloune: Approche, enfant de la Terre. Voilà donc celle qui a ouvert le message.
+ziloune: J'ai huit cents ans, et j'ai connu Crados petit. Il démontait les horloges pour voir où se cachait le temps. Il remontait tout parfaitement. Et il se fâchait quand personne n'applaudissait.
+effy: Il n'a pas toujours été méchant, alors ?
+ziloune: Personne ne commence par là. Va, maintenant. Et garde ceci.
 > donne barriere
-> objectif Franchis le Canyon de Rouille, au nord d'Arésia.
-> sinon
-> si boss:ruche !ziloune_fin
-> drapeau ziloune_fin
-ziloune: Tu as sauvé l'Étincelle de Mars. Garde-la contre ton cœur, elle aime la chaleur.
-ziloune: Nos radars ont trouvé Crados sur ta planète, dans un pays de montagnes et de brumes. Longyun, en Chine. Ton vaisseau connaît le chemin.
-> objectif Prends le vaisseau, sur la place d'Arésia, et pars pour la Chine.
 > sinon
 ziloune: Bois de l'eau, dors bien, et ne fais jamais confiance à un gorille qui porte une couronne.
 > soin
 > fin
+
+@boutique_lumeria
+> si !parle_bloup
+> drapeau parle_bloup
+bloup: Bloup ! Catastrophe ! On m'a volé mes marchandises ! Cinq caisses ! Des bestioles avec des pinces, aux yeux violets !
+effy: Elles sont parties où ?
+bloup: Partout ! Le canyon, les mines, la glace… Et même plus loin, si ça se trouve ! Rapporte-m'en au moins trois, et je te ferai un prix d'ami. Un vrai.
+> quete marchandises Le marchand extraterrestre : retrouver trois marchandises volées
+> fin
+> si objet:marchandise>=3 !marchandises_ok
+> drapeau marchandises_ok
+> retire marchandise 3
+bloup(joie): Mes caisses ! Il ne manque que les biscuits. Et je crois savoir pourquoi, votre chat a des miettes.
+belle: Diffamation.
+> donne fortune
+> donne sous 3000
+> quete_finie marchandises
+> fin
+bloup: Tout est neuf ! Sauf ce qui est ancien ! Et tout est ancien !
+> si boss:usine
+> boutique lumeria2
+> sinon
+> boutique lumeria
 > fin
 
-@boutique_aresia
-bloup: Bloup ! Tout est neuf ! Sauf ce qui est ancien ! Et tout est ancien !
-> si boss:rouille
-> boutique aresia2
+@vesta
+> si !parle_vesta
+> drapeau parle_vesta
+vesta: Vous venez de la Terre ? Vous avez vu des cristaux noirs, là-bas aussi ?
+effy: J'en ai même un morceau. Bien emballé.
+> retire cristalnoir 1
+vesta: Merveilleux ! Enfin, horrible. Regardez : il ne brille pas, il AVALE la lumière. Et il chante. Une seule note, toujours la même. Ça rend les animaux fous.
+vesta: Il me faut un deuxième échantillon pour comparer. Il y en a dans les Serres Suspendues.
+> quete echantillon Vesta : rapporter un cristal noir des Serres Suspendues
 > sinon
-> boutique aresia
+> si echantillon_pris !echantillon_ok
+> drapeau echantillon_ok
+> retire cristalnoir 1
+vesta(joie): La même structure ! Ces cristaux ne poussent pas, on les FABRIQUE. À partir de lumière d'étoile. Quelqu'un presse les étoiles comme des oranges.
+effy: Crados…
+vesta: Prenez cette sphère, elle vous protégera un peu.
+> donne garde
+> donne sous 1200
+> quete_finie echantillon
+> sinon
+vesta: Une seule note. Toujours la même. Un si bémol. Je déteste le si bémol, maintenant.
+> fin
 > fin
 
 @krik
-> si !krik_vu
-> drapeau krik_vu
-krik: Catastrophe ! J'ai démonté l'ascenseur de la cité pour voir comment il marchait. Il marchait très bien.
-krik: Il me manque trois boulons martiens. Ils tournent à l'envers, vous ne pouvez pas les rater.
-> quete boulons Trois boulons martiens pour Krik
+> si !parle_krik
+> drapeau parle_krik
+krik: Mes robots ! Mes gentils robots de l'usine ! Ce matin, ils m'ont mis dehors ! MOI ! Leur papa !
+effy: Ils sont devenus méchants ?
+krik: Ils ont les voyants violets. Le contremaître leur fait fabriquer des tonnes de boulons, jour et nuit, pour on ne sait quoi. Allez voir l'usine, je vous en prie !
+krik: Et si vous croisez trois boulons martiens, ramenez-les-moi. J'ai démonté l'ascenseur pour voir comment il marchait. Il marchait très bien.
+> quete boulons Krik : trois boulons martiens pour l'ascenseur
 > sinon
 > si objet:boulon>=3 !boulons_ok
 > drapeau boulons_ok
 > retire boulon 3
 krik(joie): Mes boulons ! L'ascenseur remarche ! Enfin, il descend. C'est déjà la moitié du travail.
-krik: Prenez cette sphère. Elle rend plus fort. Moi, elle me fait surtout casser des tasses.
 > donne force
 > donne sous 1500
 > quete_finie boulons
@@ -427,13 +1029,19 @@ krik: Si quelqu'un vous demande, l'ascenseur est en maintenance. Depuis 2019.
 > fin
 
 @pim
-> si !pim_vu
-> drapeau pim_vu
+> si !parle_pim
+> drapeau parle_pim
+pim: Je l'ai vu ! Personne ne me croit, mais je l'ai vu ! Dans les conduits, sous la ville ! Un gorille GÉANT !
+effy: Un gorille ? Il était comment ?
+pim: Grand comme trois papas. Il parlait tout seul. Il disait : « Bientôt, bientôt, ils verront. » Et il portait une caisse de cailloux noirs. Il allait vers les vieilles mines.
+> son pc
+maurice|Voix de Maurice: Un gorille… vers les mines oubliées. Effy, ça m'inquiète. Ces mines sont fermées depuis l'époque où… enfin. Depuis longtemps.
+timeo: Il a hésité, là. Vous avez entendu ? Il a hésité.
+> donne pouvoir 2
+> objectif Franchis le Canyon de Rouille, au nord de Luméria, en direction des mines oubliées.
+> sinon
 pim: C'est vrai que sur la Terre, l'eau tombe du ciel ? Et que vous RENTREZ vous abriter ?
 effy(joie): C'est vrai. Mais des fois, on saute dans les flaques.
-pim: Des flaques… Il y en a qui ont de la chance. Tiens, un souvenir de Mars !
-> donne pouvoir 2
-> sinon
 pim: Quand je serai grand, je veux être une flaque.
 > fin
 
@@ -441,7 +1049,7 @@ pim: Quand je serai grand, je veux être une flaque.
 > si !nova_vue
 > drapeau nova_vue
 nova: Vous avez vu la Tour des Étoiles ? Elle apparaît la nuit, entre les mondes. Cinquante étages.
-nova: On dit qu'au sommet dort une épée née d'une aurore. Personne n'est jamais revenu avec. Certains sont revenus avec une chaussette.
+nova: On dit que des trésors y dorment, pour ceux qui ne marchent jamais seuls. Personne n'est revenu du sommet. Certains sont revenus avec une chaussette.
 > drapeau dest:tour
 nova: J'ai noté sa position dans ton vaisseau. Mais sois forte, avant d'y aller !
 > quete tour Atteindre le sommet de la Tour des Étoiles
@@ -449,7 +1057,7 @@ nova: J'ai noté sa position dans ton vaisseau. Mais sois forte, avant d'y aller
 > si tour>=50 boss:tour50 !tour_ok
 > drapeau tour_ok
 nova(joie): Tu as gravi toute la Tour ?! Alors, qu'est-ce qu'il y a, tout en haut ?
-effy: Une épée magnifique. Et une jolie vue.
+effy: Une très jolie vue. Et de la place pour s'asseoir à plusieurs.
 > donne echo
 > quete_finie tour
 > sinon
@@ -470,13 +1078,9 @@ gorn(joie): Huit ! Tu as le coup d'œil, petite. Prends, je n'en ai plus l'usage
 > donne hate
 > donne sante2 4
 > quete_finie moustikraz
-> si !gardoscars
-> drapeau gardoscars
-gorn: Et si tu t'ennuies… Dix Gardoscars. Dans les ruines. Des costauds.
 > quete gardoscars Gorn : chasser 10 Gardoscars
-> fin
 > sinon
-> si tue:gardoscar>=10 gardoscars !gardoscars_ok
+> si tue:gardoscar>=10 moustikraz_ok !gardoscars_ok
 > drapeau gardoscars_ok
 gorn: Dix Gardoscars… Je peux prendre ma retraite tranquille. Une deuxième fois.
 > donne garde
@@ -491,47 +1095,35 @@ gorn: Ouvre le Bestiaire, dans ton menu : il montre les faiblesses de ce que tu 
 @arrivee_rouille
 > si !rouille_vue
 > drapeau rouille_vue
-maurice: Le Canyon de Rouille. Autrefois, il y avait un océan ici. Puis quelqu'un a enlevé le bouchon.
-vicky: Je sens quelqu'un ! Quelqu'un qui a peur, et qui fait semblant que non. Par là !
+maurice|Voix de Maurice: Kssh… Le Canyon de Rouille. Autrefois, il y avait un océan ici. Puis quelqu'un a enlevé le bouchon.
+vicky: Je sens des caisses. Et des voleurs. Les voleurs sentent le métal et la culpabilité.
 > fin
 
-@fox_cage
-fox: Bonjour, bonjour. Ne regardez pas la cage, je suis en vacances.
-
 @boss_pincefer
-fox: Ah, du public ! Mesdames, messieurs, vous arrivez au meilleur moment : celui où je m'évade.
-pincefer|Pincefer le rouillé: Tais-toi, renard ! Tu dis ça depuis onze jours !
-fox: Et chaque jour, je suis plus près du but, mon cher boulon.
-effy: On va te sortir de là !
-pincefer|Pincefer le rouillé: Personne ne sort ! J'ai une foreuse au bout de la queue et je sais m'en servir !
+pincefer|Pincefer le rouillé: À MOI ! Caisses à MOI ! Tout ce qui brille est à MOI !
+effy: Ces caisses appartiennent à Bloup ! Rends-les !
+pincefer|Pincefer le rouillé: Le caillou violet dit : « Prends. » Alors je prends ! J'ai une foreuse au bout de la queue et je sais m'en servir !
+timeo: Moi j'ai un bouclier au bout du bras et je sais à peu près m'en servir !
 > combat pincefer
-> son coffre
-fox(joie): Et voilà ! Exactement comme je l'avais prévu. Je m'appelle Fox. Aventurier, poète, et parfois voleur de poules, mais c'est du passé.
-vicky: Je le savais ! Il sent la poule !
-fox: C'est mon parfum, chère amie. Petite demoiselle, tu m'as sauvé : ma ruse est à toi. Et mes crocs avec.
-> drapeau fox_la
-> rejoint fox
-belle: Un chien, un renard et un extraterrestre. Il ne manque plus qu'un poisson rouge.
-effy(joie): On est une vraie équipe, maintenant !
-fox: En prison, j'ai beaucoup écouté. Crados a donné l'Étincelle à une reine, au fond d'une ruche. Après les serres : l'usine, les mines, la glace, les ruines, et un volcan.
+pincefer|Pincefer le rouillé: Oh… Ma tête… Qu'est-ce que je fais avec quarante caisses et une baignoire ? Prends-en une. Prends la baignoire, si tu veux.
+> donne marchandise
 > donne sous 900
-> objectif Traverse les Serres Suspendues. La Ruche est loin, au bout du chemin.
+> objectif Traverse les Serres Suspendues, puis l'Usine à Boulons.
 
 @arrivee_serres
 > si !serres_vues
 > drapeau serres_vues
 effy(joie): Un jardin ! Sur Mars !
-maurice: C'est ici que poussent nos légumes. Avant, les tomates étaient gentilles. Maintenant, certaines mordent.
+maurice|Voix de Maurice: C'est ici que poussent nos légumes. Avant, les tomates étaient gentilles. Maintenant, certaines mordent.
 vicky: Moi aussi, je mords. On va bien s'entendre.
 > fin
 
 @jardinier
 > si !jardinier_vu
 > drapeau jardinier_vu
-jardinier: Chut ! Les Vrillons dorment. Je leur chante des berceuses, mais Crados est passé, et il leur a chanté… autre chose.
-effy: Crados a chanté ?
-jardinier: Une chanson très vieille, très triste. Sur une lune, et quelqu'un qui attend. Même les tomates ont pleuré.
-jardinier: Tenez, un peu de ma tisane. Elle guérit tout, sauf le chagrin des gorilles.
+jardinier: Chut ! Les Vrillons dorment. Je leur chante des berceuses, mais le caillou noir chante plus fort que moi.
+effy: Où est-il, ce caillou ?
+jardinier: Plus loin, sous les courges. Je n'ose pas y toucher. Une courgette l'a fait. Elle m'a insulté.
 > soin
 > donne pouvoir 3
 > sinon
@@ -539,99 +1131,314 @@ jardinier: Fais dodo, petite courgette, fais dodo, t'auras de l'eau…
 > soin
 > fin
 
+@echantillon1
+> son glace
+*: Sous une feuille large comme une table, un cristal noir bourdonne. Une seule note. Toujours la même.
+effy: Je le prends pour Vesta. Bien emballé. Avec deux chaussettes de Timéo.
+timeo: Hé ! Je me demandais où elles étaient !
+> donne cristalnoir 1
+> drapeau echantillon_pris
+
+@arrivee_usine
+> si !usine_vue
+> drapeau usine_vue
+*: Toc. Toc. Toc. Des milliers de boulons tombent dans des milliers de caisses, exactement en même temps.
+timeo: Trois milliards de boulons. Mais qu'est-ce qu'on peut bien construire, avec trois milliards de boulons ?
+belle: Quelque chose de trop gros. C'est toujours quelque chose de trop gros.
+> fin
+
+@boss_contremaitre
+contremaitre|Contremaître Écrou: Hep ! Vous êtes en retard ! Où sont vos casques ? Où sont vos boulons ?
+effy: On ne travaille pas ici, monsieur ! Krik est inquiet pour ses robots !
+contremaitre|Contremaître Écrou: Le grand Crados a commandé TROIS MILLIARDS de boulons ! Pour l'Éteigneur ! On ne rentre pas à la maison avant !
+effy: L'Éteigneur ? C'est ça, le nom de sa machine ?
+contremaitre|Contremaître Écrou: J'en ai trop dit. AU TRAVAIL !
+> combat contremaitre
+contremaitre|Contremaître Écrou: Pouce… C'est la pause. Ma première depuis 1987. C'est… c'est agréable, dites donc.
+*: Un par un, les voyants violets des robots redeviennent verts.
+> donne boulon
+> donne sous 1200
+> objectif Entre dans les mines oubliées.
+
 @arrivee_cristal
 > si !cristal_vu
 > drapeau cristal_vu
-fox: Regardez-moi ces merveilles ! Si j'avais des poches, je serais riche.
-maurice: Ces cristaux gardent les souvenirs de ceux qui passent. En tendant l'oreille, on peut les entendre.
+> chapitre 11 Les mines oubliées
+maurice|Voix de Maurice: Vous y êtes. Personne n'est entré là depuis des années. Officiellement.
+effy: Il y a des lampes allumées, Maurice. Et des traces de pas. Des ÉNORMES traces de pas.
+maurice|Voix de Maurice: … Oh.
+timeo: Il recommence. Il a dit « oh » bizarrement.
+> objectif Explore les mines et cherche des traces de l'ancienne expédition.
 > fin
 
-@cristal_memoire
-> musique souvenir
-> son glace
-*: Un grand cristal s'allume. À l'intérieur, une image tremble : une petite cabine de métal, un hublot, et une toute petite main poilue contre la vitre.
-voix|Une voix d'enfant: Ils ont dit qu'ils revenaient demain. Demain, c'est quand ?
-> attendre 0.8
-effy: C'était… un bébé gorille ? Tout seul, dans l'espace ?
-belle: Ce souvenir est très ancien. Il date des premières fusées.
-vicky: Il attendait quelqu'un. Moi aussi, j'ai attendu devant une porte, une fois. C'est long.
-> drapeau souvenir1
-> musique zone
+@carnet1
+*: Par terre, une page arrachée. L'écriture est petite, serrée, et chaque phrase est soulignée trois fois.
+*: « Jour 12. Les cristaux répondent. Avec assez de lumière, on peut les faire pousser. Les autres disent que c'est dangereux. Les autres ont toujours peur. »
+effy: Un scientifique a travaillé ici.
+> donne document 1
+
+@carnet2
+*: Une deuxième page, coincée sous une foreuse encore tiède.
+*: « Jour 40. Ils ont refusé mon projet. Ils ont ri. Un jour, ils lèveront la tête, et il n'y aura plus rien à voir. Signé : C… »
+timeo: C… comme Camille ? Comme Christophe ?
+effy: Comme Crados.
+belle: Un méchant qui tient un journal intime. C'est toujours comme ça qu'on les attrape.
+> donne document 1
+> objectif Suis la piste de l'expédition jusqu'aux vestiges, plus loin.
 
 @arrivee_ruines
 > si !ruines_vues
 > drapeau ruines_vues
-maurice: Les Anciens ont bâti ces murs avant l'invention des Martiens. C'est dire si c'est vieux.
-fox: « Que nul n'entre ici s'il n'est poli. » C'est écrit sur la porte.
+maurice|Voix de Maurice: Les Anciens ont bâti ces murs avant l'invention des Martiens. L'expédition campait là.
+timeo: « Que nul n'entre ici s'il n'est poli. » C'est écrit sur la porte.
 effy: Bonjour, les ruines ! On ne fait que passer !
 > fin
 
 @boss_gardien
 gardien|Gardien des Anciens: BONJOUR. MERCI D'AVOIR DIT BONJOUR. CELA FAIT QUATRE MILLE ANS.
-effy: Oh ! De rien ! On peut passer ?
-gardien|Gardien des Anciens: NON. DÉSOLÉ. LE RÈGLEMENT EXIGE UN COMBAT. JE LE REGRETTE SINCÈREMENT.
+effy: Oh ! De rien ! On cherche ce que l'expédition a laissé. On peut passer ?
+gardien|Gardien des Anciens: LE GRAND SINGE N'AVAIT PAS DIT BONJOUR. IL A PRIS UNE ÉTOILE DANS LE MUR. DÉSOLÉ, LE RÈGLEMENT EXIGE UN COMBAT.
 belle: Enfin un ennemi bien élevé.
 > combat gardien
-gardien|Gardien des Anciens: COMBAT TERMINÉ. C'ÉTAIT TRÈS AGRÉABLE. LA RUCHE EST DERRIÈRE LE VOLCAN. ATTENTION À LA MARCHE.
+gardien|Gardien des Anciens: C'ÉTAIT TRÈS AGRÉABLE. TENEZ : LE SINGE AVAIT OUBLIÉ CECI.
+*: C'est un plan. Un plan du Mont Olympe, avec une croix au milieu et un mot : « LABO ».
+> donne document 1
 > donne pouvoir2 1
-> objectif Franchis le Mont Olympe, puis entre dans la Ruche écarlate.
+> chapitre 12 Le laboratoire interdit
+maurice|Voix de Maurice: Le Mont Olympe… Je viens vous rejoindre. Ne m'attendez pas, mais… je viens.
+> objectif Traverse la Mer de Glace, puis le Mont Olympe, jusqu'au laboratoire secret.
 
-@arrivee_ruche
-> si !ruche_vue
-> drapeau ruche_vue
-effy: Ça colle. Et ça sent… le miel ?
-belle: Si quelqu'un met une patte dans cette chose et qu'il essaie ensuite de me faire un câlin, je ne réponds de rien.
-fox: L'Étincelle est là. Je sens mes moustaches frétiller.
+@arrivee_glace
+> si !glace_vue
+> drapeau glace_vue
+belle: On passe du four au congélateur. Cette planète n'a aucun sens de la mesure.
+timeo: Mon bouclier colle à ma main. C'est pratique. Enfin, je crois.
 > fin
 
-@boss_mandibulle
-mandibulle|Reine Mandibulle: QUI ose entrer dans MON palais sans s'essuyer les pattes ?
-effy: Rends-nous l'Étincelle, Majesté ! Si Crados la souffle, votre ruche disparaîtra aussi !
-mandibulle|Reine Mandibulle: Mensonge ! Il m'a juré qu'il m'épargnerait ! Moi, et mes soixante mille enfants !
-fox: Il a aussi promis une couronne au Baron, et de la compagnie à l'Écho. Vous voyez le genre.
-mandibulle|Reine Mandibulle: … Il est tard pour changer d'avis. Et j'ai ma FIERTÉ !
-> combat mandibulle
-mandibulle|Reine Mandibulle: Assez… Vous vous battez comme une famille. Je connais ça. Prenez l'Étincelle.
-> donne etincelle 1
-> son sauvegarde
-crados|Une voix terrible: MANDIBULLE ! JE T'AVAIS POURTANT PRÉVENUE.
-> tremble
-crados: Voilà donc la petite puce qui répond à mes messages. Garde ton Étincelle. Il m'en reste trois à cueillir.
-effy(peur): Crados ! Pourquoi tu fais ça ?
-crados: PARCE QUE LE CIEL M'A MENTI. Rentre chez toi, enfant. Tant que tu en as un.
-> attendre 0.8
-vicky: Il est grand. Il est TRÈS grand.
-effy: Il avait l'air… triste. Vous n'avez pas trouvé ?
-mandibulle|Reine Mandibulle: Mes éclaireuses l'ont vu filer vers la planète bleue. Rentrez à Arésia, la Doyenne saura où.
-> drapeau dest:longyun
-> objectif Parle à la Doyenne Ziloune, puis prends le vaisseau pour la Chine.
-> aller aresia -6,4;160
+@frimas
+> si !frimas_vu
+> drapeau frimas_vu
+frimas: Bienvenue sur le toit du monde ! Je pêche. Il n'y a pas de poisson, mais il y a le silence.
+frimas: L'autre nuit, un très grand monsieur en blouse blanche s'est assis là, à côté de mon trou. Il regardait les étoiles en les comptant sur ses doigts.
+effy: Il n'était pas méchant ?
+frimas: Il m'a demandé si je trouvais son plan génial. J'ai dit que je n'avais pas compris. Il s'est vexé. Il est susceptible, ce monsieur.
+> soin
+> donne sante2 3
+> sinon
+frimas: Ça mord ? Non. Tant mieux.
+> soin
+> fin
 
-# ============================== CHINE ==============================
+@arrivee_volcan
+> si !volcan_vu
+> drapeau volcan_vu
+effy: Le labo est là-dedans. Dans un volcan. Il ne pouvait pas louer un garage, comme tout le monde ?
+vicky: Le sol me brûle les coussinets. Je propose qu'on coure.
+> fin
+
+@boss_magmator
+magmator|Magmator: GROUUUUM ! QUI MARCHE SUR MON VENTRE ?
+timeo: Il est… plus gros que sur les cartes postales.
+magmator|Magmator: UN SINGE A CREUSÉ UNE PORTE DANS MON DOS. JE DORMAIS DEPUIS DEUX MILLIONS D'ANNÉES. JE FAISAIS UN SI JOLI RÊVE.
+effy: Vous pourriez vous rendormir ? On ferait très doucement !
+magmator|Magmator: TROP TARD. JE SUIS RONCHON.
+> combat magmator
+magmator|Magmator: Ouah… Ça m'a fatigué. La porte est là. Fermez bien derrière vous. Bonne… nuit…
+> donne sous 2000
+> objectif Entre dans le laboratoire interdit.
+
+@arrivee_labo
+> si !labo_vu
+> drapeau labo_vu
+maurice: Me voilà ! J'ai couru. Je ne cours jamais. Je comprends pourquoi.
+effy: Maurice ! Tu connais cet endroit ?
+maurice: … Oui. Je le reconnais. C'était le laboratoire de Crados.
+timeo: Tu le CONNAIS ? Personnellement ?
+maurice: Avançons. Je vous expliquerai. Je vous le promets.
+> objectif Explore le laboratoire de Crados.
+> fin
+
+@labo_photo
+*: Sur un bureau, une photo dans un cadre. Des savants en blouse blanche. Au milieu, un gorille immense, avec un nœud papillon. Et à côté de lui… un petit Martien vert.
+effy: Maurice. C'est toi.
+maurice: C'était le jour de l'inauguration. Il avait mis son plus beau nœud papillon. Personne n'a pensé à lui faire un compliment. Moi non plus.
+
+@labo_machine
+> son elan
+*: Au centre de la pièce, une maquette. Une étoile en verre, prise dans des griffes de métal.
+maurice: Le Cœur des Étoiles. On voulait concentrer un tout petit peu d'énergie stellaire. Pour chauffer les maisons. Rien de plus.
+maurice: Et puis Crados a compris qu'on pouvait en prendre beaucoup plus. De quoi devenir invincible.
+belle: Et il s'est servi.
+
+@boss_gardeprofond
+> chapitre 13 Le gardien des profondeurs
+*: Le sol s'ouvre. Une main de métal, grande comme une voiture, se pose sur le bord.
+gardeprofond|Gardien des Profondeurs: SÉCURITÉ. LABORATOIRE FERMÉ. EMPLOYÉ MAURICE : LICENCIÉ. VISITEURS : À ÉCRASER.
+maurice: C'est Boulon ! Notre robot de sécurité ! Il arrosait les plantes ! Qu'est-ce que Crados t'a fait, Boulon ?
+effy: Il a des boucliers d'énergie ! Tapez quand ils tombent !
+> combat gardeprofond
+> son pc
+*: Le géant se fige. Une petite trappe s'ouvre dans sa poitrine. Dedans : un disque de données, et un arrosoir minuscule.
+> donne disque 1
+> chapitre 14 Le secret de Maurice
+maurice: Le disque contient trois coordonnées. Une forêt, en Chine. Une installation secrète, dans le désert du Nevada. Et un endroit inconnu, ici, sur Mars.
+effy: Maurice. Tu devais nous expliquer.
+maurice: Je travaillais avec Crados, sur le Cœur des Étoiles. J'étais son ami. Enfin, je crois. Je l'ai vu voler les premiers plans de la machine. Je l'ai vu, et je n'ai rien dit.
+maurice: J'ai eu peur. Alors, quand les étoiles ont commencé à s'éteindre… J'ai envoyé un message. À tout le monde. Parce que c'était ma faute.
+> attendre 0.6
+effy: Tu as eu peur, et tu n'as rien dit. Et après, tu as eu peur, et tu as appelé huit milliards de personnes. C'est déjà beaucoup mieux.
+effy: On peut encore réparer, Maurice. Mais pas tout seul.
+maurice: … Tu voudrais bien de moi ? Dans l'équipe ? Pour de vrai ?
+vicky: Il sent la limonade et la sincérité. Je vote oui.
+belle: Il me croit chef de la Terre. Je vote oui.
+> rejoint maurice
+maurice(joie): J'ai mon pistolet énergétique ! Je n'ai jamais tiré sur quelqu'un. Une fois, sur un grille-pain. Il l'avait cherché !
+> attendre 0.4
+*: Effy ramasse un éclat bleu, au pied du robot. Un cristal pur, sans une goutte de noir. Il se glisse tout seul dans la garde de l'épée.
+> evolue effy2
+effy: Elle est… plus légère. Et elle brille !
+> drapeau partir trajet_terre labo_fini
+> objectif Rentre à Luméria, puis prends le vaisseau.
+> aller lumeria 0,14;180
+
+@depart_mars
+> drapeau depart_terre
+timeo: Effy… Il faut que je te dise. Ma mère a réussi à appeler le standard de Mars. J'ai des devoirs. Et elle a sa voix de quand elle sourit mais que ce n'est pas bon signe.
+effy: Tu dois rentrer ?
+timeo: Krik me ramène avec sa navette. Mais je reste sur le coup ! Je surveille le village ! Et dès que tu repasses, je remonte à bord !
+> quitte timeo
+belle: Il va me manquer. Ne le répétez pas. Je nierai.
+maurice: Une dernière chose. Ma collection ! Des bibelots martiens. J'en ai laissé un peu partout, pendant mes voyages. Si vous en voyez trois qui clignotent…
+> quete bibelots La collection de Maurice : retrouver trois bibelots martiens
+> objectif Prends le vaisseau, sur la place de Luméria, et mets le cap sur la Terre.
+
+# ============================== ACTE III : LES SECRETS DE LA TERRE ==============================
+@retour_valclair
+> drapeau retour_vu
+> chapitre 16 Les retrouvailles au village
+maman(joie): EFFY ! Elle est là ! Luigi, elle est LÀ !
+*: Tout le village accourt. Élodie, Luigi, Jeannine, Gina, Gérald. Les gens regardent Maurice. Maurice regarde la fontaine.
+gina: Il est tout vert, ce petit. Il ne mange pas assez.
+maurice: Bonjour, madame. Je viens en paix. Et j'ai un petit creux.
+belle: Mon coussin. Dites-moi que personne n'a touché à mon coussin.
+> objectif Retrouve Timéo et Aurora, sur la place du village.
+
+@timeo_retour
+> si !timeo_revenu
+> drapeau timeo_revenu
+timeo(joie): Effy ! J'ai fait mes devoirs ! Tous ! Même ceux de la semaine prochaine ! Ma mère a cru que j'étais malade.
+effy: Tu m'as manqué !
+timeo: J'ai monté la garde. Une poule a traversé. Je l'ai laissée passer, elle avait l'air gentille.
+belle: Je suis contente de le revoir. Voilà, c'est dit, on n'en parle plus.
+> rejoint timeo
+timeo: Viens ! Aurora t'attend depuis ce matin. Elle a au moins cinquante questions.
+> fin
+
+@aurora
+> si !timeo_revenu
+aurora: Effy ! Timéo te cherche partout ! Il a dit que c'était « top secret », en criant.
+> sinon
+> si !aurora_vue
+> drapeau aurora_vue
+aurora(joie): Cousine !
+effy(joie): Aurora ! Tu as encore changé de lunettes !
+aurora: Toi, tu as changé de planète. Raconte. TOUT. Depuis le début. Et n'oublie pas les détails.
+*: Effy raconte. Le message, l'épée, le blaireau, les dunes, les mines, le robot qui arrosait les plantes. Aurora ne cligne presque pas des yeux.
+aurora: Et le cristal noir ? Tu en as un ? Je peux le voir ?
+effy: Juste un éclat, dans la poche de Maurice. Mais ne le touche…
+> son glace
+> anim aurora magie
+*: Aurora tend la main. Une lumière dorée apparaît autour de ses doigts. Doucement. Comme si elle avait toujours été là.
+maurice(peur): Par mes deux antennes !
+aurora: C'est moi qui fais ça ? C'est normal ? Ça ne fait pas mal. C'est tiède.
+maurice: Ce n'est pas normal du tout. C'est… merveilleux. Je crois que tu as une affinité naturelle avec l'énergie stellaire. Je n'avais vu ça que dans les livres. Les très vieux livres.
+> chapitre 17 Aurora et le cristal mystérieux
+maurice: Approche encore. Tout doucement. Si je ne me trompe pas, tu pourrais neutraliser les cristaux noirs.
+aurora: Et si tu te trompes ?
+maurice: Je ne me trompe presque j—
+> blanc
+> son foudre
+> tremble
+> clair
+*: Une vague d'énergie violette traverse le village. Les volets claquent. Au loin, vers la lisière, quelque chose hurle.
+aurora(peur): Pardon ! Pardon, je n'ai pas fait exprès !
+effy: Ce n'est pas ta faute. Il y a des créatures, là-bas ! Il faut protéger le village !
+aurora: Je viens avec toi. C'est moi qui les ai réveillées. Et je veux comprendre ce que j'ai dans les mains.
+*: Mamie Jeannine sort de chez elle avec un long bâton, terminé par une étoile de cristal.
+jeannine: Il était planté à côté de l'épée, dans l'herbe brûlée. J'ai toujours pensé que c'était pour les rideaux. Je crois qu'il est pour toi, ma chérie.
+> rejoint aurora
+> objectif Protège le village : repousse les créatures à la lisière.
+> aller lisiere
+> sinon
+aurora: Je suis prête. Je crois. Oui. Non. Oui !
+> fin
+> fin
+
+@arrivee_lisiere
+> si !lisiere_vue
+> drapeau lisiere_vue
+effy: Aurora, reste derrière moi. Si ça tourne mal, tu cours.
+aurora: Si ça tourne mal, je te soigne. Regarde, quand je pense à quelqu'un que j'aime, ça brille plus fort.
+belle: Une magicienne qui soigne. Enfin quelqu'un d'utile.
+> fin
+
+@boss_vaguenoire
+*: Entre les sapins, des centaines d'éclats noirs s'assemblent. Une jambe. Deux bras. Et deux yeux violets.
+vaguenoire|Vague noire: … LUMIÈRE … DONNEZ …
+maurice: C'est le cristal d'Aurora ! Il a attiré tous les autres !
+aurora: Il a faim. Je le sens. Il n'est même pas méchant. Il a juste… tellement faim.
+> combat vaguenoire
+> anim aurora magie
+> son soin
+*: Aurora pose la main sur le dernier éclat. Le noir s'en va, comme de l'encre dans l'eau. Il reste un petit cristal transparent.
+aurora: J'ai réussi ! Vous avez vu ? Il est redevenu propre !
+maurice(joie): Purifié ! Elle a PURIFIÉ un cristal noir ! C'est impossible ! C'est formidable !
+effy(joie): Aurora, il faut que tu viennes avec nous en Chine.
+aurora: J'ai déjà fait mon sac. Hier soir. Au cas où.
+> donne reveil
+> donne sous 2500
+> drapeau pret_chine trajet_chine
+> objectif Dis au revoir à la famille, puis monte dans le vaisseau, posé derrière le village.
+> aller valclair 3,14;190
+
+@depart_valclair
+*: Le vaisseau attend, posé dans le pré. Une vache le regarde.
+> si longyun_vue
+> voyage
+> sinon
+> choix Décoller pour la Chine | Pas encore
+> si choix=1
+maman: Vous mettez vos ceintures ! Et vous vous tenez la main pour traverser les galaxies !
+> son vaisseau
+> noir
+> attendre 0.5
+> aller nef
+> fin
+> fin
+
 @arrivee_longyun
 > si !longyun_vue
 > drapeau longyun_vue
-effy(joie): On est revenus sur Terre ! Regardez ces montagnes !
+> chapitre 18 La forêt des Murmures
+effy(joie): Regardez ces montagnes ! On dirait qu'elles flottent !
 maurice: Et cette chose, qui tombe du ciel ? C'est donc ÇA, la pluie ? Oh. Ça me chatouille les antennes.
-fox: Des empreintes énormes. Des peaux de banane partout. Soit Crados est passé par ici, soit c'était un très grand pique-nique.
 > objectif Parle à Maître Wen, au centre de Longyun.
 > fin
 
 @wen
 > si !wen_vu
 > drapeau wen_vu
-wen: Une épée, un chat, un chien, un renard et un petit homme vert. Hier, j'ai rêvé exactement la même chose. J'ai cru que c'était les raviolis.
-effy: Bonjour Maître Wen. On cherche un gorille avec une couronne.
-wen: Il monte vers le Temple du Serpent-Monde. L'Étincelle de Jade y dort, gardée par Long-Sifflard. Un vieil ami à moi. Un peu susceptible.
-wen: Le chemin passe par les bambous, les rizières, les monts, puis la Muraille. Marche lentement. Le bambou aussi pousse lentement, et regarde-le.
+wen: Une épée, un chat, un chien, deux enfants de plus et un petit homme vert. Hier, j'ai rêvé exactement la même chose. J'ai cru que c'étaient les raviolis.
+effy: Bonjour Maître Wen. On cherche une installation secrète, dans la forêt de bambous.
+wen: La forêt des Murmures. Autrefois, les animaux y parlaient. Pas comme toi et moi : mieux. Et puis certains ont disparu. Les autres se sont tus.
+wen: On raconte qu'au-delà des montagnes, un temple garde un morceau d'étoile. Marche lentement, petite. Le bambou aussi pousse lentement, et regarde-le.
 > donne hate
-> objectif Suis la piste de Crados à travers la Forêt de Bambous.
+> quete bavards La forêt des animaux bavards : découvrir pourquoi les animaux ne parlent plus
+> objectif Explore la forêt de bambous, au nord de Longyun.
 > sinon
-> si boss:temple !wen_fin
-> drapeau wen_fin
-wen: Long-Sifflard m'a écrit. Il s'excuse pour les flammes. Il a joint une boîte de gâteaux.
-wen: Tes amis de Mars ont appelé. Crados est parti vers l'ouest, loin, dans un désert où l'on cache des secrets. Le Nevada.
-> objectif Prends le vaisseau pour le Nevada.
+> si boss:temple
+wen: Le temple a chanté, cette nuit. Tout Longyun l'a entendu. Merci, petite flamme.
+> soin
 > sinon
 wen: Celui qui court après le gorille se fatigue. Celui qui court après le goûter arrive toujours à l'heure.
 > soin
@@ -639,7 +1446,7 @@ wen: Celui qui court après le gorille se fatigue. Celui qui court après le go�
 > fin
 
 @boutique_longyun
-meilin: Bienvenue ! Le thé est offert. Les épées, en revanche, sont payantes.
+meilin: Bienvenue ! Le thé est offert. Le reste, en revanche, est payant.
 > boutique longyun
 
 @bao
@@ -697,25 +1504,81 @@ huo: Zzzz… Hein ? Je ne dormais pas.
 @arrivee_bambous
 > si !bambous_vus
 > drapeau bambous_vus
-effy: On dirait une forêt de crayons géants.
-belle: J'ai une envie terrible d'y faire mes griffes. Toutes mes griffes.
+aurora: Écoutez… Rien. Même pas un oiseau.
+effy: Hé ho ! Il y a quelqu'un ? N'ayez pas peur, je parle votre langue !
+belle: Ils ont peur, justement. Je les sens. Des dizaines de paires d'yeux.
+> objectif Cherche un animal qui accepte de parler, dans la forêt de bambous.
 > fin
 
-@empreintes
-> musique souvenir
-fox: Attendez. Regardez ces empreintes. Ici, le gorille s'est arrêté. Longtemps.
-effy: Il a dessiné quelque chose dans la terre… Une fusée. Et un petit bonhomme, avec une blouse blanche.
-maurice: Il a barré le bonhomme. Puis il a effacé la barre. Puis il l'a refaite.
-vicky: On fait ça, quand on est fâché contre quelqu'un qu'on aime.
-> drapeau souvenir2
-> musique zone
+@panda
+> si !panda_vu
+> drapeau panda_vu
+panda: Mmmh… Chut. On ne parle plus, ici. Ça attire les cliquetants.
+effy: Les cliquetants ? Des machines à pattes ?
+panda: Elles sont venues avec les cristaux. Elles emportent ceux qui font du bruit. Alors les bavards se sont tus. Moi, je mâche. C'est discret, mâcher.
+panda: Tu devrais voir le renard. Près de l'ancien temple de pierre, au bout du chemin. Il se bat tout seul contre eux, depuis des semaines. Il est très doué. Et très désagréable.
+> donne sante2 4
+> objectif Trouve le renard, au bout de la forêt de bambous.
+> sinon
+> si boss:racines !bavards_ok
+> drapeau bavards_ok
+panda(joie): Tu entends ? Les grillons ! Les merles ! Et ma belle-sœur ! Ils reparlent TOUS !
+panda: … C'est très bruyant. Merci quand même.
+> donne echo
+> donne sous 6000
+> quete_finie bavards
+> sinon
+panda: Mâche, mâche. Tout s'arrange, quand on mâche.
+> soin
+> fin
+> fin
+
+@bloque:bambous
+fox: Un pas de plus et vous tombez dans mon piège. Il est très bien, mon piège. Venez plutôt me parler.
+
+@fox_rencontre
+> si !fox_la
+> drapeau fox_la
+> chapitre 19 Fox, le renard solitaire
+fox: Plus un geste. Deux dagues, six pièges, et je suis de mauvaise humeur. Que veulent des humains dans MA forêt ?
+effy: On ne te veut pas de mal. On cherche ce qui fabrique les cristaux noirs.
+fox: Tu… parles renard ? Avec un accent affreux, mais tu parles renard.
+effy: Le panda nous a dit que tu te battais tout seul.
+fox: C'était mon territoire. Trente-deux terriers, quatorze nids, et une source avec des écrevisses. Les cliquetants ont tout pris. J'en casse un, il en vient trois.
+fox: Je n'ai besoin de personne.
+effy: Moi non plus, je croyais. Et puis j'ai eu Belle. Et Timéo. Et tout le monde. On t'aide à récupérer ton territoire, et après, tu fais ce que tu veux.
+fox: … À une condition. On ne me donne pas d'ordres.
+effy(joie): D'accord !
+fox: C'est un ordre, ça, « d'accord » ?
+effy: Non.
+fox: Alors d'accord.
+belle: Super… Encore quelqu'un qui veut donner son avis. On était pourtant très bien avec Maurice et Timéo.
+fox: Je pourrais dire la même chose de toi, petite boule de poils.
+belle(peur): BOULE DE… ! Effy ! Il a dit « boule de poils » ! À MOI !
+> rejoint fox
+> quete territoire Le territoire de Fox : aider les animaux à revenir
+> objectif Suis Fox à travers son territoire : les rizières, le fleuve et les montagnes.
+> fin
 
 @arrivee_rizieres
 > si !rizieres_vues
 > drapeau rizieres_vues
-effy(joie): Le ciel est par terre !
-maurice: Des centaines de flaques bien rangées ! Il faut que j'envoie une photo à Pim.
+> chapitre 20 Le territoire perdu
+fox: Ici, il y avait des hérons. Quarante-trois. Je les comptais le soir, pour m'endormir.
+aurora: Et maintenant ?
+fox: Maintenant, je dors mal.
+> objectif Traverse les rizières, et cherche les nids au bout des petits chemins.
 > fin
+
+@territoire_nids
+*: Des nids renversés, dans les roseaux. Dans l'un d'eux, une plume blanche, et un héron tout maigre qui n'ose pas bouger.
+effy: N'aie pas peur. Fox est revenu. On va chasser les machines.
+fox: … Bonsoir, numéro vingt-sept.
+*: Le héron pose son bec sur la tête du renard, une seconde. Puis il s'envole prévenir les autres.
+> var animaux 1
+> donne plume 2
+vicky: Tu pleures ?
+fox: C'est le pollen.
 
 @paysan
 > si !paysan_vu
@@ -729,85 +1592,305 @@ paysan: Un bol de riz par jour, et on voit loin. Deux bols, et on fait la sieste
 > soin
 > fin
 
+@arrivee_fleuve
+> si !fleuve_vu
+> drapeau fleuve_vu
+aurora: Oh… Les lucioles. On dirait que le ciel s'est assis sur l'eau.
+timeo: J'aimerais que ma mère voie ça.
+> fin
+
+@passeur
+> si !passeur_vu
+> drapeau passeur_vu
+passeur: Je fais traverser les gens depuis soixante ans. La semaine dernière, un gorille a payé avec une couronne en or. Je lui ai rendu la monnaie.
+fox: Crados a pris un bateau ?
+passeur: Il a râlé tout le long. Trop lent, trop humide, pas assez grand pour lui. Je lui ai dit que le fleuve ne faisait pas de taille sur mesure.
+> soin
+> donne pouvoir2 1
+> quete luciolunes Le passeur Yu : chasser 10 Luciolunes
+> sinon
+> si tue:luciolune>=10 !luciolunes_ok
+> drapeau luciolunes_ok
+passeur: Les vraies lucioles reviennent, maintenant que les grosses sont parties. Voilà pour ta peine.
+> donne fortune
+> donne sous 4000
+> quete_finie luciolunes
+> sinon
+passeur: Le fleuve coule toujours du même côté. C'est reposant.
+> soin
+> fin
+> fin
+
+@territoire_terriers
+*: Une rangée de terriers, sous la berge. Vides. Devant l'un d'eux, un tout petit blaireau attend, assis sur un baluchon.
+effy: Tu attends quelqu'un ?
+petitblaireau|Petit blaireau: Ma maman a dit : « Reste là, je reviens. » Mais les cliquetants font du bruit, là-haut, sous le grand arbre.
+fox: Sous le grand arbre… L'arbre millénaire. Alors c'est là qu'ils se cachent.
+effy: On va te la ramener, ta maman. C'est promis.
+> var animaux 1
+> donne sante2 3
+> objectif Trouve l'arbre millénaire, au-delà de la grotte et des Monts de Jade.
+
+@arrivee_lanternes
+> si !lanternes_vues
+> drapeau lanternes_vues
+effy: Mille lanternes… Et chacune a un petit papier.
+belle: Ne souffle sur rien. Ne touche à rien. Ne cours pas. Je parle au chien.
+vicky: Je n'ai RIEN fait !
+> fin
+
+@boss_merelanterne
+merelanterne|Mère Lanterne: Un vœu par lanterne. Chaque lumière que tu vois est un vœu qui attend son tour.
+aurora: C'est magnifique… Et ils se réalisent tous ?
+merelanterne|Mère Lanterne: Un gorille est venu. Il a lu la sienne à voix haute : « Que tout le monde me regarde. » Puis il a soufflé celles des autres.
+merelanterne|Mère Lanterne: Je dois savoir si tes yeux sont ceux de quelqu'un qui souffle, ou de quelqu'un qui allume. EN GARDE !
+> combat merelanterne
+merelanterne|Mère Lanterne: Tu allumes. Accroche donc la tienne, à côté des autres.
+effy: Je peux mettre un vœu pour deux ?
+merelanterne|Mère Lanterne: Ce sont les meilleurs.
+> donne sous 4500
+> objectif Monte vers les Monts de Jade.
+
 @arrivee_jade
 > si !jade_vue
 > drapeau jade_vue
-belle: De l'air pur, du silence, une vue dégagée. Je pourrais vivre ici, s'il y avait des coussins.
-singe|Une voix lointaine: UNE, DEUX ! UNE, DEUX ! PLUS VITE, LES BANANES !
-belle: … Oublions le silence.
+maurice: Je n'ai plus d'air. Est-ce que l'air est compris, sur votre planète, ou est-ce qu'il faut le payer ?
+vicky: Je sens de la banane. Beaucoup de banane.
 > fin
 
 @boss_bananard
-singe|Général Bananard: HALTE ! Qui va là ? Mot de passe !
+bananard|Général Bananard: HALTE ! Qui va là ? Mot de passe !
 effy: Euh… Banane ?
-singe|Général Bananard: … Qui vous l'a dit ?! Il y a un TRAÎTRE dans mon armée !
+bananard|Général Bananard: … Qui vous l'a dit ?! Il y a un TRAÎTRE dans mon armée !
 fox: Général, votre armée, c'est vous et trois régimes de bananes.
-singe|Général Bananard: ET ILS ME SONT TRÈS FIDÈLES ! En garde !
+bananard|Général Bananard: ET ILS ME SONT TRÈS FIDÈLES ! Personne n'approche du grand arbre ! En garde !
 > combat bananard
-singe|Général Bananard: Aïe… Le patron ne va pas être content. Vous savez, il n'était pas comme ça, avant.
-effy: Avant quoi ?
-singe|Général Bananard: Avant que la fusée revienne. Vide de copains. Demandez-lui, si vous osez. Moi, je n'ai jamais osé.
+bananard|Général Bananard: Aïe… Le patron ne va pas être content. Il crie tout le temps. Il dit que je suis « l'assistant le plus nul de l'univers ».
+effy: Ce n'est pas gentil, ça.
+bananard|Général Bananard: C'est ce que me dit ma mère. … L'entrée est entre les racines. Vous ne m'avez jamais vu.
 > donne sous 6000
-> objectif Passe le Col des Neiges, puis longe la Muraille des Brumes jusqu'au temple.
+> objectif Entre sous l'arbre millénaire, entre les racines.
+
+@arrivee_racines
+> si !racines_vues
+> drapeau racines_vues
+fox: J'ai dormi au-dessus de cet endroit pendant six ans. Six ans, et je n'ai rien entendu.
+effy: Regardez… Des machines. Elles fabriquent des cristaux noirs. À la chaîne !
+maurice: Et des créatures. Il les fait POUSSER, comme des radis.
+fox: Alors ce n'était pas une maladie. Ni la malchance. Quelqu'un les a fabriquées. Exprès.
+> objectif Détruis la machine qui fabrique les cristaux noirs.
+> fin
+
+@boss_fabricateur
+fabricateur|Fabricateur: OBJECTIF DU JOUR : NEUF MILLE CRÉATURES. RETARD : CINQ. MOTIF DU RETARD : RENARD.
+fox(joie): Il parle de moi.
+effy: Et ces cages, au fond… Le panda avait raison. Ils sont tous là !
+vicky: Je prends la patte gauche !
+fox: Je prends tout le reste.
+> combat fabricateur
+> son coffre
+> son soin
+*: La machine s'effondre. Les cages s'ouvrent. Des merles, des hérons, des écureuils, et une grosse maman blaireau qui part en courant vers le fleuve.
+> var animaux 1
+> quete_finie territoire
+> donne hate
+fox: Trente-deux terriers. Quatorze nids. Ils rentrent à la maison.
+*: Un moment, personne ne dit rien. Puis Belle s'assied à côté de Fox. À un mètre. Un grand mètre.
+belle: C'était… correct. Pour un renard.
+fox: Venant de vous, chère boule de poils, c'est une déclaration.
+> chapitre 21 Le temple des Étoiles
+maurice: Il y a une carte, sur le tableau de commande. Les cristaux partaient tous vers le même endroit : un temple, derrière la grande muraille.
+aurora: Le morceau d'étoile dont parlait Maître Wen.
+> donne sous 5000
+> objectif Passe le Col des Neiges et la Muraille des Brumes, jusqu'au Temple des Étoiles.
+
+@arrivee_neige
+> si !neige_vue
+> drapeau neige_vue
+vicky(joie): DE LA NEIGE ! DE LA NEIGE ! DE LA NEIGE !
+belle: Froid. Mouillé. Et ça colle entre les coussinets. Quelqu'un me porte.
+timeo: C'est moi, « quelqu'un » ?
+> fin
+
+@bonhomme
+*: Au milieu du col, un bonhomme de neige. Il porte une couronne en carton et une grande cape. À côté, un panneau : « CRADOS LE MAGNIFIQUE. NE PAS TOUCHER. »
+timeo: Il s'est fait une statue. En neige.
+effy: On peut lui mettre une carotte ?
+*: Effy lui met une carotte. Aurora lui dessine un sourire. Il a tout de suite l'air plus sympathique.
 
 @arrivee_muraille
-> si !muraille_vue_ok
-> drapeau muraille_vue_ok
-maurice: Ce mur va jusqu'où ?
-fox: Jusqu'au bout. C'est le principe des murs.
-effy: Ne regardez pas en bas !
-vicky: J'ai regardé en bas.
+> si !muraille_vue1
+> drapeau muraille_vue1
+maurice: Vous avez construit un mur de vingt mille kilomètres ? À la MAIN ? Et on me dit que ce sont les Martiens, les bizarres.
 > fin
 
 @muraille_vue
-*: Le vent écarte un instant la brume. Au loin, sur un toit doré, une silhouette immense est assise, seule, et regarde la lune se lever.
-effy: Il ne bouge pas. On pourrait presque… aller s'asseoir à côté de lui.
-belle: Tu es la seule personne que je connaisse qui veuille consoler un gorille géant.
-effy: Peut-être que c'est ça, le problème. Que je sois la seule.
+*: Le vent écarte un instant la brume. Au loin, un toit doré brille, posé sur la montagne comme une couronne.
+aurora: C'est là. Je le sens d'ici. Quelque chose m'appelle. Tout doucement.
+effy: Ça te fait peur ?
+aurora: Non. On dirait une berceuse.
+
+@arrivee_jardin
+> si !jardin_vu
+> drapeau jardin_vu
+effy(joie): Des fleurs partout ! Et des ponts, et des carpes !
+belle: Des carpes. Enfin une région bien organisée.
+> fin
+
+@empereur
+> si !empereur_vu
+> drapeau empereur_vu
+empereur: Attention où vous marchez, je viens de planter ces pivoines.
+effy: Pardon ! Vous êtes le jardinier ?
+empereur: Officiellement, je suis l'empereur. Mais les pivoines s'en moquent, et c'est bien ce que j'aime chez elles.
+empereur: Certaines se sont mises à marcher, ces derniers temps. Douze d'entre elles, pour être précis. Vous m'aideriez beaucoup.
+> soin
+> quete pivoinettes L'empereur jardinier : chasser 12 Pivoinettes
+> sinon
+> si tue:pivoinette>=12 !pivoinettes_ok
+> drapeau pivoinettes_ok
+empereur(joie): Le calme est revenu dans mes plates-bandes. Un empereur a toujours un trésor. Le voici, il prenait la poussière.
+> donne drain
+> donne sous 8000
+> quete_finie pivoinettes
+> sinon
+empereur: Un royaume, c'est comme un jardin : si on tire sur les fleurs, elles ne poussent pas plus vite.
+> soin
+> fin
+> fin
+
+@boss_longsifflard
+longsifflard|Long-Sifflard: Sssss… Des voleurs. Un gorille hier, une enfant ce soir. Je n'ai même pas fini ma sieste de l'année.
+effy: Vénérable Long-Sifflard, on vient de la part de Maître Wen ! On veut protéger le fragment d'étoile !
+longsifflard|Long-Sifflard: C'est aussi ce qu'il m'a dit. Mot pour mot. Alors, tu comprends… Je ne crois plus que les actes. SSSS !
+> combat longsifflard
+longsifflard|Long-Sifflard: Ssss… Tu as retenu ton dernier coup. Lui, il ne l'a pas fait. Je te crois.
+longsifflard|Long-Sifflard: Dans le temple, trois leviers. Lis la pierre avant de les toucher. Le gorille ne l'a pas lue. Il a passé la nuit dans un trou.
+> donne sante3 2
+> donne sous 6000
+> objectif Entre dans le Temple des Étoiles et trouve comment l'ouvrir.
 
 @arrivee_temple
 > si !temple_vu
 > drapeau temple_vu
-fox: Baissez la voix. Les temples ont des oreilles, et celui-ci a aussi des dents.
+fox: Selon la légende, ce temple a été construit pour protéger un fragment d'étoile. Un morceau tombé du ciel, il y a mille ans.
+maurice: Un des morceaux que Crados veut réunir.
+> objectif Lis la stèle, puis trouve le bon ordre des trois leviers du temple.
 > fin
 
-@boss_longsifflard
-longsifflard|Long-Sifflard: Sssss… Encore des voleurs. Un gorille ce matin, une enfant ce soir. Je n'ai même pas fini ma sieste de l'année.
-effy: Vénérable Long-Sifflard, on vient de la part de Maître Wen ! On veut protéger l'Étincelle !
-longsifflard|Long-Sifflard: C'est aussi ce qu'il m'a dit. Mot pour mot. Alors, tu comprends… Je ne crois plus que les actes. SSSS !
-> combat longsifflard
-longsifflard|Long-Sifflard: Ssss… Tu as retenu ton dernier coup. Lui, il ne l'a pas fait. Je te crois.
-longsifflard|Long-Sifflard: L'Étincelle de Jade est à toi. Mais il en a déjà une autre : celle de la Terre, volée pendant que tu volais vers Mars.
-> donne etincelle 1
-effy: Alors il ne manque que la dernière.
-longsifflard|Long-Sifflard: Elle est tombée du ciel il y a longtemps, dans un désert de l'ouest. Des humains l'ont ramassée, et cachée sous la terre. Va, petite flamme.
-> drapeau dest:dusty
-> objectif Parle à Maître Wen, puis prends le vaisseau pour le Nevada.
+@stele
+*: « D'abord se lève celui qui chauffe les pierres.
+*: Ensuite vient celle qui suit la marée.
+*: Et la toute petite passe en dernier, car elle vient de plus loin. »
+timeo: Celui qui chauffe les pierres… Un grille-pain ?
+
+@levier_soleil
+*: Un levier de bronze, avec un grand soleil gravé dessus.
+> choix Tirer le levier | Ne pas toucher
+> si choix=1
+> efface lev_lune
+> drapeau lev_soleil
+> son terre
+*: Clac. Quelque part, une lourde pierre se met à bouger.
+> fin
+
+@levier_lune
+*: Un levier d'argent, avec un croissant de lune.
+> choix Tirer le levier | Ne pas toucher
+> si choix=1
+> si lev_soleil
+> drapeau lev_lune
+> son terre
+*: Clac. La pierre avance encore.
+> sinon
+> son non
+> tremble
+*: Clong. Tout s'arrête. Une petite trappe s'ouvre sous Timéo, puis se referme.
+timeo(peur): Ce n'était pas le bon ! Ce n'était PAS le bon !
+> fin
+> fin
+
+@levier_etoile
+*: Un tout petit levier de fer, avec une étoile minuscule.
+> choix Tirer le levier | Ne pas toucher
+> si choix=1
+> si lev_soleil lev_lune
+> drapeau temple_ouvert
+> son sauvegarde
+> tremble
+*: Clac. La dernière pierre glisse. Un souffle tiède traverse le temple, et toutes les lampes s'allument à la fois.
+aurora(joie): Le Soleil, la Lune, et l'Étoile ! Effy, tu es géniale !
+> objectif Avance jusqu'au fragment d'étoile, au fond du temple.
+> sinon
+> efface lev_soleil lev_lune
+> son non
+> tremble
+*: Clong. Toutes les pierres reviennent à leur place. Il faut recommencer dans le bon ordre.
+> fin
+> fin
+
+@boss_ancestral
+> si !temple_ouvert
+*: La grande statue ne bouge pas. Devant elle, trois rainures de pierre sont encore fermées.
+effy: Il faut d'abord trouver le bon ordre des leviers.
+> stop
+> fin
+> chapitre 22 Le gardien ancestral
+*: Le fragment flotte au-dessus de son socle. Effy tend la main. Alors, derrière elle, la statue ouvre les yeux.
+ancestral|Gardien ancestral: MILLE ANS. MILLE ANS QUE J'ATTENDS CELUI QUI VIENDRA LE PRENDRE. MILLE ANS QUE J'ESPÈRE QU'IL NE VIENDRA PAS.
+effy: Ce n'est pas pour nous ! C'est pour empêcher Crados de l'avoir !
+ancestral|Gardien ancestral: ALORS MONTRE-MOI CE QUE TU PROTÈGES, ENFANT. ET COMMENT.
+> combat ancestral
+ancestral|Gardien ancestral: TU NE T'ES PAS BATTUE POUR TOI. PAS UNE SEULE FOIS. PRENDS-LE. ET ÉCOUTE.
+> son glace
+> musique souvenir
+*: Une voix très ancienne sort de la pierre : « Les fragments tiennent une barrière. Derrière elle dort une énergie qui détruit tout ce qu'elle touche. Ne les réunissez jamais dans la colère. »
+> donne fragment 1
+> chapitre 23 La véritable menace
+maurice(peur): Oh non. Oh non, non, non. Je comprends, maintenant. L'Éteigneur Stellaire ne va pas seulement éteindre les étoiles.
+maurice: S'il aspire tout d'un coup, l'énergie de l'univers va se déséquilibrer. Les planètes vont se défaire. Une par une. Même Mars. Même la Terre.
+effy: Crados le sait ?
+maurice: Il ne lit jamais les avertissements. C'est dans son caractère.
+fox: Bon. J'avais dit : « Je récupère mon territoire, et je m'en vais. » J'ai récupéré mon territoire.
+effy: Tu… t'en vais ?
+fox: Tous les animaux ont un territoire. S'il n'y a plus de planètes, il n'y a plus de terriers. Je reste. Et ce n'est pas un ordre : c'est moi qui décide.
+vicky(joie): OUAIS ! LE RENARD RESTE !
+belle: Je suis entourée d'enthousiastes. C'est épuisant.
+*: Le gardien ancestral pose un doigt de pierre sur l'épée d'Effy. Une écaille d'or, chaude comme un pain, se fond dans la lame.
+> evolue effy3
+> donne sous 9000
+> drapeau partir trajet_nevada
+> objectif Prends le vaisseau, à Longyun, et mets le cap sur le Nevada.
 > aller longyun -6,4;160
 
-# ============================== NEVADA ==============================
+# ============================== ACTE IV : LE DÉSERT INTERDIT ==============================
 @arrivee_dusty
 > si !dusty_vu
 > drapeau dusty_vu
-vicky: Il fait chaud. J'ai la langue plus longue que les oreilles.
-maurice: Un panneau dit : « Extraterrestres : 5 dollars la photo ». Est-ce que je dois payer, ou est-ce qu'on me paie ?
-belle: Faites comme si vous étiez une plante, Maurice.
+effy: Il fait chaud. Même l'ombre a chaud.
+timeo: Un saloon ! Un vrai saloon ! Je peux marcher les jambes écartées ?
+fox: Tu le fais déjà. C'est le bouclier.
 > objectif Parle à la shérif Rosa, au centre de Dusty Creek.
 > fin
 
 @rosa
 > si !rosa_vue
 > drapeau rosa_vue
-rosa: Doucement, étrangers. Un gorille en armure, trois camions sans plaque, et maintenant vous. Drôle de semaine à Dusty Creek.
-effy: Shérif, ce gorille veut éteindre les étoiles. Il cherche quelque chose sous le désert.
-rosa: Sous le désert, il y a la Zone 52. Officiellement, c'est un dépôt de chaises. Personne n'a jamais vu autant de chaises gardées par autant de cafards.
-rosa: L'entrée principale est fermée. Mais la vieille Mine du Coyote descend jusque dessous. Traverse le Désert de Sel, puis le canyon.
+rosa: Doucement, étrangers. Trois camions sans plaque cette semaine, des bestioles aux yeux violets, et maintenant vous. Dusty Creek devient très à la mode.
+effy: Shérif, on cherche une ancienne installation militaire. Quelqu'un s'en sert pour fabriquer une machine qui éteint les étoiles.
+rosa: Officiellement, c'est un dépôt de chaises. Personne n'a jamais vu autant de chaises gardées par autant de robots.
+rosa: Il n'y a plus de route. Le seul moyen de la trouver, c'est de réparer le vieux relais radar, de l'autre côté du canyon. Il capte tout. Même Radio Mexico.
 > donne reveil
 rosa: Et bois de l'eau, petite. C'est un ordre.
-> objectif Traverse le Désert de Sel et le canyon jusqu'à la Mine du Coyote.
+> objectif Traverse le Désert de Sel et le Canyon des Coyotes jusqu'au relais radar.
+> sinon
+> si boss:commande
+rosa: Les camions sont partis. Les bêtes reviennent. Et mon étoile de shérif brille moins que la tienne.
+> soin
 > sinon
 rosa: Cette nuit, trois étoiles se sont éteintes. Je les connaissais bien. Fais vite, petite.
 > soin
+> fin
 > fin
 
 @boutique_dusty
@@ -829,13 +1912,13 @@ billy: Je dirai rien pour la plante. Promis craché.
 > si !jo_vu
 > drapeau jo_vu
 jo: J'ai cherché de l'or pendant quarante ans dans ce désert. J'ai trouvé du sable. Beaucoup de sable.
-jo: Trois pépites de coyote, et je meurs heureux. Enfin, je vis heureux. C'est mieux.
-> quete pepites Trois pépites de coyote pour le Vieux Jo
+jo: Deux pépites de coyote, et je meurs heureux. Enfin, je vis heureux. C'est mieux.
+> quete pepites Deux pépites de coyote pour le Vieux Jo
 > sinon
-> si objet:pepite>=3 !pepites_ok
+> si objet:pepite>=2 !pepites_ok
 > drapeau pepites_ok
-> retire pepite 3
-jo(joie): De l'or ! Du vrai ! Quarante ans, et c'est une gamine de dix ans qui le trouve ! Prends ça, tu l'as mérité mille fois.
+> retire pepite 2
+jo(joie): De l'or ! Du vrai ! Quarante ans, et c'est une gamine qui le trouve ! Prends ça, tu l'as mérité mille fois.
 > donne echo
 > donne sous 12000
 > quete_finie pepites
@@ -847,7 +1930,7 @@ jo: Maintenant que j'ai de l'or, je ne sais pas quoi en faire. Je crois que c'é
 @daisy
 > si !daisy_vue
 > drapeau daisy_vue
-daisy: Des hommes avec des antennes et des lunettes noires ont saccagé mon potager. « Agents Cafards », qu'ils disaient.
+daisy: Des types avec des antennes et des lunettes noires ont saccagé mon potager. « Agents Cafards », qu'ils disaient.
 daisy: Douze de moins, et je dors tranquille.
 > quete cafards Daisy : chasser 12 Agents Cafards
 > sinon
@@ -865,461 +1948,947 @@ daisy: Les courgettes repoussent. C'est têtu, une courgette. Prends exemple.
 @arrivee_sel
 > si !sel_vu
 > drapeau sel_vu
-effy: C'est tout blanc. On dirait de la neige chaude.
-fox: Un désert de sel. Si seulement nous avions des frites.
+*: Du blanc. Du blanc jusqu'à l'horizon, et un soleil gros comme une assiette.
+vicky: Quelqu'un a renversé tout le sel du monde.
+effy: Restez groupés. Il y a des coyotes, là-bas. Et ils n'ont pas l'air d'aller bien.
 > fin
 
 @arrivee_canyon
 > si !canyon_vu
 > drapeau canyon_vu
-vicky: AOUUUUUH !
-*: Aouuuuh… aouuuh… Bien le bonjour au Grand Écho de Valclair !
-effy(joie): Tu as entendu, Belle ? Il a des cousins partout !
+fox: Les coyotes sont de lointains cousins. Très lointains. Ils chantent faux.
+effy: Ils disent qu'on les a chassés de chez eux. Que le sol tremble, la nuit. Qu'il y a des machines, dessous.
 > fin
 
 @feu_de_camp
 *: La nuit tombe d'un coup sur le canyon. L'équipe s'arrête autour d'un petit feu.
 effy: Vous croyez qu'on va y arriver ? Il est tellement grand. Et moi, je dois lever la tête pour voir par-dessus la table.
-vicky: Quand j'étais dans ma cage, j'ai aboyé des jours et des jours. Tu es la première à être venue. La taille, ça ne compte pas.
-fox: Je vais avouer quelque chose. Je ne me serais jamais évadé. Je parlais fort pour ne pas pleurer.
+aurora: Moi, je dois lever la tête pour TE voir.
+vicky: Quand j'étais dans ma cage, j'ai aboyé trois jours. Tu es la première à être venue. La taille, ça ne compte pas.
+fox: Je vais avouer quelque chose. Tout seul, dans ma forêt, je parlais fort. Pour ne pas entendre que personne ne répondait.
 maurice: Huit milliards de messages. Une réponse. Je m'en contente très bien.
+timeo: Je dis tout le temps que je n'ai pas peur. C'est faux. Mais quand je le dis, j'ai un peu moins peur. Vous devriez essayer.
 belle: … J'ai froid. Que personne ne se fasse d'idées, je me rapproche seulement du feu.
 *: Belle s'est endormie sur les genoux d'Effy. Au-dessus d'eux, une étoile clignote, et tient bon.
 > soin
 > donne elixir 1
 
-@arrivee_mine
-> si !mine_vue
-> drapeau mine_vue
-maurice: « Danger, ne pas entrer. » C'est écrit onze fois.
-fox: Une seule fois, j'aurais eu peur. Onze fois, c'est qu'il y a quelque chose à voler.
+@arrivee_radar
+> si !radar_vu
+> drapeau radar_vu
+maurice: Une antenne géante ! Oh, elle est vieille. Elle est merveilleuse. Je pourrais l'embrasser.
+belle: Il va l'embrasser.
+> objectif Atteins le relais de communication, au bout de la station.
 > fin
 
-@boss_coyotaupe
-coyotaupe|Vieux Poussierate: Grmmmbl… Qui marche sur mon plafond ? Et qui marche sur mon plancher ?
-effy: Pardon, monsieur ! On cherche la Zone 52 !
-coyotaupe|Vieux Poussierate: Des lumières, du bruit, des cafards qui percent des trous ! Cent ans que je demande le calme ! CENT ANS !
-belle: Je le comprends mieux que personne. Dommage.
-> combat coyotaupe
-coyotaupe|Vieux Poussierate: Ouf… Ça m'a débouché les oreilles. La porte est derrière moi. Et rendez-leur ça, ça traînait dans mon tunnel.
-> donne photo
-> donne passe
-effy: Une photo… Un petit gorille en combinaison spatiale. Il tient la main d'une dame en blouse blanche. Au dos, il est écrit : « Pour Crados, notre petite étoile. À demain ! »
-vicky: À demain…
-> objectif La Station Radar 7 surveille l'entrée de la Zone 52. Traverse-la.
-
-@arrivee_zone52
-> si !zone52_vue
-> drapeau zone52_vue
+@relais
+> si !relais_actif
+> drapeau relais_actif vu:relais
+maurice: Un fil par-ci, un fil par-là… et un coup de pied. On ne tape pas sur les machines, mais celle-ci a l'air d'en avoir envie.
 > son pc
-*: BIENVENUE, AGENT PAMPLEMOUSSE. BONNE JOURNÉE, AGENT PAMPLEMOUSSE.
-belle: Avancez avec naturel, Agent Pamplemousse.
-effy(joie): Je suis née pour ça.
-> fin
-
-@labo
-> musique souvenir
-*: Un vieux bureau, couvert de poussière. Un écran s'allume tout seul.
-archive|Archive, 14 mai 1961: Journal du docteur Hélène Marceau. La fusée de Crados ne répond plus. Ils veulent arrêter les recherches.
-archive|Archive, 2 mars 1974: Treize ans que je l'appelle, toutes les nuits. Je lui avais dit « à demain ». Je continuerai demain.
-archive|Archive, 30 octobre 1999: Je suis bien vieille. Si quelqu'un trouve ce message : dites-lui que je n'ai jamais arrêté. Jamais. Et que les étoiles étaient ma façon de lui faire signe.
-> attendre 0.8
-effy: Il croit qu'elle l'a oublié. Il a passé toute sa vie à le croire.
-maurice: Il n'a jamais reçu les messages. Moi, au moins… moi, tu m'as répondu.
-effy: Il était tout seul avec une radio cassée, et elle, elle parlait dans le vide. Alors on va le lui dire. Même s'il ne veut pas écouter.
-> drapeau souvenir3
-> musique zone
-
-@boss_colonel
-colonel|Colonel Cafard: Halte ! Ceci est un dépôt de chaises ! Circulez !
-effy: Agent Pamplemousse, au rapport !
-colonel|Colonel Cafard: Pamplemousse ? Vous avez rapetissé.
-fox: C'est la machine à laver, mon colonel.
-colonel|Colonel Cafard: … Bien essayé. Mais Pamplemousse, C'EST MOI !
-> combat colonel
-colonel|Colonel Cafard: Trop tard… Il a les Étincelles de la Terre et du Désert… Il a ouvert la porte du Vide… Même moi, je n'étais pas d'accord…
-> donne sous 15000
-> objectif Suis Crados : la porte du Vide est au fond des sous-sols.
-
-@arrivee_coeur
-> si !coeur_vu
-> drapeau coeur_vu
-effy: Il n'y a plus de sol. Plus de ciel. Juste des étoiles qui s'éteignent.
-belle: Effy. Quoi qu'il arrive, ces croquettes au saumon n'étaient pas si mauvaises. Je voulais que tu le saches.
-effy(joie): Je t'aime aussi, Belle.
-vicky: Tous ensemble !
-fox: Jusqu'au bout, et un peu plus loin.
-maurice: Allô, l'univers ? Ici Maurice. Tenez bon. On arrive.
-> fin
-
-@boss_crados
-crados: Tu es venue. Petite puce entêtée. Regarde : il en reste si peu. Une nuit encore, et le ciel sera enfin silencieux.
-effy: Crados, écoute-moi ! Je sais ce qui t'est arrivé ! Je sais pour Hélène !
-crados: NE DIS PAS SON NOM !
-> tremble
-crados: « À demain », disait-elle. J'ai regardé les étoiles pendant soixante ans, et pas une n'a répondu. PAS UNE ! ALORS QU'ELLES S'ÉTEIGNENT !
-> combat crados
-crados: Encore… debout ? Pourquoi ? Pourquoi est-ce que tu ne rentres pas chez toi ?
-effy: Parce que toi, tu n'as pas de chez-toi. Et ce n'est pas juste.
-crados: TAIS-TOI ! Étincelles ! Donnez-moi TOUT !
-> son elan
-> tremble
-> soin
-belle: Il aspire les Étincelles ! Mais les nôtres nous protègent ! C'est maintenant, Effy !
-> combat crados2
-crados: … Je n'ai plus de force. Vas-y, petite. Finis-en.
-> attendre 0.8
-effy: Non.
-effy: Tiens. C'est à toi. On l'a trouvée dans la mine.
-*: Effy pose dans l'immense main une vieille photo toute froissée.
-crados: « Pour Crados… notre petite étoile. »
-effy: Elle t'a appelé toutes les nuits, pendant trente-huit ans. Ta radio était cassée. Elle n'a jamais arrêté. Elle disait que les étoiles, c'était sa façon de te faire signe.
-crados: … Toutes ces étoiles. Et moi, j'allais les…
-maurice: On a retrouvé un de ses messages. Il a mis très longtemps à rentrer. Écoute.
-> musique souvenir
-voix|La voix d'Hélène: … si tu m'entends, petite étoile, lève les yeux. Je suis juste en dessous…
-> attendre 1
-*: Le grand gorille s'assoit. Et pour la première fois depuis soixante ans, il pleure.
-vicky: Bon. Moi, je ne pleure pas. C'est la poussière. Du Vide.
-effy: Viens avec nous. Il y a une petite maison au bout du chemin, à Valclair. Et ma maman fait des gâteaux.
-crados: … Demain ?
-effy(joie): Non. Tout de suite.
-> musique fin
-> blanc
-> attendre 1.4
-*: Les quatre Étincelles reprirent leur place. Une à une, les étoiles se rallumèrent.
-*: Le Grand Écho reçut de la visite tous les dimanches. Krik répara l'ascenseur. Pim vit sa première flaque, et sauta dedans.
-*: Et à Valclair, un soir de printemps, un très grand gorille apprit à tenir une très petite tasse.
-> drapeau fin_du_jeu
-> objectif L'univers est sauvé ! La Tour des Étoiles t'attend encore, si tu l'oses.
-> generique
-
-# ============================== RÉGIONS SUPPLÉMENTAIRES ==============================
-@arrivee_marais
-> si !marais_vu
-> drapeau marais_vu
-belle: De l'eau. Partout. Des planches qui flottent au milieu de l'eau. C'est mon cauchemar du jeudi.
-effy: Le moulin est derrière nous, la montagne devant. Le marais est au milieu, il faut bien le traverser !
-> objectif Traverse le Marais des Chandelles, puis le vieux château.
-> fin
-
-@lucette
-> si !lucette_vue
-> drapeau lucette_vue
-lucette: Chut… tu entends ? Le marais ne chante plus. D'habitude, à cette heure, il fait « blop ».
-lucette: Le château, là-haut, a claqué toutes ses portes la nuit où l'étoile est tombée. La dame qui l'habite est de très mauvaise humeur.
-effy: Une dame habite dans le château ?
-lucette: Une dame, un courant d'air… Avec les vieilles pierres, on n'est jamais sûr. Tenez, du poisson séché, pour la route.
-belle(joie): Cette femme est une sainte.
-> soin
-> donne sante 3
-> quete vasouilles Lucette : chasser 8 Vasouilles
+*: L'antenne se met à tourner en grinçant. Des points s'allument sur l'écran. Un convoi. Dix camions. Tous entrent dans une montagne, juste derrière une ville abandonnée.
+effy: Silver Gulch. La ville fantôme. C'est là que ça se passe.
+> objectif Fouille Silver Gulch, la ville fantôme.
 > sinon
-> si tue:vasouille>=8 !vasouilles_ok
-> drapeau vasouilles_ok
-lucette(joie): Écoute ! « Blop ». Il rechante ! Tiens, j'ai pêché cette bille hier. Elle est trop dure pour les poissons.
-> donne vent
-> donne sous 400
-> quete_finie vasouilles
-> sinon
-lucette: Le secret de la pêche, c'est d'attendre. Le secret de l'attente, c'est d'avoir un sandwich.
-> soin
-> fin
+*: Bip. Bip. L'écran montre toujours la montagne, derrière la ville fantôme.
 > fin
 
-@arrivee_chateau
-> si !chateau_vu
-> drapeau chateau_vu
-effy: Il y a quelqu'un ?
-*: CLAC. Une porte se ferme. CLAC. Une autre. Et une troisième, plus loin, avec un petit retard.
-belle: Elle prend son temps pour la troisième. C'est une artiste.
-> fin
-
-@boss_courantdair
-courantdair|Dame Courant-d'Air: Fermez cette porte ! On n'est pas dans une grange !
-effy: Pardon, madame ! C'est vous qui habitez ici ?
-courantdair|Dame Courant-d'Air: Depuis quatre cents ans ! J'attends des invités pour le bal. Ils sont en retard. De quatre cents ans.
-courantdair|Dame Courant-d'Air: Un grand gorille m'a dit qu'ils ne viendraient plus jamais. Qu'il fallait tout fermer. Il a raison ! FERMEZ TOUT !
-belle: Crados a le don de trouver les gens qui attendent.
-> combat courantdair
-courantdair|Dame Courant-d'Air: Quelle danse ! Vous avez un pas de travers, mais beaucoup d'énergie.
-effy(joie): On peut dire que c'était le bal ? Un petit bal ?
-courantdair|Dame Courant-d'Air: Un… oui. Un petit bal. Merci, mon enfant. Prenez l'escalier de service, il mène tout droit à la grotte.
-> donne sous 350
-> donne pouvoir 2
-> objectif Entre dans la Grotte aux Échos et retrouve ce qui bat comme un cœur.
-
-@arrivee_usine
-> si !usine_vue
-> drapeau usine_vue
-maurice: L'usine à boulons ! Elle fabrique dix mille boulons par jour. Personne ne sait pourquoi.
-fox: Et personne n'a demandé ?
-maurice: Si, une fois. On lui a donné un boulon.
-> fin
-
-@boss_contremaitre
-contremaitre|Contremaître Écrou: Hep ! Vous êtes en retard ! Où sont vos casques ? Où sont vos boulons ?
-effy: On ne travaille pas ici, monsieur !
-contremaitre|Contremaître Écrou: Tout le monde travaille ici ! Crados veut une machine assez grosse pour souffler une étoile ! Il faut TROIS MILLIARDS de boulons !
-vicky: J'ai mordu une fois dans un boulon. Je n'ai pas aimé. Je vais mordre dans le contremaître.
-> combat contremaitre
-contremaitre|Contremaître Écrou: Pouce… C'est la pause. Ma première depuis 1987. C'est… c'est agréable, dites donc.
-> donne boulon
-> donne sous 1200
-> objectif Continue par les Mines de Cristal.
-
-@arrivee_glace
-> si !glace_vue
-> drapeau glace_vue
-effy: De la glace, sur Mars ?
-maurice: C'est notre pôle Nord. On y range les choses qu'on ne veut pas perdre. Et ma tante.
-belle: J'ai les coussinets gelés. Notez-le quelque part. Je le ressortirai plus tard, dans une dispute.
-> fin
-
-@frimas
-> si !frimas_vu
-> drapeau frimas_vu
-frimas: Bienvenue sur le toit du monde ! Je pêche. Il n'y a pas de poisson, mais il y a le silence.
-frimas: L'autre nuit, un très grand monsieur s'est assis là, à côté de mon trou. Il n'a rien dit. Il regardait la Terre, toute petite, dans le ciel.
-effy: Il n'était pas méchant ?
-frimas: Il m'a demandé si je la trouvais jolie. J'ai dit oui. Il a dit : « Moi aussi, c'est bien ça le problème. »
-> soin
-> donne sante2 3
-> sinon
-frimas: Ça mord ? Non. Tant mieux.
-> soin
-> fin
-
-@arrivee_volcan
-> si !volcan_vu
-> drapeau volcan_vu
-fox: Le plus grand volcan de tout le système solaire. Et il est, comment dire… allumé.
-belle: Ce matin, il faisait trop froid. Je retire ma plainte. J'en dépose une autre.
-effy: Personne ne marche dans la lave ! Vicky, je te regarde !
-vicky: Je voulais juste sentir.
-> fin
-
-@boss_magmator
-magmator|Magmator: GROUUUUM ! QUI MARCHE SUR MON VENTRE ?
-maurice: Il est… plus gros que sur les cartes postales.
-magmator|Magmator: CRADOS M'A RÉVEILLÉ. JE DORMAIS DEPUIS DEUX MILLIONS D'ANNÉES. JE FAISAIS UN SI JOLI RÊVE.
-effy: Vous pourriez vous rendormir ? On ferait très doucement !
-magmator|Magmator: TROP TARD. JE SUIS RONCHON.
-> combat magmator
-magmator|Magmator: Ouah… Ça m'a fatigué. Bonne… nuit…
-effy: Chut. Tout le monde sur la pointe des pieds.
-> donne sous 2000
-> objectif La Ruche écarlate est juste derrière le volcan.
-
-@arrivee_fleuve
-> si !fleuve_vu
-> drapeau fleuve_vu
-> attendre 0.6
-effy(joie): Oh… On dirait que les étoiles sont descendues boire.
-maurice: Ce sont des lucioles. Techniquement, des insectes qui ont avalé une ampoule.
-> fin
-
-@passeur
-> si !passeur_vu
-> drapeau passeur_vu
-passeur: Je fais traverser les gens depuis soixante ans. Hier, un passager a payé avec une couronne en or. Je lui ai rendu la monnaie.
-fox: Crados a pris un bateau ?
-passeur: Il pesait lourd. Pas seulement à cause des muscles. Il m'a demandé si, un jour, quelqu'un avait oublié de revenir me chercher.
-passeur: J'ai répondu que non. C'est moi, qui reviens chercher les gens. Il a hoché la tête longtemps.
-> soin
-> donne pouvoir2 1
-> quete luciolunes Le passeur Yu : chasser 10 Luciolunes
-> sinon
-> si tue:luciolune>=10 !luciolunes_ok
-> drapeau luciolunes_ok
-passeur: Les vraies lucioles reviennent, maintenant que les grosses sont parties. Voilà pour ta peine.
-> donne fortune
-> donne sous 4000
-> quete_finie luciolunes
-> sinon
-passeur: Le fleuve coule toujours du même côté. C'est reposant.
-> soin
-> fin
-> fin
-
-@arrivee_lanternes
-> si !lanternes_vues
-> drapeau lanternes_vues
-effy: Mille lanternes ! Il y en a peut-être même mille et une !
-belle: Il y en a une qui vient de cligner des yeux.
-> fin
-
-@boss_merelanterne
-merelanterne|Mère Lanterne: Un vœu par lanterne. Chaque lumière que tu vois est un vœu qui attend son tour.
-effy: C'est magnifique… Et ils se réalisent tous ?
-merelanterne|Mère Lanterne: Un gorille est venu souffler la sienne. Une toute petite, très vieille. Depuis, les autres tremblent.
-merelanterne|Mère Lanterne: Je dois savoir si tes yeux sont ceux de quelqu'un qui souffle, ou de quelqu'un qui allume. EN GARDE !
-> combat merelanterne
-merelanterne|Mère Lanterne: Tu allumes. Voici la lanterne du gorille. Elle est éteinte, mais je n'ai jamais eu le cœur de la jeter.
-effy: Il y a quelque chose d'écrit dessus… « Rentrer à la maison ».
-> donne sous 4500
-> objectif Monte vers les Monts de Jade.
-
-@arrivee_neige
-> si !neige_vue
-> drapeau neige_vue
-maurice: C'est de la pluie qui a pris son temps !
-vicky(joie): NEIIIIIGE ! Je saute dedans ! Je ressaute dedans ! Je resaute dedans !
-belle: Elle va recommencer longtemps ?
-fox: Tant qu'il y aura de la neige.
-> fin
-
-@bonhomme
-*: Au milieu du col, quelqu'un a construit un bonhomme de neige. Il porte une blouse blanche, faite d'un vieux drap.
-effy: Des mains énormes ont fait ça. Regardez les traces.
-fox: Il lui a mis des lunettes. Avec du fil de fer. Il y a passé du temps.
-effy: On ne le casse pas. On continue sans le toucher.
-*: En partant, Effy a redressé une des petites branches qui servaient de bras.
-
-@arrivee_jardin
-> si !jardin_vu
-> drapeau jardin_vu
-fox: Des fleurs, des fontaines, des statues de gens importants. Je me sens chez moi.
-effy: Le temple est juste derrière. On y est presque !
-> fin
-
-@empereur
-> si !empereur_vu
-> drapeau empereur_vu
-empereur: Attention où vous marchez, je viens de planter ces pivoines.
-effy: Pardon ! Vous êtes le jardinier ?
-empereur: Officiellement, je suis l'empereur. Mais les pivoines s'en moquent, et c'est bien ce que j'aime chez elles.
-empereur: Certaines se sont mises à marcher, ces derniers temps. Douze d'entre elles, pour être précis. Vous m'aideriez beaucoup.
-> soin
-> quete pivoinettes L'empereur jardinier : chasser 12 Pivoinettes
-> sinon
-> si tue:pivoinette>=12 !pivoinettes_ok
-> drapeau pivoinettes_ok
-empereur(joie): Le calme est revenu dans mes plates-bandes. Un empereur a toujours un trésor. Le voici, il prenait la poussière.
-> donne echo
-> donne sous 8000
-> quete_finie pivoinettes
-> sinon
-empereur: Un royaume, c'est comme un jardin : si on tire sur les fleurs, elles ne poussent pas plus vite.
-> soin
-> fin
-> fin
+@bloque:radar
+effy: On ne sait pas encore où chercher. Il faut d'abord allumer le relais.
 
 @arrivee_fantome
 > si !fantome_vu
 > drapeau fantome_vu
-maurice: « Silver Gulch, 312 habitants ». Quelqu'un a barré 312, et écrit « 0 ». Puis quelqu'un a barré 0, et écrit « Hou ».
-vicky: Je n'ai pas peur. Je grelotte par solidarité.
+> chapitre 25 La ville fantôme
+timeo: Il n'y a personne. Personne du tout. Alors pourquoi le piano est-il ouvert ?
+effy: Et cette tasse. Elle est encore chaude.
+belle: Je déteste quand elle est encore chaude.
+> objectif Cherche des indices dans la ville fantôme.
+> fin
+
+@vieux_coyote
+> si !coyote_vu
+> drapeau coyote_vu
+coyote: Ouuuh… Des visiteurs qui sentent le savon. Ça faisait longtemps.
+effy: Bonjour, monsieur Coyote. Vous vivez ici tout seul ?
+coyote: Seul avec les courants d'air. Et avec eux. Ils passent la nuit, avec de grosses caisses. Vers la montagne. Et sous le plancher du saloon, ça bourdonne.
+coyote: Il y a une trappe, derrière le bar. Mais le vieux shérif de la ville ne laisse descendre personne. Il est mort depuis cent ans. Il est très consciencieux.
+> donne sante3 2
+> sinon
+coyote: J'avais une sœur, dans le canyon. Une nuit, un camion est passé. Si tu la vois… dis-lui que je hurle toujours à huit heures.
 > fin
 
 @boss_crocfantome
 crocfantome|Croc-Fantôme: Cette ville est trop petite pour nous deux, étrangère. Même si elle est très grande, et très vide.
-effy: On ne veut pas de duel. On veut juste traverser !
-crocfantome|Croc-Fantôme: Tout le monde veut juste traverser. Personne ne reste jamais dire bonsoir. À minuit, on tire !
+effy: On ne veut pas de duel. On veut juste descendre par la trappe !
+crocfantome|Croc-Fantôme: Tout le monde veut juste passer. Personne ne reste jamais dire bonsoir. À minuit, on tire !
 belle: Il est vingt heures.
 crocfantome|Croc-Fantôme: … Alors on tire en avance !
 > combat crocfantome
-crocfantome|Croc-Fantôme: Touché. Beau duel. Revenez quand vous voulez. Le saloon est ouvert. Il n'y a rien à boire, mais il y a un piano.
+crocfantome|Croc-Fantôme: Touché. Beau duel. La trappe est derrière le bar. Et… bonsoir.
+effy: Bonsoir, monsieur Croc-Fantôme.
+crocfantome|Croc-Fantôme(joie): Cent ans. Cent ans que j'attendais qu'on me le dise.
 > donne sous 7000
-> objectif Continue vers le Canyon des Coyotes.
+> chapitre 26 Sous le sable
+> objectif Descends dans les tunnels, sous la ville fantôme.
 
-@arrivee_lac
-> si !lac_vu
-> drapeau lac_vu
-effy: Avant, il y avait un lac, ici. On voit encore les barques.
-fox: Des barques au milieu du désert. Voilà des gens qui avaient confiance en la météo.
+@arrivee_mine
+> si !mine_vue
+> drapeau mine_vue
+fox: Des rails. Neufs. Au fond d'une mine abandonnée depuis cent ans.
+maurice: Ils transportent les cristaux par là. Suivons les rails.
 > fin
 
-@epave
-*: Au milieu du lac asséché, une forme de métal dépasse du sel. Une vieille capsule spatiale, à moitié enterrée.
-effy: « CRADOS I ». C'est écrit sur la porte. C'est ici qu'il est retombé.
-maurice: La radio est brûlée. Tu vois ce fil ? Un si petit fil. Il pouvait parler, mais il ne pouvait plus rien entendre.
-vicky: Il y a des marques sur le mur. Des traits. Il comptait les jours.
-effy: Ça fait le tour de toute la cabine…
-> attendre 1
-belle: Venez. Il faut qu'on le trouve. Et pas seulement pour les étoiles.
-> drapeau souvenir_capsule
+@boss_coyotaupe
+coyotaupe|Vieux Poussierate: Grmmmbl… Qui marche sur mon plafond ? Et qui marche sur mon plancher ?
+effy: Pardon, monsieur ! On suit les rails !
+coyotaupe|Vieux Poussierate: Des lumières, du bruit, des robots qui percent des trous ! Cent ans que je demande le calme ! CENT ANS !
+belle: Je le comprends mieux que personne. Dommage.
+> combat coyotaupe
+coyotaupe|Vieux Poussierate: Ouf… Ça m'a débouché les oreilles. La grande porte est derrière moi. Faites-les taire. S'il vous plaît.
+> donne sous 8000
+> objectif Entre dans le réseau souterrain de Crados.
 
-@arrivee_radar
-> si !radar_vu
-> drapeau radar_vu
-maurice(joie): Une station radio ! Des antennes ! De GRANDES antennes ! Ne faites pas attention à moi, je suis ému.
-fox: Si on arrive tout en haut, on pourra peut-être écouter ce que dit la Zone 52.
-> objectif Atteins la grande antenne, au bout de la Station Radar 7.
+@arrivee_reseau
+> si !reseau_vu
+> drapeau reseau_vu
+*: Un couloir immense. Des lampes blanches. Des portes blindées. Et partout, sur les murs, le même portrait : Crados, de profil, l'air très content de lui.
+timeo: Il y en a un tous les trois mètres.
+maurice: Une porte à trois serrures. Il nous faut trois cartes d'accès. Elles doivent être dans les bureaux, au bout des couloirs.
+> objectif Trouve les trois cartes d'accès du réseau souterrain.
 > fin
 
-@antenne
-> son pc
-maurice: Voilà… Je tourne le bouton… Encore un peu…
-voix|Une voix de femme, très loin: … ici Hélène. Il est vingt-deux heures. Le ciel est clair, ce soir. Si tu m'entends, petite étoile, lève les yeux. Je suis juste en dessous…
-effy: Ce message a été envoyé quand ?
-maurice: Il y a très longtemps. Il a voyagé jusqu'à une étoile, et il vient juste de rebondir. Il est revenu tout seul.
-effy: Tu peux l'enregistrer ?
-maurice: Effy. Je l'enregistre depuis la première seconde.
-> drapeau souvenir_radio
-> objectif Entre dans la Zone 52 et trouve Crados.
+@bloque:reseau
+maurice: La porte demande trois cartes. On n'a pas encore les trois.
 
-@arrivee_soussol
-> si !soussol_vu
-> drapeau soussol_vu
-belle: Un sous-sol, sous le sous-sol. Ces gens ont un problème avec les escaliers.
-> objectif Descends au fond des sous-sols, là où Crados a ouvert la porte du Vide.
-> fin
-
-@stagiaire
-> si !stagiaire_vu
-> drapeau stagiaire_vu
-cafardeau: Ne tirez pas ! Je suis stagiaire ! Je fais les photocopies !
-effy: Tu travailles pour les Cafards ?
-cafardeau: On m'avait dit « un stage dans l'espace ». Je suis au troisième sous-sol. Je suis martien, moi, à la base !
-maurice: Quel est ton nom, petit ? Ta maman sait que tu es ici ?
-cafardeau: Elle croit que je suis dentiste. Tenez, prenez tout. Moi, je rentre.
-> soin
-> donne elixir 1
-> donne sante3 2
+@carte1
+> si !carte1_ok
+> drapeau carte1_ok
+> donne carte 1
+*: Sous une tasse « Meilleur patron de l'univers », une carte d'accès.
+effy: Il s'est offert la tasse lui-même, tu crois ?
+> scene cartes
 > sinon
-cafardeau: Je finis cette photocopie, et je rentre. Promis.
+*: Le bureau est vide. La tasse vous regarde.
+> fin
+
+@carte2
+> si !carte2_ok
+> drapeau carte2_ok
+> donne carte 1
+*: Un robot dort, une carte d'accès posée sur les genoux. Il ronfle : « bzzz-clic, bzzz-clic ».
+belle: Laissez faire une professionnelle.
+*: Belle avance une patte. Puis l'autre. Puis elle repart avec la carte entre les dents.
+> scene cartes
+> sinon
+*: Bzzz-clic. Bzzz-clic.
+> fin
+
+@carte3
+> si !carte3_ok
+> drapeau carte3_ok
+> donne carte 1
+*: Des étagères, à perte de vue. Un dossier dépasse : « ANIMAUX CAPTURÉS — LOT 12 ». Une carte d'accès sert de marque-page.
+vicky: Capturés ? Il y a des animaux ici ?
+> scene cartes
+> sinon
+*: Le dossier est toujours ouvert à la même page. Vicky grogne en passant devant.
+> fin
+
+@cartes
+> si objet:carte>=3
+> drapeau trois_cartes
+> retire carte 3
+> son pc
+*: Les trois cartes sont réunies. Au loin, une porte énorme se déverrouille en soupirant.
+> objectif Passe la porte aux trois serrures, au bout du réseau.
+> fin
+
+@arrivee_experiences
+> si !experiences_vues
+> drapeau experiences_vues
+> chapitre 27 Le laboratoire des expériences
+effy: Il y a de la lumière. Et des voix. Il y a des gens qui travaillent ici !
+maurice: Des robots savants. Ils mélangent des cristaux noirs avec… Oh non. Avec des êtres vivants.
+> fin
+
+@dossier1
+*: Un dossier ouvert sur une paillasse. « PROJET ARMÉE. Transformer des créatures ordinaires en soldats capables de supporter les cristaux noirs. But : protéger la forteresse. »
+fox: Il a une forteresse. Évidemment qu'il a une forteresse.
+
+@dossier2
+*: Un autre dossier, taché de banane. « ÉTEIGNEUR STELLAIRE. État : prêt à 96 %. Il manque UN fragment. Dernière position connue : centrale de Luméria, Mars. »
+maurice(peur): Luméria ! Le dernier fragment est chez MOI ! C'est lui qui alimente la centrale !
+effy: Alors il va attaquer Mars.
+maurice: Il faut que je les prévienne. Il faut… Il faut qu'on sorte d'ici.
+
+@boss_sujetzero
+*: Une cuve se fissure. Une bête énorme en sort, hérissée de cristaux. Elle ne regarde personne. Elle tremble.
+sujetzero|Sujet Zéro: Froid… Trop de lumière… QUI ÊTES-VOUS ? QUI SUIS-JE ?
+effy: Tu es un sanglier ! Un très beau sanglier ! On va t'aider !
+sujetzero|Sujet Zéro: ILS DISENT TOUJOURS ÇA !
+> combat sujetzero
+> anim aurora magie
+> son soin
+*: Aurora pose ses deux mains sur le front de la bête. Les cristaux deviennent transparents, puis tombent, un par un, comme des dents de lait.
+sujetzero|Sanglier: … Je m'appelais Gaston. Je m'en souviens. J'aimais les glands. Et les siestes.
+effy(joie): Bonjour, Gaston.
+sujetzero|Gaston: Il y en a d'autres. Derrière cette porte. Beaucoup d'autres. Ne les laissez pas.
+> donne sous 9000
+> objectif Entre dans la zone de détention et libère les prisonniers.
+
+@arrivee_detention
+> si !detention_vue
+> drapeau detention_vue
+> chapitre 28 Les prisonniers du désert
+*: Des cages. Des rangées de cages. Des lapins de la campagne, des coyotes du désert, des oiseaux de Chine.
+vicky: Moi aussi, j'ai été dans une cage. On les ouvre. TOUTES. Maintenant.
+> objectif Ouvre les trois blocs de cellules.
+> fin
+
+@cage1
+> si !cage1_ok
+> drapeau cage1_ok
+> combat soldaton soldaton
+> son coffre
+*: La cage s'ouvre. Vingt lapins sortent en file indienne. Le dernier fait une petite révérence.
+belle: Ah, donc ici, on nourrit les prisonniers correctement ? Très intéressant. Je vais peut-être demander une cellule individuelle avec service de croquettes.
+effy: Belle !
+belle: Je plaisante. À moitié.
+> scene cellules
+> fin
+
+@cage2
+> si !cage2_ok
+> drapeau cage2_ok
+> combat dronoir mastoquard
+> son coffre
+coyotesse|Une coyote: Libres ? On est libres ? Vous venez de Silver Gulch ? Vous avez vu mon frère ?
+effy: Il hurle toujours à huit heures. Il a dit de vous le dire.
+*: La coyote s'assied, lève la tête, et hurle. Très loin, au-dessus, quelqu'un répond.
+> scene cellules
+> fin
+
+@cage3
+> si !cage3_ok
+> drapeau cage3_ok
+> combat dronoir dronoir soldaton
+> son coffre
+*: Un nuage de plumes et de cris de joie. Quelques oiseaux brillent un peu dans le noir. L'un d'eux passe à travers le mur, puis revient s'excuser.
+maurice: Les cristaux leur ont donné des capacités extraordinaires. Mais instables. Aurora, tu peux les apaiser ?
+aurora: Je leur chante quelque chose. Ça marche avec mon petit cousin.
+> scene cellules
+> fin
+
+@cellules
+> si cage1_ok cage2_ok cage3_ok
+> drapeau cellules_ouvertes
+> donne elixir 2
+> donne sous 8000
+*: Tous les prisonniers sont libres. Gaston les attend à la sortie, et les compte, deux fois, pour être sûr.
+> objectif Atteins le centre de commandement et arrête la production.
+> fin
+
+@bloque:detention
+vicky: On n'a pas ouvert toutes les cages. Je ne bouge pas d'ici tant qu'on n'a pas ouvert TOUTES les cages.
+
+@arrivee_commande
+> si !commande_vue
+> drapeau commande_vue
+> chapitre 29 Le commandant des machines
+timeo: Toutes les machines reçoivent leurs ordres d'ici. Si on coupe le chef, on coupe tout.
+fox: Pour une fois, il a une idée. Je suis presque ému.
+> fin
+
+@boss_commandant
+commandant|Commandant des Machines: INTRUS : SEPT. DONT UN CHAT. PROBABILITÉ DE VICTOIRE DES INTRUS : TROIS POUR CENT.
+timeo(joie): Trois ! C'est plus que d'habitude !
+commandant|Commandant des Machines: PHASE UN : ÉCRASER. PHASE DEUX : ARMURE. PHASE TROIS : RENFORTS. FIN DE LA PRÉSENTATION.
+effy: Merci, c'était très clair !
+> combat commandant
+commandant|Commandant des Machines: ERREUR… LES TROIS POUR CENT… ÉTAIENT… SUFFISANTS…
+> son pc
+*: Dans tout le réseau, les machines s'arrêtent. Le silence fait presque mal aux oreilles. Un disque sort lentement du pupitre.
+> donne plans 1
+> chapitre 30 La révélation de Crados
+> musique souvenir
+*: Effy glisse le disque dans le lecteur. Un visage immense apparaît sur tous les écrans à la fois.
+crados: Ça enregistre ? Le voyant est rouge, donc ça enregistre. Hum. MOI, CRADOS, GORILLE LE PLUS INTELLIGENT DE L'UNIVERS…
+crados: J'étais le meilleur. Le meilleur ! Et qui l'a dit ? PERSONNE. Ils ont dit : « C'est dangereux, Crados. » « Fais attention, Crados. » « Mets un casque, Crados. »
+crados: Ils m'ont chassé de MON projet. Alors je vais prendre toute l'énergie de l'univers. TOUTE. Et quand il fera noir partout, il n'y aura plus qu'une seule lumière à regarder. MOI.
+crados: Je lancerai l'Éteigneur Stellaire depuis ma forteresse. Il me manque un fragment. Un tout petit. Et il est à Luméria. … On coupe où ? Là ? Non, là ? —
+> musique zone
+> attendre 0.6
+maurice: Il n'a jamais accepté. Toutes ces années. Je me disais qu'il allait se calmer. J'aurais dû aller le voir. J'aurais dû lui dire…
+effy: Lui dire quoi ?
+maurice: Que son nœud papillon était très beau.
+effy: Il veut juste qu'on le regarde. Mais on ne peut pas éteindre le ciel pour ça.
+belle: Quand je veux qu'on me regarde, je pousse un verre de la table. Ça suffit largement.
+*: Le grand cristal du pupitre se fend. Il était noir, il devient blanc. Sa lumière coule le long de l'épée, et y reste.
+> evolue effy4
+aurora: Elle a bu une étoile, ton épée.
+effy: On retourne sur Mars. Tout de suite. Avant lui.
+> donne sous 15000
+> drapeau partir trajet_mars2
+> objectif Prends le vaisseau, à Dusty Creek, et fonce vers Mars.
+> aller dusty -6,4;160
+
+# ============================== ACTE V : LA DERNIÈRE ÉTOILE ==============================
+@arrivee_lumeria2
+> si !lumeria2_vue
+> drapeau lumeria2_vue
+> chapitre 32 La planète plongée dans le chaos
+*: Il n'y a plus de lumière sous les dômes. Des robots patrouillent dans les rues. Des yeux rouges, partout, qui tournent lentement.
+maurice: Luméria… Je ne la reconnais pas.
+effy: Où sont les habitants ?
+ziloune|Doyenne Ziloune: Ici, petite. Dans les caves, et derrière les volets. Vite, entrez dans le cercle de la fontaine, les robots n'y viennent pas.
+> objectif Parle à la Doyenne Ziloune.
+> sinon
+> si boss:centrale !carte_aurora
+> scene pouvoir_aurora
+> fin
+> fin
+
+@ziloune2
+> si fin_histoire
+ziloune: Huit cents ans, et c'est la plus belle lumière que j'aie jamais vue. Reviens quand tu veux, Gardienne.
+> soin
+> sinon
+> si !ziloune2_vue
+> drapeau ziloune2_vue
+ziloune: Il a pris la centrale. Le dernier fragment est au centre, derrière trois portes de lumière. Il les ouvre l'une après l'autre.
+effy: On peut y aller ?
+ziloune: Il faut traverser trois quartiers. Coupés de tout. Rallume leurs générateurs, et les gens pourront enfin se parler. Et se parler, crois-en une vieille dame, c'est la moitié de la victoire.
+> donne elixir 1
+> chapitre 33 Les quartiers oubliés
+> objectif Traverse les quartiers de Luméria et rallume les trois générateurs.
+> sinon
+ziloune: Courage. Il fait toujours très noir juste avant que quelqu'un trouve l'interrupteur.
 > soin
 > fin
+> fin
+
+@boutique_abri
+bloup: Bloup ! Soldes d'invasion ! Tout doit disparaître ! Sauf nous, j'espère !
+> si objet:marchandise>=3 !marchandises_ok
+> drapeau marchandises_ok
+> retire marchandise 3
+bloup(joie): Mes caisses ! Au milieu de tout ça, tu as pensé à mes caisses !
+> donne fortune
+> donne sous 12000
+> quete_finie marchandises
+> fin
+> boutique abri
+
+@vesta2
+> si boss:labocrados
+vesta: Tu as vu ses laboratoires ? Du génie. Du génie gâché. Je ne sais pas ce qui est le plus triste.
+> sinon
+vesta: J'ai continué mes calculs. Un cristal purifié par Aurora rend la lumière qu'il a volée. TOUTE. Tu comprends ce que ça veut dire ?
+effy: Qu'on peut rallumer les étoiles ?
+vesta: Qu'ELLE peut rallumer les étoiles. Enfin, sur le papier. Le papier est un peu froissé.
+> soin
+> fin
+
+@krik2
+krik: L'ascenseur s'est arrêté entre deux étages. Avec moi dedans. Pendant l'invasion. C'est l'endroit le plus sûr de la ville, finalement.
+krik: Tu veux que je renforce tes armes ? J'ai récupéré l'établi.
+> choix Améliorer une arme | Pas maintenant
+> si choix=1
+> boutique forge
+> fin
+
+@pim2
+> si !pim2_vu
+> drapeau pim2_vu
+pim: Je ne pleure pas. C'est une flaque. Je m'entraîne.
+effy: Tu es la flaque la plus courageuse que je connaisse.
+pim: Tu vas gagner ?
+effy: On va gagner. Tous ensemble.
+> donne sante3 3
+> sinon
+pim: Plic. Ploc.
+> fin
+
+@statue
+*: Une statue dorée. Un chat, très droit, le menton très haut. Sur le socle : « À BELLE, HÉROÏNE DE LUMÉRIA. » En dessous, en plus petit : « (et à ses amis) ».
+belle: … Les oreilles sont ratées.
+effy: Tu pleures ?
+belle: C'est le pollen.
+> si !statue_vue
+> drapeau statue_vue
+> donne friandise 1
+> fin
+
+@arrivee_quartier1
+> si !quartier1_vu
+> drapeau quartier1_vu
+effy: C'étaient des jardins. Regardez, les balançoires.
+timeo: Le générateur doit être au bout. Je passe devant. J'ai le bouclier.
+belle: Il ne tremble plus des genoux. Quelqu'un d'autre l'a remarqué ?
+> fin
+
+@generateur1
+> si !generateur1
+> combat soldaton mastoquard
+> drapeau generateur1
+> son elan
+*: Vrooouum. Une rue s'allume. Puis une autre. Une fenêtre s'ouvre, et une voix crie : « OHÉ ! IL Y A QUELQU'UN ? »
+effy(joie): OHÉ ! ON EST LÀ !
+> objectif Rallume le générateur du Grand Marché.
+> sinon
+*: Le générateur ronronne. Quelqu'un a posé des fleurs dessus.
+> fin
+
+@bloque:quartier1
+effy: Il faut d'abord rallumer le générateur du quartier.
+
+@arrivee_quartier2
+> si !quartier2_vu
+> drapeau quartier2_vu
+*: Des étals renversés. Des affiches, partout : « CRADOS LE GRAND », « CRADOS LE BEAU », « CRADOS LE TRÈS INTELLIGENT ». Quelqu'un a dessiné des moustaches sur toutes.
+vicky: J'aime bien les gens de ce quartier.
+> fin
+
+@generateur2
+> si !generateur2
+> combat dronoir mastoquard dronoir
+> drapeau generateur2
+> son elan
+*: Le marché s'illumine. De vieux haut-parleurs grésillent, puis se mettent à jouer une valse. Des volets s'ouvrent. Des gens sortent, d'abord un, puis dix, puis cent.
+belle: Ils nous applaudissent ?
+effy: Ils t'applaudissent, toi. Regarde, ils crient ton nom.
+belle: Bon, je suppose qu'il va falloir prévoir une statue pour moi aussi. Après tout, je suis présente depuis le début.
+> objectif Rallume le générateur des Observatoires.
+> sinon
+*: La valse continue. Deux Martiens dansent. Assez mal.
+> fin
+
+@bloque:quartier2
+effy: Le marché est encore dans le noir. Trouvons son générateur.
+
+@arrivee_quartier3
+> si !quartier3_vu
+> drapeau quartier3_vu
+maurice: Le quartier des Observatoires. C'est ici que j'ai appris le nom des étoiles. Il y avait une chanson.
+aurora: Tu me l'apprendras ?
+maurice: Quand elles seront rallumées. Il y a beaucoup de couplets.
+> fin
+
+@generateur3
+> si !generateur3
+> combat soldaton cristalin soldaton
+> drapeau generateur3 trois_generateurs
+> son elan
+*: Les trois quartiers sont rallumés. D'un bout à l'autre de la ville, les gens s'appellent, se répondent, se retrouvent.
+ziloune|Voix de Ziloune: Je t'entends, petite ! On t'entend TOUS ! La route de la centrale est ouverte !
+> objectif Entre dans la centrale de lumière et protège le dernier fragment.
+> sinon
+*: Le générateur ronronne, juste sous la plus grande lunette de Mars.
+> fin
+
+@bloque:quartier3
+effy: Encore un générateur ! Il est tout près.
+
+@arrivee_centrale
+> si !centrale_vue
+> drapeau centrale_vue
+> chapitre 34 Le dernier fragment
+maurice: Il est là. Je reconnais ses pas. Il marche toujours comme s'il y avait un tapis rouge.
+effy: Vite !
+> fin
+
+@boss_elite
+elite|Capitaine Soldaton: LE MAÎTRE EST OCCUPÉ. REVENEZ APRÈS LA FIN DU MONDE.
+timeo: Même pas en rêve.
+elite|Capitaine Soldaton: JE NE RÊVE PAS. JE ME METS EN VEILLE.
+> combat elite
+> tremble
+> musique boss
+*: Derrière la dernière porte, une lumière dorée. Et devant la lumière, une ombre immense, avec une couronne.
+crados: Tiens. La petite puce. Et le chat. Et… Maurice. Toujours aussi vert.
+maurice: Crados, arrête. Je t'en prie. Tu n'as pas lu les avertissements !
+crados: JE LES AI LUS ! J'ai trouvé le style ennuyeux !
+> son elan
+*: Crados referme sa main sur le dernier fragment. Maurice se jette sur lui. Un éclair violet. Toute l'équipe est projetée contre le mur.
+> tremble
+> anim tous coup
+effy(peur): Maurice !
+maurice: Ça va. Je n'ai rien. Il n'a… même pas visé. Il a fait attention.
+crados: Tu pensais vraiment pouvoir m'arrêter avec ta petite bande d'amis ? Tu n'es qu'une enfant qui joue à l'héroïne ! Bientôt, toutes les étoiles seront à moi !
+> blanc
+> son vaisseau
+> clair
+> musique souvenir
+*: Il n'y a plus personne. Plus de fragment. Dans toute la centrale, les lampes s'éteignent, l'une après l'autre.
+maurice: C'est fini. On a perdu.
+vicky: … Non. Non ? Si ?
+aurora: Attendez. Regardez l'air, là où il était. Vous ne voyez pas ? Ça brille encore. Un tout petit peu.
+aurora: Le fragment a laissé une trace. Comme un escargot. Je peux la suivre, je crois. Mais pas ici. Il me faut du calme.
+> objectif Aide Aurora à suivre la trace du fragment.
+> aller lumeria2 -1,6;180
+
+@pouvoir_aurora
+> drapeau carte_aurora
+> chapitre 35 Le pouvoir d'Aurora
+*: Près de la fontaine de Luméria, tout le monde fait silence. Aurora s'assied par terre et ferme les yeux.
+aurora: Je n'y arrive pas. Ça glisse. C'est trop loin. Et si je me trompe, comme au village ?
+effy: Au village, tu avais peur toute seule. Là, on est sept.
+*: Effy prend une main d'Aurora. Timéo prend l'autre. Belle pose une patte sur son genou, l'air de rien.
+> son glace
+> anim aurora magie
+> musique titre
+*: La lumière sort de ses doigts, monte, s'étire. Des points s'allument au-dessus de la place. Des centaines. Des milliers. C'est l'univers. Tout l'univers, grand comme une place de village.
+aurora: Là. Cet endroit tout noir. Le fil va là.
+maurice: Une étoile morte. Et à côté… la vieille station spatiale. On l'avait abandonnée. Il en a fait sa forteresse.
+ziloune: Mon enfant, sais-tu ce que tu viens de faire ? Personne n'avait dessiné le ciel à mains nues depuis mille ans.
+aurora(joie): Je n'ai pas réfléchi. J'ai pensé à vous.
+maurice: Purifier. Ressentir. Et même appeler la lumière… Aurora, c'est TOI, la clé. C'est toi qui peux neutraliser l'Éteigneur.
+effy: Alors on y va. Tous les sept.
+> donne sagesse
+> donne elixir 2
+> drapeau partir trajet_forteresse
+> objectif Prépare-toi, puis prends le vaisseau vers l'étoile morte.
 
 @arrivee_rivage
 > si !rivage_vu
 > drapeau rivage_vu
-effy: C'est comme une plage. Mais à la place de la mer, il n'y a rien.
-maurice: Nous sommes entre les mondes. Ne vous penchez pas. Il n'y a pas de fond, et le règlement est très clair là-dessus.
+*: Plus un bruit. Des rochers flottent dans le noir. Au milieu du ciel, un grand rond éteint, plus noir que le noir.
+effy: C'était une étoile, ça ?
+maurice: La première. Celle sur laquelle il a fait ses essais.
+> objectif Traverse les débris de l'étoile morte jusqu'à la forteresse.
 > fin
 
-@rivage_etoile
-*: Une petite étoile est échouée sur le rivage, comme un coquillage. Elle clignote faiblement.
-effy: Elle est toute chaude… Elle a dû tomber quand Crados a ouvert la porte.
-vicky: On la garde ? Dis oui. Dis oui dis oui dis oui.
-effy: On la remet à sa place, en rentrant. En attendant, elle vient avec nous.
-*: La petite étoile s'est blottie dans la capuche d'Effy. Tout le monde se sent mieux.
+@etoile_morte
+aurora: Elle n'est pas complètement morte. Écoutez. Tout au fond. Il reste une braise.
+effy: Tu peux la rallumer ?
+aurora: Pas toute seule. Pas encore. Mais je lui ai dit de tenir bon.
+
+@arrivee_hangars
+> si !hangars_vus
+> drapeau hangars_vus
+> chapitre 36 La forteresse de Crados
+timeo: C'est grand comme… comme tout le village. Dix fois. Empilé.
+fox: Hangars, laboratoires, quartiers des soldats, salles de contrôle, générateurs. Et au centre, la machine. J'ai lu le plan d'évacuation. Il est affiché.
+belle: Un méchant qui respecte les normes de sécurité.
+> objectif Traverse la forteresse, secteur par secteur.
+> fin
+
+@boss_g_meca
+> chapitre 37 Les derniers gardiens
+g_meca|Titanus: JE SUIS TITANUS. PREMIER GARDIEN. RIEN NE PASSE. MÊME PAS LA POUSSIÈRE. J'AI UN BALAI.
+vicky: Il est GROS. Je l'aime bien. Je vais le mordre quand même.
+effy: Son blindage se referme ! Timéo, Maurice, aidez-moi à le briser !
+> combat g_meca
+g_meca|Titanus: BLINDAGE : ZÉRO. FIERTÉ : UN PEU ABÎMÉE. PASSEZ. ESSUYEZ VOS PIEDS.
+> donne sous 18000
+> objectif Traverse les laboratoires de Crados.
+
+@arrivee_labocrados
+> si !labocrados_vu
+> drapeau labocrados_vu
+maurice: Ses laboratoires. Regardez comme c'est bien rangé. Il classait ses crayons par ordre d'intelligence.
+> fin
+
+@journal_crados
+*: Un cahier, posé bien droit sur un bureau immense. La dernière page est toute froissée.
+*: « Jour 900. Tout est prêt. Personne n'est venu voir. J'ai invité Bananard à visiter. Il a dit : “C'est grand.” C'est tout. “C'est grand.” »
+*: Et en dessous, écrit plus petit : « Maurice aurait compris, lui. »
+maurice: …
+effy: Tu lui diras. Quand on aura arrêté la machine, tu iras lui dire.
+
+@boss_g_savant
+g_savant|Professeur Zéphyrin: Passionnant ! Sept sujets d'étude ! J'ai analysé tous vos combats. Je connais vos techniques, vos faiblesses, et la marque des croquettes.
+belle: La marque ?!
+g_savant|Professeur Zéphyrin: Hypothèse : vous allez perdre. Passons à l'expérience.
+effy: Il apprend au fur et à mesure ! Il faut changer d'attaque tout le temps !
+> combat g_savant
+g_savant|Professeur Zéphyrin: Hypothèse… réfutée. C'est merveilleux. Je n'avais jamais eu tort. On apprend tellement plus !
+> donne sous 19000
+> objectif Traverse les quartiers des soldats.
+
+@arrivee_casernes
+> si !casernes_vues
+> drapeau casernes_vues
+timeo: Des centaines de lits. Avec des couvertures bien pliées. Les robots dorment avec des couvertures ?
+fox: Celui-ci a un ours en peluche.
+effy: Quand tout sera fini, on leur demandera ce qu'ils veulent faire. Eux.
+> fin
+
+@boss_g_vol
+g_vol|Nocturne: Je vole. Vous marchez. Cette conversation est donc terminée.
+fox: Quel snobisme.
+g_vol|Nocturne: Depuis le plafond, vous êtes minuscules. Des miettes. Je n'aime pas les miettes.
+effy: Maurice, Aurora, visez les ailes !
+> combat g_vol
+g_vol|Nocturne: Le sol… C'est donc ça, le sol. C'est… stable. Ce n'est pas si mal.
+> donne sous 20000
+> objectif Coupe le système d'alarme, dans les salles de contrôle.
+
+@arrivee_controle
+> si !controle_vu
+> drapeau controle_vu
+crados|Haut-parleur: ALLÔ ? ALLÔ ? Ici Crados ! Je vous VOIS sur mes écrans ! Le petit roux a un lacet défait !
+timeo: … C'est vrai, en plus.
+crados|Haut-parleur: Vous arrivez trop tard ! La machine chauffe ! Dans une heure, plus d'étoiles ! Vous pouvez vous asseoir et regarder, il y a des chaises !
+> objectif Trouve le panneau de contrôle général et coupe les défenses.
+> fin
+
+@panneau_controle
+> si !panneau_coupe
+*: Trois câbles. Un bleu, un rouge, et un jaune avec une étiquette : « LE BON ». C'est sûrement un piège.
+> choix Le bleu | Le rouge | Le jaune
+> si choix=3
+> son elan
+> drapeau panneau_coupe
+*: Ce n'était pas un piège. Toutes les défenses s'éteignent.
+crados|Haut-parleur: C'ÉTAIT POUR NE PAS ME TROMPER, MOI !
+> sinon
+> combat soldaton dronoir savantin
+> drapeau panneau_coupe
+*: Mauvais câble ! Mais dans la bagarre, Vicky a mâché les deux autres. Toutes les défenses s'éteignent.
+vicky: Goût cuivre. Notes de poussière.
+> fin
+> objectif Atteins les générateurs de l'Éteigneur.
+> sinon
+*: Le panneau est éteint. Il sent un peu le grillé.
+> fin
+
+@bloque:controle
+fox: Les défenses sont encore allumées. Il doit y avoir un panneau quelque part, un peu avant la porte.
+
+@arrivee_generateurs
+> si !generateurs_vus
+> drapeau generateurs_vus
+aurora: Ça bourdonne. Partout. C'est le même son que dans mon cristal. Mais des millions de fois plus fort.
+maurice: Toute la lumière volée passe par ici. Encore une porte. Encore un gardien.
+> fin
+
+@boss_g_energie
+g_energie|Obsidius: Je n'ai pas de nom de famille. Je n'ai pas de famille. Je suis fait de tout ce qu'il a pris.
+aurora: Tu as mal ?
+g_energie|Obsidius: … Personne ne me l'avait demandé.
+g_energie|Obsidius: Je dois vous arrêter. C'est pour ça qu'on m'a fait. Je suis désolé.
+> combat g_energie
+> anim aurora magie
+*: Aurora ouvre les bras. Obsidius devient gris, puis blanc, puis transparent. À l'intérieur, on voit de toutes petites lumières qui dansent.
+g_energie|Obsidius: C'est léger. C'est donc ça, léger. Prenez ma lumière. Elle n'a jamais été à moi. Elle est à vous.
+*: Des milliers d'étincelles se posent sur l'épée. Celles de Mars, de la Chine, du désert. L'une après l'autre, elles s'endorment dans la lame.
+> evolue effy5
+*: Sur la garde, une inscription apparaît, gravée depuis toujours, sous la rouille :
+*: « Le courage ne se mesure pas à la force de son épée, mais à ce que l'on choisit de protéger avec elle. »
+effy: Papa a gardé ça au-dessus de son établi pendant tout ce temps.
+> donne sous 25000
+> donne elixir 2
+> objectif Entre dans le cœur de l'Éteigneur Stellaire.
+
+@arrivee_eteigneur
+> si !eteigneur_vu
+> drapeau eteigneur_vu
+> chapitre 38 Crados, le maître des étoiles
+*: Derrière la vitre, le ciel entier. Et devant, la machine. Elle ressemble à une fleur, une fleur de métal, grande comme une ville, qui s'ouvre lentement.
+timeo: Effy ? Si jamais je… Enfin, voilà. C'était le meilleur jour de ma vie. Tous les jours. Depuis le début.
+effy: Tu me rediras ça à la maison.
+> objectif Arrête Crados.
+> fin
+
+@boss_crados
+crados: Sept. Vous êtes sept. J'ai une armée, une forteresse, quatre gardiens, et vous venez à SEPT ?
+effy: Crados, arrête la machine. Si tu prends tout, il n'y aura plus rien. Même plus de gens pour te regarder.
+crados: MENSONGE ! Ils me regarderont ! Ils seront bien OBLIGÉS !
+> tremble
+*: Crados abaisse un levier plus grand que lui. Une immense lumière traverse la forteresse. Dehors, les étoiles commencent à disparaître. Une. Trois. Douze.
+belle: Bon. Moi, j'avais une sieste prévue. Il va le regretter.
+> combat crados
+crados: Pfff… Pas mal. PAS MAL ! Mais ça, c'était pour m'échauffer !
+> son elan
+*: Crados plonge les deux mains dans une montagne de cristaux noirs. Ils grimpent le long de ses bras, de ses épaules, de sa couronne.
+maurice(peur): Il les absorbe ! TOUS ! Crados, non !
 > soin
-> donne elixir 1
+> combat crados2
+crados: ASSEZ ! ASSEZ JOUÉ ! ÉTEIGNEUR ! DONNE-MOI TOUT !
+> tremble
+> musique final
+*: La fleur de métal se penche. Un rayon de nuit tombe sur Crados. Sa voix sort de partout à la fois.
+aurora: Je peux purifier la machine ! Mais il me faut du temps ! Cassez les générateurs !
+effy: On te couvre ! Belle, Vicky, Fox, Timéo, Maurice : tout le monde autour d'Aurora !
+belle: Si tu la touches, gros singe, tu auras affaire à MES GRIFFES PROPRES !
+> soin
+> combat crados3
+> musique souvenir
+> blanc
+> clair
+*: Effy court. Elle passe sous les câbles, entre les étincelles. Elle arrive devant le cœur de la machine, et lève l'épée.
+crados: NON ! C'EST À MOI ! TOUT EST À M—
+*: Crados tend la main vers la lumière. Mais la lumière ne veut plus de lui. Elle se retourne, d'un coup, comme une vague.
+> tremble
+> blanc
+> attendre 0.8
+> clair
+aurora: MAINTENANT, EFFY !
+> anim effy victoire
+> son elan
+*: L'épée des Étoiles touche le cœur. Les mains d'Aurora aussi. Il n'y a pas d'explosion. Juste un très grand soupir, comme quand on pose un sac trop lourd.
+*: Dehors, une étoile se rallume. Puis une autre. Puis cent. Puis tellement qu'on ne peut plus compter.
+timeo(joie): LA GRANDE OURSE ! ELLE EST LÀ ! ELLE EST TOUTE LÀ !
+> attendre 0.6
+*: Au milieu des débris, il reste un gorille. Un simple gorille, assis par terre, sans couronne. Il regarde ses mains.
+crados: J'ai raté.
+*: Maurice s'approche. Il s'assied à côté de lui.
+maurice: Le jour de l'inauguration. Ton nœud papillon. Il était magnifique. J'aurais dû te le dire.
+crados: … Tu t'en souviens ?
+maurice: Il était bleu. Avec des petits points.
+> attendre 0.8
+crados: Je suis allé un peu loin, non ?
+belle: Un PEU ?
+effy: Tu vas devoir réparer. Tout. Et demander pardon. À beaucoup de monde.
+crados: … Est-ce que quelqu'un regardera, si je répare bien ?
+effy: Oui. Moi, je regarderai.
+> noir
+> drapeau crados_vaincu
+> attendre 0.8
+> clair
+> chapitre 39 Le retour de la lumière
+> musique fin
+*: Sur Mars, on danse dans toutes les rues. Les trois quartiers jouent la même valse, à peu près en même temps.
+ziloune|Doyenne Ziloune: Effy, de la Terre. Belle. Timéo. Vicky. Fox. Aurora. Et toi, Maurice. L'univers tout entier vous dit merci. Il n'a pas de voix, alors il m'a demandé de le faire.
+maurice(joie): J'ai quelque chose pour toi ! Et cette fois, je te dis ce que c'est !
+> son niveau
+> donne medaille 1
+*: GARDIENNE OFFICIELLE DES ÉTOILES DE L'UNIVERS.
+> anim effy victoire
+effy: C'est pour nous tous, alors. On la portera chacun un jour. Belle commence.
+belle: Évidemment que je commence.
+crados: Hum. J'ai rallumé l'étoile morte. Celle du début. Avec Aurora. Enfin, elle a fait le plus gros. Mais j'ai tenu l'échelle.
+> noir
+> attendre 1.0
+> drapeau fin_histoire
+> aller chambre 1.2,0.6;200
 
-@arrivee_memoire
-> si !memoire_vue
-> drapeau memoire_vue
-belle: Du métal. Des tuyaux. On est revenus dans la Zone 52 ?
-fox: Non. Regardez les hublots : ils donnent tous sur la même nuit. C'est sa fusée. On marche dans ses souvenirs.
+@fin_chambre
+> drapeau epilogue_vu
+> clair
+*: Le village. La chambre. L'ordinateur. Tout est exactement à sa place, et rien n'est plus tout à fait pareil.
+*: Belle se précipite sur son coussin préféré, tourne trois fois sur elle-même, et s'effondre.
+belle: Bon, cette fois, j'espère qu'on va pouvoir rester tranquilles un moment. J'ai besoin de repos après toutes ces aventures.
+effy: Tu sais, je crois que je n'oublierai jamais cette aventure.
+belle: Moi non plus. Surtout que je n'ai toujours pas eu la statue que l'on m'avait promise.
+> si statue_vue
+effy: Tu l'as eue ! À Luméria ! Tu as même pleuré !
+belle: J'en veux une ICI.
 > fin
+*: Et toutes deux éclatent de rire.
+> noir
+> attendre 1.2
+> clair
+> chapitre 40 Un nouveau message
+*: Quelques jours plus tard…
+> son pc
+*: Bip. Bip-bip. BIIIP.
+*: EXPÉDITEUR : MAURICE.
+maurice|Message de Maurice: Coucou Effy ! J'espère que tu profites bien de ton retour sur Terre. Je voulais simplement te remercier encore une fois.
+maurice|Message de Maurice: Mais… bon… j'ai une petite nouvelle. Nous venons de détecter une étrange activité dans une galaxie très lointaine.
+maurice|Message de Maurice: Et apparemment, quelque chose d'encore plus mystérieux que Crados vient de se réveiller. Tu serais disponible pour une nouvelle aventure ?
+*: Effy regarde Belle. Belle ouvre un œil.
+belle: Non.
+effy(joie): Je n'ai encore rien dit !
+belle: Je sais. Mais je te connais.
+> noir
+> attendre 1.0
+*: FIN DE L'AVENTURE… POUR LE MOMENT.
+> drapeau fin_du_jeu
+> objectif L'univers est sauvé ! Termine tes quêtes, ou grimpe la Tour des Étoiles.
+> generique
 
-@hublot
-voix|Une voix d'enfant: Jour 12. J'ai mangé la dernière banane. Hélène a dit « demain ». J'ai rangé la cabine, pour qu'elle soit contente.
-voix|Une voix d'enfant: Jour 400. Je parle aux étoiles. Elles ne répondent pas, mais elles écoutent bien.
-voix|Une voix plus grave: Jour 9 000. Elles n'écoutaient pas.
-> attendre 1
-effy: Quand on aura fini, je lui ferai un gâteau. Un énorme. À la banane.
-belle: Et moi, je lui prêterai mon coussin. Une heure. Pas plus.
+# ============================== CONVERSATIONS AU CRISTAL DE REPOS ==============================
+# Une par repos, quand la condition de « quand » est vraie.
+@feu:01_belle
+> quand cadeau !timeo_la
+effy: Belle, tu m'as toujours comprise, alors. Même quand je te racontais mes secrets ?
+belle: Surtout quand tu me racontais tes secrets.
+effy: Et tu ne les as jamais répétés ?
+belle: À qui ? Au canapé ?
 
-@boss_oubli
-oubli|L'Oubli: Pourquoi chercher ? Je mange les souvenirs qui font mal. Le gorille m'a tout donné. Il ne reste que la colère. Elle a bon goût.
-effy: Tu lui as pris Hélène ! C'est pour ça qu'il ne se rappelle que l'abandon !
-oubli|L'Oubli: Il me l'a offerte. C'était trop lourd à porter. Donne-moi les tiens, petite. Le nom de ta mère. La couleur de ta porte…
-effy: Elle est bleue ! Elle grince ! Et je ne te donnerai RIEN DU TOUT !
-> combat oubli
-oubli|L'Oubli: Trop… de souvenirs… trop chauds…
-*: Une petite lumière s'échappe de l'Oubli et file droit devant, vers le Cœur du Vide.
-fox: Je crois que quelqu'un vient de retrouver quelque chose.
-> objectif Crados est tout près. Entre dans le Cœur du Vide.
+@feu:02_animaux
+> quand cristaux_vus !timeo_la
+effy: Tu crois que les animaux vont tous guérir ?
+belle: Ils ont une petite fille avec une épée de leur côté. J'ai vu des causes plus mal parties.
+
+@feu:03_timeo
+> quand equipe:timeo !decollage
+timeo: Tu sais, Effy, mon bouclier… c'est le couvercle de la vieille lessiveuse de ma grand-mère. J'ai peint l'étoile dessus.
+effy: Il est super.
+timeo: Tu ne le diras pas aux monstres, hein ?
+
+@feu:04_vicky
+> quand equipe:vicky equipe:belle !dunes_vues
+vicky: Dis, le chat. Pourquoi tu ne m'aimes pas ?
+belle: Je ne t'aime pas PAS. Je suis prudente. Tu as mis ton nez dans ma gamelle.
+vicky: Elle était vide !
+belle: C'est bien le problème.
+
+@feu:05_croquettes
+> quand dunes_vues
+belle: J'ai fait l'inventaire du sac. Il reste onze croquettes. ONZE.
+effy: On en trouvera d'autres.
+belle: On raconte qu'il existe des croquettes de luxe. Goût saumon-étoile. Dans des coffres, un peu partout. Je ne demande rien. J'informe.
+> quete friandises Les croquettes de Belle : trouver quatre croquettes de luxe
+
+@feu:06_timeo_vicky
+> quand equipe:timeo equipe:vicky lumeria_vue !depart_terre
+timeo: Vicky, je te lance un bâton ?
+vicky: Je suis un combattant, pas un jouet.
+timeo: D'accord.
+vicky: … Il est où, le bâton ?
+
+@feu:08_maurice
+> quand equipe:maurice retour_terre
+maurice: Effy ? Pourquoi as-tu ouvert le message ?
+effy: Il y avait écrit « urgence ». Quand quelqu'un dit que c'est urgent, on va voir.
+maurice: Huit milliards de gens… et c'est aussi simple que ça.
+
+@feu:09_aurora
+> quand equipe:aurora longyun_vue
+aurora: Quand on était petites, tu te rappelles ? On faisait semblant d'être des héroïnes. Avec des passoires sur la tête.
+effy: Tu voulais toujours être la magicienne.
+aurora: Et toi, tu voulais toujours passer devant. On n'a pas beaucoup changé.
+
+@feu:10_belle_aurora
+> quand equipe:aurora bambous_vus
+aurora: Effy, qu'est-ce qu'elle dit, Belle ?
+effy: Elle dit que tu as les mains chaudes.
+belle: J'ai dit : « Dis-lui de ne surtout pas s'arrêter de gratter. » Traduis correctement.
+
+@feu:11_fox_timeo
+> quand equipe:fox equipe:timeo rizieres_vues
+timeo: Fox, comment tu fais pour ne jamais avoir peur ?
+fox: J'ai peur tout le temps. J'ai simplement une très belle queue, on ne regarde que ça.
+
+@feu:12_fox_belle
+> quand equipe:fox fleuve_vu
+fox: Chère boule de poils, votre place au coin du feu est-elle prise ?
+belle: Oui.
+fox: Par qui ?
+belle: Par l'espace dont j'ai besoin autour de moi.
+
+@feu:13_bibelots
+> quand equipe:maurice objet:bibelot>=3
+maurice(joie): Trois bibelots ! Oh ! Le presse-agrumes à deux vitesses ! La clochette qui sent la menthe ! Et… je ne sais pas ce que c'est, mais il m'a tellement manqué !
+> retire bibelot 3
+> donne fortune
+> donne sante3 3
+> donne sous 6000
+> quete_finie bibelots
+
+@feu:14_friandises
+> quand objet:friandise>=4
+belle: … Quatre. Tu en as trouvé quatre.
+effy: Elles sont toutes pour toi.
+*: Belle mange très lentement, les yeux fermés. Puis elle en pousse une, du bout de la patte, vers Effy.
+belle: Une pour toi. Ne dis rien. Mange.
+> retire friandise 4
+> donne vitesse
+> donne force
+> donne elixir 1
+> quete_finie friandises
+
+@feu:15_neige
+> quand neige_vue equipe:vicky equipe:fox
+vicky: Tu es presque un chien, en fait.
+fox: Je vais faire semblant de ne pas avoir entendu.
+vicky: C'est un compliment !
+fox: Je vais faire semblant de ne pas avoir entendu cela non plus.
+
+@feu:16_desert
+> quand sel_vu equipe:aurora
+aurora: Et si je n'arrive pas à purifier la machine ? Tout le monde compte sur moi.
+effy: Moi aussi, tout le monde compte sur moi. Au début, ça pèse. Et puis on s'aperçoit que tout le monde porte un bout.
+
+@feu:17_vicky_cage
+> quand detention_vue equipe:vicky
+vicky: J'ai compté. Cent douze cages. On en a ouvert cent douze.
+effy: Tu les as toutes comptées ?
+vicky: Quelqu'un devait le faire. Pour être sûr.
+
+@feu:18_maurice_crados
+> quand lumeria2_vue equipe:maurice
+maurice: Il m'avait appris à faire des ricochets. Crados. Sur le lac de mercure. Il disait que le secret, c'était de croire que le caillou en avait envie.
+timeo: C'est… gentil, ça.
+maurice: Oui. C'est ce qui rend tout le reste si difficile.
+
+@feu:19_timeo_brave
+> quand quartier3_vu equipe:timeo
+belle: Effy. Dis au petit que je le trouve courageux.
+effy: Timéo, Belle te trouve courageux.
+timeo(joie): C'est vrai ?!
+belle: Et ajoute que je nierai tout.
+
+@feu:20_veille
+> quand controle_vu
+vicky: Après, vous faites quoi ? Quand tout sera fini ?
+fox: Je compte mes hérons.
+aurora: Je finis mon livre. Il me restait trois pages.
+timeo: Je dis à ma mère que je suis allé au bout de l'univers. Elle va me demander si j'avais pris un pull.
+maurice: Je lui apporte des fleurs. À Crados. Quel que soit l'endroit où on le met.
+belle: Je dors. Seize heures. D'affilée. Et vous venez tous dormir à la maison.
+effy: Tous ?
+belle: … J'ai dit ce que j'ai dit.
+
+# ============================== PETITES PHRASES APRÈS LES COMBATS ==============================
+@apres_combat:terre
+belle: Et voilà. Sans même décoiffer une moustache.
+belle: Je note que personne n'a applaudi.
+effy: Ils ont l'air d'aller mieux, maintenant.
+effy: Désolée, les amis ! Rentrez chez vous !
+timeo: J'ai fermé les yeux à la fin. Mais juste à la fin.
+timeo: Vous avez vu mon coup de bouclier ? Vous l'avez VU ?
+vicky: Encore ! On recommence ?
+vicky: J'ai mordu un truc. Je ne sais pas quoi. C'était bon.
+belle: Il y a une croquette, par terre. Ah non. Un caillou.
+aurora: J'ai soigné tout le monde ? Personne n'a mal ?
+maurice: Vos forêts sont très animées.
+
+@apres_combat:mars
+belle: J'ai du sable dans des endroits que je ne nommerai pas.
+belle: Sur Mars, les ennemis ont le même goût que chez nous. J'ai vérifié.
+effy: On est vraiment sur Mars. Je n'arrive pas à y croire.
+effy: Bien joué, tout le monde !
+timeo: Je me suis battu sur MARS. Personne ne va me croire, à l'école.
+timeo: Mon bouclier a une nouvelle bosse. Je vais lui donner un nom.
+vicky: Ils courent bizarrement, ici. C'est plus facile à rattraper.
+vicky: Le métal, c'est dur sous la dent.
+maurice(joie): J'ai tiré ! J'ai touché ! J'ai même visé !
+
+@apres_combat:chine
+belle: Je propose une sieste. Le bambou fait de l'ombre.
+belle: Le renard a frappé APRÈS moi. Que ce soit noté.
+fox: Élégant. Rapide. Je parle de moi.
+fox: J'en ai compté quatre. Trois pour moi, un pour vous autres.
+effy: Le territoire de Fox va redevenir comme avant.
+timeo: Je crois que je commence à m'habituer. Ça m'inquiète un peu.
+aurora: Mes mains brillent encore. Ça ne s'arrête plus !
+aurora: Quand vous avez mal, je le sens. Alors faites attention, s'il vous plaît.
+vicky: Bon renard. Enfin, bon travail. Renard.
+maurice: Il pleut encore ! J'adore !
+
+@apres_combat:nevada
+belle: Il fait quarante degrés et je porte un manteau. En permanence.
+belle: Que quelqu'un me souffle dessus.
+effy: On tient bon. Encore un peu.
+timeo: J'ai l'impression d'être dans un film. Un film très chaud.
+vicky: Un os ! Ah non, un cactus. AÏE.
+fox: Le désert a au moins une qualité : on voit venir les ennuis.
+fox: J'ai emprunté une petite chose à celui-là. Il n'en avait plus besoin.
+aurora: Mes lunettes sont pleines de poussière. Attendez… Ah ! Bonjour tout le monde !
+maurice: Mes antennes frisent. C'est la chaleur.
+
+@apres_combat:espace
+belle: J'ai promis une sieste à mes pattes. Je tiens toujours mes promesses.
+belle: Tu as grandi, Effy. Pas en taille. Enfin, je me comprends.
+effy: Pour les étoiles.
+effy: On n'est plus très loin. Restons ensemble.
+timeo: Même pas peur. … Pour de vrai, cette fois.
+vicky: Rien ne passe. Je suis là.
+fox: Avec vous, je me surprends à frapper pour quelqu'un d'autre. C'est troublant.
+aurora: Je sens les étoiles, derrière les murs. Elles attendent.
+maurice: Crados, tu m'entends ? On arrive.

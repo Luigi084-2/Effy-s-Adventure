@@ -17,7 +17,7 @@ void cell(float u, float v, int per, u32 s, float& d1, float& d2, float& id, flo
 vec4 G(float v, float a = 0) { return {v, v, v, a}; }
 
 void face(Cv& c, int who, int ex) { // repère : (0,0) centre de la tête, 1 = 0,34 m
-    struct F { vec3 iris, brow; float eye; bool lash, beard, stache, wrinkle; } fs[9] = {{hex(0x6b3d1c), hex(0x6a3a22), 1.f, true, false, false, false}, {hex(0x3f7a9c), hex(0x5a4030), .82f, true, false, false, false}, {hex(0x4c6b3a), hex(0xd8d4cc), .72f, false, false, true, true}, {hex(0x2e2018), hex(0x201814), .78f, true, false, false, false}, {hex(0x4a6a80), hex(0x6a4a2a), .76f, false, true, true, false}, {hex(0x35241a), hex(0xc9c6c0), .7f, false, true, true, true}, {hex(0x6a5236), hex(0xc4bcb2), .74f, true, false, false, true}, {hex(0x4a3018), hex(0x2e1e16), .76f, false, true, true, false}, {hex(0x5a4632), hex(0x9a8878), .72f, false, false, false, true}};
+    struct F { vec3 iris, brow; float eye; bool lash, beard, stache, wrinkle; } fs[10] = {{hex(0x6b3d1c), hex(0x6a3a22), 1.f, true, false, false, false}, {hex(0x3f7a9c), hex(0x5a4030), .82f, true, false, false, false}, {hex(0x4c6b3a), hex(0xd8d4cc), .72f, false, false, true, true}, {hex(0x2e2018), hex(0x201814), .78f, true, false, false, false}, {hex(0x4a6a80), hex(0x6a4a2a), .76f, false, true, true, false}, {hex(0x35241a), hex(0xc9c6c0), .7f, false, true, true, true}, {hex(0x6a5236), hex(0xc4bcb2), .74f, true, false, false, true}, {hex(0x4a3018), hex(0x2e1e16), .76f, false, true, true, false}, {hex(0x5a4632), hex(0x9a8878), .72f, false, false, false, true}, {hex(0x5e6e48), hex(0x5a4030), .96f, true, false, false, false}};
     F f = fs[who]; vec3 lash = who == 0 ? hex(0x2a140c) : hex(0x1d1512); auto V = [](vec3 v, float a = 1) { return vec4(v, a); };
     for (int s = -1; s <= 1; s += 2) { float ex0 = .5f + s * .178f, ey = .525f, w = .073f * f.eye, h = .098f * f.eye; auto X = [=](float u) { return (u - ex0) * s; };
         c.shape(V(hex(0xff7a6a), who == 0 ? .30f : .18f), [=](float u, float v) { float a = (u - .5f - s * .235f) / .085f, b = (v - .665f) / .048f; return (std::sqrt(a * a + b * b) - 1) * .06f; });
@@ -70,7 +70,7 @@ void layer(Cv& c, int L) {
 }
 } // namespace
 TexSet makeTextures(int size) {
-    TexSet t; t.size = size; t.layers = 24 + 27; for (int s = size; s >= 1; s /= 2) t.mips.emplace_back(size_t(s) * s * 4 * t.layers);
+    TexSet t; t.size = size; t.layers = 24 + 30; for (int s = size; s >= 1; s /= 2) t.mips.emplace_back(size_t(s) * s * 4 * t.layers);
     std::atomic<int> next{0}; auto work = [&] { for (int L; (L = next++) < t.layers;) { Cv c(size); layer(c, L); bool alpha = L >= 24; std::vector<vec4> cur = c.p; int s = size;
         for (size_t m = 0; m < t.mips.size(); m++) { u8* o = &t.mips[m][size_t(s) * s * 4 * L]; for (size_t i = 0; i < cur.size(); i++) { vec4 q = cur[i]; u32 v = rgba(q.x, q.y, q.z, q.w); o[i * 4] = u8(v); o[i * 4 + 1] = u8(v >> 8); o[i * 4 + 2] = u8(v >> 16); o[i * 4 + 3] = u8(v >> 24); }
             if (s == 1) break; std::vector<vec4> n(size_t(s / 2) * (s / 2)); for (int y = 0; y < s / 2; y++) for (int x = 0; x < s / 2; x++) { vec4 r, *k = &r; float wt = 0; for (int j = 0; j < 4; j++) { auto& e = cur[size_t(y * 2 + (j >> 1)) * s + x * 2 + (j & 1)]; float w = alpha ? e.w + .001f : 1; k->x += e.x * w; k->y += e.y * w; k->z += e.z * w; k->w += e.w * .25f; wt += w; } r.x /= wt; r.y /= wt; r.z /= wt; n[size_t(y) * (s / 2) + x] = r; } cur = std::move(n); s /= 2; } } };

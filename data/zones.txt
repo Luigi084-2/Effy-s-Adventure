@@ -1,4 +1,6 @@
-# Zones du jeu. Modifiable sans recompiler. Voir docs/CREER.md pour la liste des mots reconnus.
+# Zones du jeu, dans l'ordre de l'histoire. Modifiable sans recompiler. Voir docs/CREER.md pour la liste des mots reconnus.
+
+# ============================== ACTE I : LES MYSTÈRES DU VILLAGE ==============================
 region terre
 
 zone chambre
@@ -7,9 +9,9 @@ biome chambre
 type interieur
 musique titre
 arrivee reveil
-apres valclair ordinateur
+apres valclair cadeau
 pnj belle belle -1.2,1.4 90 belle_dort Belle
-declencheur 2.5,-0.9 1.7 ordinateur si reveil
+declencheur 2.5,-0.9 1.7 ordinateur si reveil !fin_histoire
 
 zone valclair
 nom Valclair, le village
@@ -19,18 +21,34 @@ niveau 1
 graine 11
 taille 27
 avant chambre
-apres bois ordinateur
+apres bois epee
 arrivee arrivee_valclair
 coffres sante*2 sous*50
 pnj maman pnj:k -4.5,15 160 maman Élodie, la maman d'Effy
-pnj papa pnj:n -7.2,13.4 130 papa Luigi, le papa d'Effy
+pnj porte_luigi objet:panneau -7.2,13.4 150 porte_luigi Maison de Luigi
+pnj papa pnj:n -9.4,11.6 110 papa_dehors Luigi, le papa d'Effy si epee
 pnj gerald pnj:o 4.2,3.5 200 gerald Papou Gérald
 pnj gina pnj:m 2.3,5.2 190 gina Mamou Gina
-pnj jeannine pnj:l -3.6,3.4 150 jeannine Mamy Jeannine
+pnj jeannine pnj:l -3.6,3.4 150 jeannine Mamie Jeannine
 pnj odette pnj:b -9,-2 90 boutique_valclair Odette, l'épicière
 pnj basile pnj:a 9.5,-6 250 basile Basile, le forgeron
-pnj timeo pnj:j 6,11 220 timeo Timéo
+pnj timeo timeo 6,11 220 timeo Timéo si !inscription
+pnj timeo2 timeo 2.6,12.5 200 timeo_retour Timéo si retour_terre
+pnj aurora aurora 0.6,11.8 170 aurora Aurora si retour_terre
+pnj depart objet:panneau 12.5,12 230 depart_valclair Le vaisseau, posé derrière le village si pret_chine
 pnj lison pnj:b -7,-12 40 lison Lison
+pnj ronron bete:chat 8.4,7.6 230 ronron Ronron, le chat d'Odette
+
+zone maisonluigi
+nom Maison de Luigi
+biome atelier
+type interieur
+musique titre
+arrivee arrivee_luigi
+pnj papa pnj:n -2.4,-1.4 60 papa Luigi, le papa d'Effy si !epee
+pnj papa2 pnj:n -2.4,-1.4 60 papa Luigi, le papa d'Effy si epee
+pnj epee objet:epee_murale 0.6,-3.86 0 epee_mur Une vieille épée si !epee
+declencheur 4.4,2.9 1.0 auto_sortie_luigi
 
 zone bois
 nom Bois des Murmures
@@ -40,12 +58,13 @@ graine 24
 longueur 10
 branches 4
 groupes 11
-ennemis scarapince zonzonne gribouillon
+ennemis ecureuilfou zonzonne gribouillon
 coffres feu sante*2 champignon soin sous*80 plume
 avant valclair
 apres collines
 arrivee tuto_combat
-boss scarabaron boss_scarabaron
+pnj noisette bete:ecureuil p:0.42 200 noisette Noisette, l'écureuil
+boss grandlapin boss_grandlapin
 
 zone collines
 nom Collines du Vieux Moulin
@@ -55,38 +74,76 @@ graine 37
 longueur 11
 branches 4
 groupes 12
-ennemis zonzonne couleuvrille gribouillon scarapince
-coffres sante*3 champignon foudre pouvoir sous*150
+ennemis lapinfou zonzonne couleuvrille ecureuilfou
+coffres sante*3 champignon foudre pelote sous*150
 avant bois
-apres marais
+apres vieilleforet blaireau_vu
 arrivee arrivee_collines
-pnj meunier pnj:c p:0.45 90 meunier Le meunier Anselme
+pnj meunier pnj:c p:0.40 90 meunier Le meunier Anselme
+pnj blaireau bete:blaireau p:0.86 200 blaireau Le vieux blaireau
+declencheur p:0.62 5 cristaux_noirs
+
+zone vieilleforet
+nom La vieille forêt
+biome foret
+musique grotte
+niveau 4
+graine 511
+longueur 11
+branches 5
+groupes 12
+ennemis broussard lapinfou gribouillon vasouille
+coffres sante*3 vent sous*200 antidote*3 coffret
+avant collines
+apres installation inscription
+arrivee arrivee_vieilleforet
+declencheur p:0.90 6 inscription
+
+zone installation
+nom Installation oubliée
+biome relique
+musique grotte
+niveau 5
+graine 522
+longueur 11
+branches 5
+groupes 12
+ennemis dronette patrouillon vasouille
+coffres belle2 barriere pouvoir*2 sante*4 sous*250
+avant vieilleforet
+apres marais
+arrivee arrivee_installation
+pnj timeo timeo p:0.07 180 timeo_foret Timéo si !timeo_la
+pnj vicky vicky p:0.48 180 vicky_cage Vicky si !vicky_la
+pnj cage objet:cage p:0.48 0 vicky_cage Une cage rouillée si !vicky_la
+boss sentinelle boss_sentinelle
 
 zone marais
 nom Marais des Chandelles
 biome marais
-niveau 4
+niveau 6
 graine 311
 longueur 10
 branches 4
 groupes 11
 ennemis lumioche vasouille couleuvrille
-coffres sante*3 vent sous*200 antidote*3
-avant collines
+coffres sante*3 champignon pouvoir*2 plume*2
+avant installation
 apres chateau
 arrivee arrivee_marais
 pnj lucette pnj:b p:0.5 90 lucette Lucette, la pêcheuse
+declencheur p:0.93 5 piece_boussole
 
 zone chateau
 nom Château des Courants d'Air
 biome chateau
-niveau 5
+niveau 6
 graine 322
 longueur 11
 branches 5
 groupes 12
-ennemis fantomante lumioche scarapince
-coffres plume*2 barriere pouvoir*2 sante*4 sous*250
+ennemis fantomante lumioche broussard
+coffres plume*2 poison pouvoir*2 sante*4 sous*350
 avant marais
 apres grotte
 arrivee arrivee_chateau
@@ -96,83 +153,94 @@ zone grotte
 nom Grotte aux Échos
 biome grotte
 musique grotte
-niveau 6
+niveau 7
 graine 41
 longueur 11
 branches 5
 groupes 13
-ennemis chuchotis couleuvrille scarapince
-coffres glace champignon effy3 sante*3 pouvoir plume*2
+ennemis chuchotis couleuvrille fantomante
+coffres glace friandise timeo2 sante*3 pouvoir plume*2
 avant chateau
 apres clairiere
 arrivee arrivee_grotte
 boss grandecho boss_echo
 
 zone clairiere
-nom Clairière de l'étoile tombée
+nom Clairière du vaisseau
 biome clairiere
-niveau 7
+niveau 8
 graine 52
 longueur 5
 branches 2
 groupes 5
-ennemis zonzonne couleuvrille chuchotis
+ennemis broussard chuchotis lapinfou
 coffres pouvoir*2 vitalite
 avant grotte
 arrivee arrivee_clairiere
+boss rapace boss_rapace
 
+zone nef
+nom À bord du vaisseau
+biome nef
+type interieur
+musique souvenir
+arrivee arrivee_nef
+pnj reacteur objet:generateur 2.9,1.9 0 nef_reacteur Réacteur
+pnj navigation objet:terminal -2.6,-1.2 40 nef_navigation Navigation
+pnj bouclier objet:terminal 3.1,-1.2 -40 nef_bouclier Boucliers
+pnj poste objet:levier 0,-2.5 0 nef_poste Poste de pilotage
+
+# ============================== ACTE II : BIENVENUE SUR MARS ==============================
 region mars
 
 zone dunes
 nom Dunes de l'Arrivée
 biome mars
-niveau 8
+niveau 9
 graine 63
 longueur 11
 branches 4
 groupes 12
 ennemis moustikraz cobrouille
 coffres sante*4 vent boulon sous*300 plume
-apres aresia
+apres lumeria
 arrivee arrivee_mars
-pnj maurice maurice p:0.12 180 maurice_mars Maurice si !maurice_la
-declencheur p:0.10 5 maurice_mars si !maurice_la
 boss geolier boss_geolier
-pnj vicky vicky fin 180 vicky_cage Vicky si maurice_la !vicky_la
 
-zone aresia
-nom Arésia, la cité aux dômes
+zone lumeria
+nom Luméria, la cité de lumière
 biome marsville
 type ville
-niveau 9
+niveau 10
 graine 71
 taille 30
 avant dunes
-apres rouille aresia_vue
-arrivee arrivee_aresia
+apres rouille maurice_vu
+arrivee arrivee_lumeria
 coffres pouvoir*2 sous*400
+pnj maurice maurice 0.5,17 180 maurice_accueil Maurice
 pnj ziloune alien:2 0,-5 0 ziloune Doyenne Ziloune
-pnj bloup alien:1 -10,2 90 boutique_aresia Bloup, le marchand
-pnj krik alien:3 11,-3 270 krik Krik, l'ingénieur
-pnj pim alien:0 7,10 200 pim Pim
-pnj nova alien:4 -8,-13 30 nova Nova
-pnj gorn alien:2 13,-12 300 gorn Gorn, chasseur retraité
+pnj bloup alien:1 -10,2 90 boutique_lumeria Bloup, le marchand
+pnj vesta alien:4 11,-3 270 vesta Vesta, la scientifique
+pnj krik alien:3 9,8 240 krik Krik, le mécanicien
+pnj pim alien:0 -7,-11 30 pim Pim
+pnj nova alien:4 -13,-10 40 nova Nova
+pnj gorn alien:2 14,-12 300 gorn Gorn, chasseur retraité
 
 zone rouille
 nom Canyon de Rouille
 biome mars
-niveau 10
+niveau 11
 graine 82
 longueur 12
 branches 5
 groupes 13
 ennemis rouillopode cobrouille moustikraz
-coffres vicky3 sante2*2 boulon terre pouvoir*2 plume
-avant aresia
+coffres vicky3 sante2*2 boulon terre pouvoir*2 marchandise
+avant lumeria
 apres serres
 arrivee arrivee_rouille
 boss pincefer boss_pincefer
-pnj fox fox fin 180 fox_cage Fox si !fox_la
 
 zone serres
 nom Serres Suspendues
@@ -183,11 +251,12 @@ longueur 12
 branches 5
 groupes 14
 ennemis vrillon moustikraz rouillopode
-coffres maurice4 poison sante2*3 boulon sous*600 antidote*4
+coffres timeo4 bibelot sante2*3 boulon sous*600 antidote*4
 avant rouille
 apres usine
 arrivee arrivee_serres
 pnj jardinier alien:0 p:0.5 90 jardinier Plume-de-Lune, jardinier
+declencheur p:0.70 5 echantillon1
 
 zone usine
 nom Usine à Boulons
@@ -197,7 +266,7 @@ graine 333
 longueur 12
 branches 5
 groupes 13
-ennemis boulonnard moustikraz rouillopode
+ennemis boulonnard patrouillon dronette
 coffres pouvoir*3 garde sante2*3 sous*900 plume*2
 avant serres
 apres cristal
@@ -206,51 +275,52 @@ arrivee arrivee_usine
 boss contremaitre boss_contremaitre
 
 zone cristal
-nom Mines de Cristal
+nom Les mines oubliées
 biome cristal
 musique grotte
-niveau 14
+niveau 15
 graine 107
 longueur 13
 branches 6
 groupes 14
 ennemis cristalope rouillopode vrillon
-coffres esprit belle4 pouvoir*3 sante2*3 plume*2 barriere
+coffres esprit belle4 pouvoir*3 sante2*3 friandise marchandise
 avant usine
-apres glace
-arrivee arrivee_cristal
-declencheur p:0.55 5 cristal_memoire
-
-zone glace
-nom Mer de Glace
-biome glace
-niveau 16
-graine 344
-longueur 12
-branches 5
-groupes 13
-ennemis givrelle cristalope boulonnard
-coffres glace sante2*4 pouvoir*3 sous*1100 plume*2
-avant cristal
 apres ruines
-musique mars
-arrivee arrivee_glace
-pnj frimas alien:1 p:0.5 90 frimas Frimas, pêcheur sous la glace
+arrivee arrivee_cristal
+declencheur p:0.35 5 carnet1
+declencheur p:0.80 5 carnet2
 
 zone ruines
-nom Ruines des Anciens
+nom Vestiges de l'expédition
 biome ruines
-niveau 17
+niveau 16
 graine 118
 longueur 12
 branches 5
 groupes 14
 ennemis gardoscar cristalope cobrouille
-coffres fox4 reveil pouvoir2 sante2*4 sous*1200
-avant glace
-apres volcan
+coffres vicky4 reveil pouvoir2 sante2*4 bibelot
+avant cristal
+apres glace
 arrivee arrivee_ruines
 boss gardien boss_gardien
+
+zone glace
+nom Mer de Glace
+biome glace
+niveau 17
+graine 344
+longueur 12
+branches 5
+groupes 13
+ennemis givrelle cristalope boulonnard
+coffres glace sante2*4 pouvoir*3 sous*1100 marchandise
+avant ruines
+apres volcan
+musique mars
+arrivee arrivee_glace
+pnj frimas alien:1 p:0.5 90 frimas Frimas, pêcheur sous la glace
 
 zone volcan
 nom Mont Olympe
@@ -262,34 +332,52 @@ branches 6
 groupes 13
 ennemis braisard cobrouille gardoscar
 coffres feu vicky4 pouvoir2 sante2*5 sous*1600 plume*2
-avant ruines
-apres ruche
+avant glace
+apres labo
 musique mars
 arrivee arrivee_volcan
 boss magmator boss_magmator
 
-zone ruche
-nom La Ruche écarlate
-biome ruche
+zone labo
+nom Le laboratoire interdit
+biome labo
 musique grotte
 niveau 20
-graine 126
+graine 533
 longueur 13
 branches 6
 groupes 15
-ennemis ouvriere vrillon gardoscar
-coffres effy5 force pouvoir2 sante2*5 plume*3 garde
+ennemis arachnobot dronette cristalin patrouillon
+coffres maurice4 force pouvoir2 sante2*5 plume*3 garde
 avant volcan
-arrivee arrivee_ruche
-boss mandibulle boss_mandibulle
+arrivee arrivee_labo
+declencheur p:0.30 5 labo_photo
+declencheur p:0.62 5 labo_machine
+boss gardeprofond boss_gardeprofond
 
+# ============================== ACTE III : LES SECRETS DE LA TERRE ==============================
 region chine
+
+zone lisiere
+nom La lisière du village
+biome clairiere
+musique terre
+niveau 21
+graine 544
+longueur 10
+branches 4
+groupes 11
+ennemis cristalin mutarat broussard
+coffres aurora3 sante2*4 pouvoir2 friandise
+avant valclair
+arrivee arrivee_lisiere
+boss vaguenoire boss_vaguenoire
 
 zone longyun
 nom Longyun, le village des nuages
 biome chineville
 type ville
-niveau 21
+niveau 22
 graine 133
 taille 28
 apres bambous longyun_vue
@@ -302,50 +390,54 @@ pnj lan pnj:e 11,-6 280 lan Lan, la tisserande
 pnj huo pnj:f -9,-12 40 huo Vieux Huo
 
 zone bambous
-nom Forêt de Bambous
+nom Forêt des Murmures
 biome bambou
-niveau 22
+niveau 23
 graine 144
 longueur 13
 branches 5
 groupes 14
-ennemis mantefol serpentin rizicol
+ennemis mantefol serpentin mutarat
 coffres the maurice5 sante2*4 hate sous*2000
 avant longyun
-apres rizieres
+apres rizieres fox_la
 arrivee arrivee_bambous
-declencheur p:0.6 5 empreintes
+pnj panda bete:panda p:0.45 200 panda Le vieux panda
+pnj fox fox fin 180 fox_rencontre Fox si !fox_la
+declencheur p:0.93 6 fox_rencontre si !fox_la
 
 zone rizieres
 nom Rizières du Miroir
 biome riziere
-niveau 23
+niveau 24
 graine 155
 longueur 13
 branches 5
 groupes 14
 ennemis rizicol mantefol jadelle
-coffres the belle5 pouvoir2*2 sante2*5 drain
+coffres the belle5 pouvoir2*2 sante2*5 bibelot
 avant bambous
 apres fleuve
 arrivee arrivee_rizieres
 pnj paysan pnj:f p:0.4 90 paysan Tonton Riz
+declencheur b:1 4 territoire_nids
 
 zone fleuve
 nom Fleuve des Lucioles
 biome fleuve
-niveau 24
+niveau 25
 graine 366
 longueur 12
 branches 5
 groupes 13
 ennemis luciolune rizicol serpentin
-coffres sante2*5 pouvoir2*2 poison sous*3000
+coffres sante2*5 pouvoir2*2 poison sous*3000 marchandise
 avant rizieres
 apres lanternes
 musique chine
 arrivee arrivee_fleuve
 pnj passeur pnj:f p:0.45 90 passeur Le passeur Yu
+declencheur p:0.75 5 territoire_terriers
 
 zone lanternes
 nom Grotte des Mille Lanternes
@@ -371,12 +463,28 @@ graine 166
 longueur 14
 branches 6
 groupes 15
-ennemis jadelle brumelin serpentin
+ennemis jadelle brumelin mutarat
 coffres the vicky5 fortune sante3 pouvoir2*2 plume*3
 avant lanternes
-apres neige
+apres racines
 arrivee arrivee_jade
 boss bananard boss_bananard
+
+zone racines
+nom Sous l'arbre millénaire
+biome racines
+musique grotte
+niveau 28
+graine 555
+longueur 13
+branches 6
+groupes 15
+ennemis mutarat arachnobot cristalin
+coffres timeo5 drain sante3 pouvoir2*2 sous*4000 friandise
+avant jade
+apres neige
+arrivee arrivee_racines
+boss fabricateur boss_fabricateur
 
 zone neige
 nom Col des Neiges
@@ -387,8 +495,8 @@ longueur 12
 branches 5
 groupes 14
 ennemis flocriquet brumelin givrelle
-coffres maurice6 sante3 pouvoir2*3 sous*4200 plume*3
-avant jade
+coffres maurice6 sante3 pouvoir2*3 sous*4200 bibelot
+avant racines
 apres muraille
 musique chine
 arrivee arrivee_neige
@@ -412,7 +520,7 @@ declencheur p:0.5 5 muraille_vue
 zone jardin
 nom Jardins de l'Empereur
 biome jardin
-niveau 32
+niveau 31
 graine 399
 longueur 12
 branches 6
@@ -424,21 +532,27 @@ apres temple
 musique chine
 arrivee arrivee_jardin
 pnj empereur pnj:f p:0.5 90 empereur Un très vieux jardinier
+boss longsifflard boss_longsifflard
 
 zone temple
-nom Temple du Serpent-Monde
+nom Temple des Étoiles
 biome temple
 niveau 33
 graine 188
 longueur 13
 branches 6
-groupes 15
+groupes 14
 ennemis encensoir jadelle serpentin
-coffres effy7 sagesse sante3*2 pouvoir2*3 plume*3 elixir
+coffres aurora6 sagesse sante3*2 pouvoir2*3 plume*3 elixir
 avant jardin
 arrivee arrivee_temple
-boss longsifflard boss_longsifflard
+pnj stele objet:panneau p:0.20 180 stele Une stèle gravée
+pnj levier_soleil objet:levier p:0.34 90 levier_soleil Levier du Soleil si !temple_ouvert
+pnj levier_lune objet:levier p:0.50 90 levier_lune Levier de la Lune si !temple_ouvert
+pnj levier_etoile objet:levier p:0.66 90 levier_etoile Levier de l'Étoile si !temple_ouvert
+boss ancestral boss_ancestral
 
+# ============================== ACTE IV : LE DÉSERT INTERDIT ==============================
 region nevada
 
 zone dusty
@@ -453,7 +567,7 @@ arrivee arrivee_dusty
 coffres sante3 sous*3000
 pnj rosa pnj:h 0,-6 0 rosa Shérif Rosa
 pnj hank pnj:g -10,2 90 boutique_dusty Hank, du bazar
-pnj billy pnj:j 8,8 200 billy Billy
+pnj billy pnj:i 8,8 200 billy Billy
 pnj jo pnj:g 11,-6 280 jo Vieux Jo
 pnj daisy pnj:h -8,-12 40 daisy Daisy
 
@@ -465,180 +579,356 @@ graine 203
 longueur 14
 branches 5
 groupes 15
-ennemis scorpitre criquetaille crotalfred
+ennemis scorpitre coyotefou crotalfred vautourien
 coffres pepite belle7 sante3*2 pouvoir2*2 sous*5000
 avant dusty
-apres fantome
-arrivee arrivee_sel
-
-zone fantome
-nom Silver Gulch, ville fantôme
-biome fantome
-niveau 36
-graine 410
-longueur 13
-branches 6
-groupes 14
-ennemis croquemitraille scorpitre ressassin
-coffres reveil sante3*2 pouvoir2*2 sous*7000 plume*3 terre
-avant sel
 apres canyon
-musique nevada
-arrivee arrivee_fantome
-boss crocfantome boss_crocfantome
+arrivee arrivee_sel
 
 zone canyon
 nom Canyon des Coyotes
 biome canyon
-niveau 38
+niveau 36
 graine 214
 longueur 14
 branches 6
 groupes 16
-ennemis crotalfred poussierat scorpitre
-coffres pepite vicky7 sante3*2 pouvoir2*3 plume*4 vitalite
-avant fantome
-apres lac
+ennemis coyotefou crotalfred vautourien scorpitre
+coffres pepite vicky7 sante3*2 pouvoir2*3 plume*4 friandise
+avant sel
+apres radar
 arrivee arrivee_canyon
 declencheur p:0.5 5 feu_de_camp
 
-zone lac
-nom Lac Asséché
-biome sel
-niveau 39
-graine 421
-longueur 13
-branches 5
-groupes 14
-ennemis poussierat criquetaille antennard
-coffres fox7 sante3*2 pouvoir2*3 sous*8000 elixir
-avant canyon
-apres mine
-musique nevada
-arrivee arrivee_lac
-declencheur p:0.55 5 epave
-
-zone mine
-nom Mine du Coyote
-biome mine
-musique grotte
-niveau 41
-graine 225
-longueur 14
-branches 6
-groupes 16
-ennemis poussierat agentcafard criquetaille
-coffres pepite maurice8 sante3*2 pouvoir2*3 garde sous*8000
-avant lac
-apres radar
-arrivee arrivee_mine
-boss coyotaupe boss_coyotaupe
-
 zone radar
-nom Station Radar 7
+nom Relais Radar 7
 biome nuit
-niveau 42
+niveau 37
 graine 432
 longueur 13
 branches 6
 groupes 15
-ennemis antennard agentcafard croquemitraille
-coffres sagesse sante3*3 pouvoir2*3 plume*4 sous*9000 vitesse
-avant mine
-apres zone52
+ennemis antennard vautourien poussierat
+coffres sagesse sante3*3 pouvoir2*3 plume*4 sous*9000 marchandise
+avant canyon
+apres fantome relais_actif
 musique nevada
 arrivee arrivee_radar
-declencheur p:0.85 6 antenne
+pnj relais objet:terminal fin 180 relais Le relais de communication
+declencheur p:0.92 5 relais si !relais_actif
 
-zone zone52
-nom Zone 52
+zone fantome
+nom Silver Gulch, ville fantôme
+biome fantome
+niveau 38
+graine 410
+longueur 13
+branches 6
+groupes 14
+ennemis croquemitraille ressassin scorpitre
+coffres reveil sante3*2 pouvoir2*2 sous*7000 bibelot terre
+avant radar
+apres mine
+musique nevada
+arrivee arrivee_fantome
+pnj coyote bete:coyote p:0.45 200 vieux_coyote Le vieux coyote
+boss crocfantome boss_crocfantome
+
+zone mine
+nom Sous le sable
+biome mine
+musique grotte
+niveau 40
+graine 225
+longueur 14
+branches 6
+groupes 16
+ennemis poussierat agentcafard mutarat
+coffres pepite maurice8 sante3*2 pouvoir2*3 garde sous*8000
+avant fantome
+apres reseau
+arrivee arrivee_mine
+boss coyotaupe boss_coyotaupe
+
+zone reseau
+nom Le réseau souterrain
 biome base
-niveau 44
+musique grotte
+niveau 41
 graine 236
 longueur 15
 branches 6
-groupes 17
-ennemis agentcafard neantule scorpitre
-coffres fox8 force sante3*3 elixir pouvoir2*4 plume*4
-avant radar
-apres soussol
-arrivee arrivee_zone52
-declencheur p:0.45 5 labo
-boss colonel boss_colonel
+groupes 16
+ennemis soldaton arachnobot dronoir
+coffres fox7 force sante3*3 elixir pouvoir2*4 plume*4
+avant mine
+apres experiences trois_cartes
+arrivee arrivee_reseau
+pnj carte1 objet:terminal b:0 180 carte1 Bureau de la sécurité
+pnj carte2 objet:terminal b:2 180 carte2 Poste de garde
+pnj carte3 objet:terminal b:4 180 carte3 Salle des archives
 
-zone soussol
-nom Sous-sols de la Zone 52
+zone experiences
+nom Le laboratoire des expériences
+biome labo
+musique grotte
+niveau 43
+graine 443
+longueur 14
+branches 6
+groupes 15
+ennemis mutarat savantin soldaton cristalin
+coffres timeo8 drain sante3*3 pouvoir2*4 elixir friandise
+avant reseau
+apres detention
+arrivee arrivee_experiences
+declencheur p:0.35 5 dossier1
+declencheur p:0.70 5 dossier2
+boss sujetzero boss_sujetzero
+
+zone detention
+nom La zone de détention
+biome hangar
+musique nevada
+niveau 44
+graine 566
+longueur 13
+branches 5
+groupes 14
+ennemis soldaton dronoir mastoquard
+coffres aurora8 sante3*3 pouvoir2*4 plume*4 sous*12000
+avant experiences
+apres commande cellules_ouvertes
+arrivee arrivee_detention
+pnj cage1 objet:cage p:0.30 0 cage1 Cellule des lapins si !cage1_ok
+pnj cage2 objet:cage p:0.52 0 cage2 Cellule des coyotes si !cage2_ok
+pnj cage3 objet:cage p:0.74 0 cage3 Cellule des oiseaux si !cage3_ok
+
+zone commande
+nom Le centre de commandement
 biome base
 musique grotte
+niveau 45
+graine 577
+longueur 12
+branches 5
+groupes 14
+ennemis mastoquard dronoir soldaton
+coffres belle8 echo sante3*3 pouvoir2*4 elixir*2
+avant detention
+arrivee arrivee_commande
+boss commandant boss_commandant
+
+# ============================== ACTE V : LA DERNIÈRE ÉTOILE ==============================
+region espace
+
+zone lumeria2
+nom Luméria assiégée
+biome marsnuit
+type ville
 niveau 46
-graine 443
+graine 71
+taille 30
+musique nevada
+apres quartier1 lumeria2_vue
+arrivee arrivee_lumeria2
+coffres elixir sous*9000
+pnj ziloune alien:2 0,-5 0 ziloune2 Doyenne Ziloune
+pnj bloup alien:1 -10,2 90 boutique_abri Bloup, le marchand
+pnj vesta alien:4 11,-3 270 vesta2 Vesta, la scientifique
+pnj krik alien:3 9,8 240 krik2 Krik, le mécanicien
+pnj pim alien:0 -7,-11 30 pim2 Pim
+pnj statue objet:statue_belle -4,10 160 statue Une statue toute neuve si trois_generateurs
+
+zone quartier1
+nom Quartier des Jardins
+biome marsnuit
+niveau 47
+graine 588
+longueur 13
+branches 5
+groupes 14
+ennemis soldaton dronoir neantule
+coffres sante3*4 pouvoir2*4 plume*4 friandise elixir
+avant lumeria2
+apres quartier2 generateur1
+musique nevada
+arrivee arrivee_quartier1
+pnj gen1 objet:generateur p:0.90 0 generateur1 Générateur des Jardins
+
+zone quartier2
+nom Quartier du Grand Marché
+biome marsnuit
+niveau 48
+graine 599
+longueur 13
+branches 5
+groupes 14
+ennemis mastoquard dronoir arachnobot
+coffres maurice8 sante3*4 pouvoir2*4 marchandise elixir
+avant quartier1
+apres quartier3 generateur2
+musique nevada
+arrivee arrivee_quartier2
+pnj gen2 objet:generateur p:0.90 0 generateur2 Générateur du Marché
+
+zone quartier3
+nom Quartier des Observatoires
+biome marsnuit
+niveau 49
+graine 611
 longueur 13
 branches 6
-groupes 15
-ennemis agentcafard neantule ressassin
-coffres effy7 drain sante3*3 pouvoir2*4 elixir sous*12000
-avant zone52
-apres rivage
-arrivee arrivee_soussol
-pnj cafardeau alien:3 p:0.5 90 stagiaire Le stagiaire
+groupes 14
+ennemis soldaton cristalin neantule
+coffres fox8 sante3*4 pouvoir2*4 vitesse bibelot elixir
+avant quartier2
+apres centrale generateur3
+musique nevada
+arrivee arrivee_quartier3
+pnj gen3 objet:generateur p:0.90 0 generateur3 Générateur des Observatoires
+
+zone centrale
+nom La centrale de lumière
+biome labo
+niveau 50
+graine 622
+longueur 13
+branches 5
+groupes 14
+ennemis soldaton mastoquard savantin
+coffres vicky8 sante3*4 pouvoir2*4 elixir*2 garde
+avant quartier3
+musique mars
+arrivee arrivee_centrale
+boss elite boss_elite
 
 zone rivage
-nom Rivage du Vide
+nom L'étoile morte
 biome vide
-niveau 47
+niveau 51
 graine 454
-longueur 13
+longueur 12
 branches 5
-groupes 15
-ennemis neantule oubliette ressassin
+groupes 14
+ennemis neantule oubliette vipernoir
 coffres sante3*4 pouvoir2*4 plume*4 force elixir
-avant soussol
-apres memoire
-musique nevada
-arrivee arrivee_rivage
-declencheur p:0.5 5 rivage_etoile
-
-zone memoire
-nom La Fusée des souvenirs
-biome memoire
+apres hangars
 musique souvenir
-niveau 49
-graine 465
+arrivee arrivee_rivage
+declencheur p:0.5 5 etoile_morte
+
+zone hangars
+nom Forteresse : les hangars
+biome hangar
+niveau 52
+graine 633
 longueur 13
 branches 6
 groupes 15
-ennemis oubliette vipernoir neantule
-coffres maurice8 vicky8 sante3*4 pouvoir2*4 elixir*2 garde
+ennemis mastoquard dronoir soldaton
+coffres sante3*4 pouvoir2*4 elixir sous*20000 plume*4 vitalite
 avant rivage
-apres coeur
-arrivee arrivee_memoire
-declencheur p:0.45 5 hublot
-boss oubli boss_oubli
+apres labocrados
+musique nevada
+arrivee arrivee_hangars
+boss g_meca boss_g_meca
 
-zone coeur
-nom Le Cœur du Vide
-biome vide
-niveau 51
-graine 247
-longueur 15
+zone labocrados
+nom Forteresse : les laboratoires
+biome labo
+musique grotte
+niveau 53
+graine 644
+longueur 13
+branches 6
+groupes 15
+ennemis savantin mutarat cristalin arachnobot
+coffres sante3*4 pouvoir2*4 elixir plume*4 sagesse esprit
+avant hangars
+apres casernes
+arrivee arrivee_labocrados
+declencheur p:0.45 5 journal_crados
+boss g_savant boss_g_savant
+
+zone casernes
+nom Forteresse : les quartiers des soldats
+biome hangar
+niveau 54
+graine 655
+longueur 13
+branches 6
+groupes 15
+ennemis soldaton mastoquard vautourien
+coffres sante3*4 pouvoir2*4 elixir force plume*4 sous*22000
+avant labocrados
+apres controle
+musique nevada
+arrivee arrivee_casernes
+boss g_vol boss_g_vol
+
+zone controle
+nom Forteresse : les salles de contrôle
+biome station
+niveau 55
+graine 666
+longueur 13
 branches 5
-groupes 16
-ennemis neantule vipernoir agentcafard
-coffres effy8 elixir*2 sante3*4 pouvoir2*4 belle8
-avant memoire
-arrivee arrivee_coeur
+groupes 14
+ennemis dronoir savantin soldaton neantule
+coffres sante3*5 pouvoir2*5 elixir*2 hate barriere
+avant casernes
+apres generateurs panneau_coupe
+musique grotte
+arrivee arrivee_controle
+pnj panneau1 objet:terminal p:0.85 180 panneau_controle Panneau de contrôle général
+
+zone generateurs
+nom Forteresse : les générateurs
+biome labo
+niveau 56
+graine 677
+longueur 13
+branches 6
+groupes 15
+ennemis cristalin mastoquard arachnobot
+coffres sante3*5 pouvoir2*5 elixir*2 vitesse echo plume*4
+avant controle
+apres eteigneur
+musique nevada
+arrivee arrivee_generateurs
+boss g_energie boss_g_energie
+
+zone eteigneur
+nom Le cœur de l'Éteigneur
+biome station
+niveau 57
+graine 247
+longueur 12
+branches 4
+groupes 11
+ennemis cristalin dronoir neantule vipernoir
+coffres elixir*3 sante3*5 pouvoir2*5 elixir*2
+avant generateurs
+musique final
+arrivee arrivee_eteigneur
 boss crados boss_crados
 
+# ============================== BOUTIQUES ==============================
 boutique forge La forge de Basile
 boutique valclair L'épicerie d'Odette
-vend sante pouvoir antidote plume effy2 belle2 soin feu
+vend sante pouvoir antidote plume belle2 soin feu
 boutique valclair2 L'épicerie d'Odette
-vend sante sante2 pouvoir antidote plume effy2 belle2 effy3 belle3 soin feu glace foudre vitalite
-boutique aresia Chez Bloup, tout neuf ou presque
-vend sante sante2 pouvoir antidote plume effy3 belle3 maurice2 maurice3 vicky2 vicky3 soin glace foudre vent
-boutique aresia2 Chez Bloup, tout neuf ou presque
-vend sante sante2 pouvoir antidote plume effy4 belle4 maurice4 vicky4 fox2 fox3 fox4 soin feu glace foudre vent terre vitalite esprit
+vend sante sante2 pouvoir antidote plume belle2 belle3 timeo2 vicky2 soin feu glace foudre vitalite
+boutique valclair3 L'épicerie d'Odette
+vend sante sante2 pouvoir pouvoir2 antidote plume belle4 timeo4 vicky4 maurice4 aurora3 aurora4 soin vent terre reveil barriere
+boutique lumeria Chez Bloup, tout neuf ou presque
+vend sante sante2 pouvoir antidote plume belle3 timeo2 timeo3 vicky2 vicky3 soin glace foudre vent
+boutique lumeria2 Chez Bloup, tout neuf ou presque
+vend sante sante2 pouvoir antidote plume belle4 timeo4 vicky4 maurice2 maurice3 maurice4 soin feu glace foudre vent terre vitalite esprit
 boutique longyun La maison des Mille Thés
-vend sante sante2 pouvoir pouvoir2 antidote plume effy5 belle5 maurice5 vicky5 fox5 effy6 belle6 maurice6 vicky6 fox6 soin vent terre reveil barriere hate garde
+vend sante sante2 pouvoir pouvoir2 antidote plume belle5 maurice5 vicky5 fox4 fox5 timeo5 aurora5 belle6 maurice6 vicky6 fox6 timeo6 aurora6 soin vent terre reveil barriere hate garde
 boutique dusty Bazar de Hank
-vend sante2 sante3 pouvoir pouvoir2 antidote plume effy7 belle7 maurice7 vicky7 fox7 effy8 belle8 maurice8 vicky8 fox8 reveil hate force sagesse vitesse drain echo
+vend sante2 sante3 pouvoir pouvoir2 antidote plume belle7 maurice7 vicky7 fox7 timeo7 aurora7 belle8 maurice8 vicky8 fox8 timeo8 aurora8 reveil hate force sagesse vitesse drain echo
+boutique abri Chez Bloup, sous les bombes
+vend sante2 sante3 pouvoir pouvoir2 antidote plume elixir belle8 maurice8 vicky8 fox8 timeo8 aurora8 reveil hate force sagesse vitesse garde vitalite esprit echo

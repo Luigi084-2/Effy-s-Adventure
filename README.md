@@ -5,24 +5,27 @@
 
 ![Écran-titre](docs/captures/titre.jpg)
 
-Un matin, l'ordinateur d'Effy reçoit un message de Mars. Crados, un gorille géant, veut éteindre toutes les étoiles. Effy décroche l'épée de son arrière-grand-mère et part à l'aventure avec sa chatte Belle, Maurice l'extraterrestre, Vicky le terrier et Fox le renard.
+Un matin, l'ordinateur d'Effy reçoit un message de Mars. Crados, un gorille géant, veut éteindre toutes les étoiles. Effy décroche l'épée de son arrière-grand-mère et part à l'aventure avec sa chatte Belle, Maurice l'extraterrestre, Vicky le yack-terrier, Fox le renard, son copain Timéo et sa cousine Aurora.
 
 | | |
 |---|---|
 | ![La famille d'Effy](docs/captures/famille.jpg) | ![Une échelle à Valclair](docs/captures/echelle.jpg) |
-| ![La Grande Muraille](docs/captures/escalier.jpg) | ![Le Cœur du Vide](docs/captures/vide.jpg) |
-| ![Combat](docs/captures/combat.jpg) | ![Arésia, sur Mars](docs/captures/mars.jpg) |
+| ![La Grande Muraille](docs/captures/escalier.jpg) | ![Crados](docs/captures/crados.jpg) |
+| ![Combat](docs/captures/combat.jpg) | ![Luméria, sur Mars](docs/captures/mars.jpg) |
 | ![La carte du niveau](docs/captures/carte.jpg) | ![La forge](docs/captures/forge.jpg) |
+| ![Un kiosque de Longyun](docs/captures/kiosque.jpg) | ![Les casernes de Crados](docs/captures/casernes.jpg) |
 | ![Victoire](docs/captures/victoire.jpg) | ![Belle explique](docs/captures/didacticiel.jpg) |
 | ![Forêt de Bambous](docs/captures/chine.jpg) | ![Fleuve des Lucioles](docs/captures/fleuve.jpg) |
 
 ## Le jeu
 
-- **Quatre régions** : la campagne, Mars, la Chine et le désert du Nevada. 40 zones, plus une tour de 50 étages.
+- **Une grande histoire** en cinq actes et quarante chapitres, avec des quêtes secondaires et des conversations facultatives. Plus de vingt heures de jeu.
+- **Sept héros** : Effy, Belle, Maurice, Vicky, Fox, Timéo et Aurora, chacun avec ses armes, ses techniques et son attaque spéciale.
+- **Cinq régions** : la campagne, Mars, la Chine, le désert du Nevada et la forteresse de Crados. 57 lieux, plus une tour de 50 étages.
 - **Des lieux en relief** : escaliers, échelles, ponts suspendus, terrasses et ravins. Les plus beaux coffres sont souvent en hauteur.
 - **Combats au tour par tour** à jauges de temps. Les ennemis se voient sur la carte et peuvent être évités.
 - **Mini-carte ronde** à l'écran, et carte complète du niveau dans le menu.
-- **Forge** : les armes, griffes et crocs de toute l'équipe s'améliorent cinq fois.
+- **Forge** : les armes de toute l'équipe s'améliorent cinq fois.
 - **Sphères magiques** à donner à chaque personnage. Elles grandissent au combat et apprennent de nouveaux sorts.
 - **Boutiques, coffres, quêtes, bestiaire**, et des niveaux jusqu'à 99.
 - **Dialogues en français** et treize musiques orchestrées, dont une par région.
@@ -72,6 +75,6 @@ Les dialogues et les zones sont de simples fichiers texte. Les modèles (GLB), t
 
 ## Crédits
 
-Idée, histoire et personnages : **Luigi Laplace**. D'après et pour **Effy**.
+Idée et personnages : **Luigi Laplace**. Scénario : sa compagne. D'après et pour **Effy**.
 Programmation, modèles, musiques et décors réalisés avec Claude. Instruments : banque de sons FluidR3.
 Licence [GPL-3.0](LICENSE). Composants tiers : [THIRD_PARTY.md](THIRD_PARTY.md).

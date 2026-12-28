@@ -1,5 +1,18 @@
 # Journal des versions
 
+## 0.5.0
+- Nouvelle histoire complète : cinq actes, quarante chapitres et des quêtes secondaires, de Valclair à la forteresse de Crados
+- Deux nouveaux héros jouables : Timéo, épée courte et bouclier, et Aurora, la cousine d'Effy, avec son bâton de cristal
+- L'épée familiale évolue cinq fois au fil de l'aventure
+- Techniques : chaque héros apprend les siennes en montant de niveau
+- Boutiques et forges dans de vrais kiosques, avec une enseigne SHOP ou FORGE, et leur icône sur la carte
+- 57 lieux, dont la maison de Luigi, l'intérieur du vaisseau, Luméria, les laboratoires du Nevada et la forteresse
+- Nouveaux ennemis : robots, drones, vautours, animaux enragés, et des gardiens qui changent de tactique en plein combat
+- Un combat final contre Crados en trois phases
+- Conversations facultatives aux cristaux de repos, et petites phrases de l'équipe après les combats
+- Vicky est un mâle, et porte maintenant un harnais ; Fox se bat avec des dagues
+- L'histoire ayant entièrement changé, les parties d'avant la 0.5.0 reprennent au début
+
 ## 0.4.0
 - Mise à l'échelle FSR 1 d'AMD, en quatre niveaux, sur toutes les cartes graphiques
 - Génération d'images intégrée, ×2 ou ×3, sous Windows et Linux, en Vulkan comme en OpenGL

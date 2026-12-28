@@ -25,6 +25,8 @@ Sky skyOf(int k) { // soleil, lumières et couleurs de chaque ambiance
         case 14: return S({.2f, .95f, .2f}, 0xffc88a, .70f, 0x9a7a60, .76f, 0x5a4030, .74f, 0x1e1610, .030f, 0x0a0806, 0x1e1610, 0, 0, 0, 0); case 15: return S({.4f, .85f, .3f}, 0xd8e8ff, .92f, 0x8aa0c8, .76f, 0x5a6478, .64f, 0x2a3444, .016f, 0x0a1020, 0x2a3448, 0, 0, .2f, .6f);
         case 17: return S({.5f, .42f, .4f}, 0xe8f0ff, 1.0f, 0x9ac0e8, .66f, 0x8aa0b8, .5f, 0xc8dcec, .009f, 0x2a4a90, 0xb8d8f0, 0x9ab8d0, .30f, .4f, .4f); case 18: return S({.4f, .6f, .5f}, 0xffb080, .85f, 0x9a5a50, .5f, 0xc84a20, .55f, 0x4a2020, .014f, 0x1a0a10, 0x7a2a1a, 0x3a1818, .34f, .3f, .3f);
         case 19: return S({.4f, .55f, .5f}, 0xb0c0ff, .62f, 0x5a70b8, .58f, 0x3a4a6a, .5f, 0x3a4a78, .010f, 0x0c1438, 0x4a5a98, 0x2a3860, .32f, .2f, 1.f); case 20: return S({.5f, .5f, .4f}, 0xb8c4ff, .66f, 0x6a74b0, .56f, 0x4a4458, .5f, 0x4a4a6a, .010f, 0x0e1230, 0x5a5a88, 0x34304a, .28f, .15f, 1.f);
+        case 21: return S({.5f, .5f, .4f}, 0xff9a8a, .62f, 0x6a5a90, .56f, 0x5a3040, .55f, 0x3a1c30, .012f, 0x0c0814, 0x5a2438, 0x2a1424, .30f, .15f, 1.f); case 22: return S({.3f, .9f, .3f}, 0xd8c8ff, .80f, 0x8a7ad0, .70f, 0x4a5a78, .62f, 0x241c40, .017f, 0x0a0818, 0x2c2450, 0, 0, 0, 0);
+        case 23: return S({.3f, .9f, .35f}, 0xd8ffd0, .72f, 0x6ab890, .66f, 0x4a5a38, .62f, 0x1a3028, .020f, 0x081410, 0x1e3a2c, 0, 0, 0, 0); case 24: return S({.4f, .6f, .5f}, 0xffd8a0, .84f, 0x7a6ac0, .74f, 0x5a3a60, .66f, 0x1c1434, .010f, 0x040210, 0x3a2050, 0, 0, 0, 1.f);
         default: return S({.4f, .7f, .5f}, 0xc8b0ff, .92f, 0x7a70c8, .80f, 0x5a3a80, .72f, 0x281e50, .010f, 0x0a0620, 0x4a2a78, 0, 0, .25f, 1.f); }
 }
 
