@@ -12,6 +12,8 @@ Un matin, l'ordinateur d'Effy reçoit un message de Mars. Crados, un gorille gé
 | ![La famille d'Effy](docs/captures/famille.jpg) | ![Une échelle à Valclair](docs/captures/echelle.jpg) |
 | ![La Grande Muraille](docs/captures/escalier.jpg) | ![Le Cœur du Vide](docs/captures/vide.jpg) |
 | ![Combat](docs/captures/combat.jpg) | ![Arésia, sur Mars](docs/captures/mars.jpg) |
+| ![La carte du niveau](docs/captures/carte.jpg) | ![La forge](docs/captures/forge.jpg) |
+| ![Victoire](docs/captures/victoire.jpg) | ![Belle explique](docs/captures/didacticiel.jpg) |
 | ![Forêt de Bambous](docs/captures/chine.jpg) | ![Fleuve des Lucioles](docs/captures/fleuve.jpg) |
 
 ## Le jeu
@@ -19,9 +21,12 @@ Un matin, l'ordinateur d'Effy reçoit un message de Mars. Crados, un gorille gé
 - **Quatre régions** : la campagne, Mars, la Chine et le désert du Nevada. 40 zones, plus une tour de 50 étages.
 - **Des lieux en relief** : escaliers, échelles, ponts suspendus, terrasses et ravins. Les plus beaux coffres sont souvent en hauteur.
 - **Combats au tour par tour** à jauges de temps. Les ennemis se voient sur la carte et peuvent être évités.
-- **Sphères magiques** à poser dans les armes. Elles grandissent au combat et apprennent de nouveaux sorts.
+- **Mini-carte ronde** à l'écran, et carte complète du niveau dans le menu.
+- **Forge** : les armes, griffes et crocs de toute l'équipe s'améliorent cinq fois.
+- **Sphères magiques** à donner à chaque personnage. Elles grandissent au combat et apprennent de nouveaux sorts.
 - **Boutiques, coffres, quêtes, bestiaire**, et des niveaux jusqu'à 99.
 - **Dialogues en français** et treize musiques orchestrées, dont une par région.
+- **Fiches d'aide** la première fois que l'on croise un objet, une arme ou une sphère, à relire dans le menu.
 - **Trois difficultés**, de facile à relevée, modifiables à tout moment.
 
 ## Installer
@@ -45,6 +50,7 @@ Le jeu cherche les nouvelles versions à chaque lancement et propose de les inst
 | Valider, parler | A | Entrée, Espace ou clic |
 | Retour | B | Échap |
 | Menu | Y ou Menu | Tab |
+| Carte du niveau | View | C |
 | Courir | X | Maj |
 
 Tout se règle dans les options. F11 : plein écran.

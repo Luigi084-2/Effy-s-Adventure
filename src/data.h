@@ -27,7 +27,7 @@ struct Quest { std::string id, title; int state = 0; }; // 1 en cours, 2 termin√
 struct Save {
     std::string zone = "chambre", entry = "debut", place, objective; Member m[NCHAR]; std::vector<int> party{0}; int sous = 60; std::map<std::string, int> inv; std::vector<std::string> arms; std::vector<SphereInst> sph; std::set<std::string> flags; std::map<std::string, int> kills, vars; std::vector<Quest> quests; double time = 0; int tower = 0; int battles = 0; std::string savedAt;
     Stats stats(int who) const; bool has(const std::string& f) const { return flags.count(f) > 0; }
-    void give(const std::string& id, int n); void addSphere(const std::string& id); int slots(int who) const; int inSlot(int who, int slot) const; void equipWeapon(int who, const std::string& id); void setSphere(int inst, int who, int slot); std::vector<Spell> spellsOf(int who) const; int join(const std::string& id, int level); int maxLevel() const; bool gainXp(int who, int xp); void healAll();
+    void give(const std::string& id, int n); void addSphere(const std::string& id); int slots(int who) const; int forge(const std::string& w) const { auto i = vars.find("forge:" + w); return i == vars.end() ? 0 : i->second; } int wAtk(const std::string& w) const; int wMag(const std::string& w) const; int wSlots(const std::string& w) const; std::string wName(const std::string& w) const; int forgePrix(const std::string& w) const; int inSlot(int who, int slot) const; void equipWeapon(int who, const std::string& id); void setSphere(int inst, int who, int slot); std::vector<Spell> spellsOf(int who) const; int join(const std::string& id, int level); int maxLevel() const; bool gainXp(int who, int xp); void healAll();
     std::string serialize() const; bool parse(const std::string& s);
 };
 struct NpcDef { std::string id, model, at, name, script, cond; float yaw = 0; bool sit = false; };
@@ -39,7 +39,8 @@ struct ZoneDef {
 struct ShopDef { std::string id, name; std::vector<std::string> goods; };
 struct Line { int type; std::string a, b; int jump = -1; }; // 0 r√©plique (a = qui, b = texte), 1 commande (a = nom, b = suite)
 using Script = std::vector<Line>;
-struct GameData { std::map<std::string, ZoneDef> zones; std::vector<std::string> zoneOrder; std::map<std::string, ShopDef> shops; std::map<std::string, Script> scripts; bool load(const std::string& dir, std::string& err); };
+struct Didac { std::string id, title, page; std::vector<std::string> lines; };
+struct GameData { std::vector<Didac> didac; std::map<std::string, ZoneDef> zones; std::vector<std::string> zoneOrder; std::map<std::string, ShopDef> shops; std::map<std::string, Script> scripts; bool load(const std::string& dir, std::string& err); };
 extern GameData GD;
 bool evalCond(const Save& s, const std::string& c, int choice = 0);
 ZoneDef towerZone(int floor);

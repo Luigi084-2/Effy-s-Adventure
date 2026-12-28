@@ -22,7 +22,7 @@ struct World : ZoneFile {
     void draw(FrameData& f, vec3 eye, vec3 focus, float viewD, float shadowR, int detail) const;
     float dist(float x, float z) const; // <0 : à l'intérieur de la zone praticable
     float ground0(float x, float z) const; float height(float x, float z) const; vec3 ground(float x, float z) const { return {x, height(x, z), z}; }
-    void collide(vec3& p, float rad) const; bool canStep(vec3 a, vec3 b) const; float walk(vec3& p, vec3 d, float rad) const; // déplacement au sol : pentes raides et vides infranchissables
+    void collide(vec3& p, float rad) const; float slope(float x, float z) const; bool canStep(vec3 a, vec3 b) const; void carte(int S, std::vector<u8>& px, vec2& org, float& ech) const; float walk(vec3& p, vec3 d, float rad) const; // déplacement au sol : pentes raides et vides infranchissables
     vec2 locate(const std::string& at) const; std::vector<u8> flood(vec3 from, int& nx, int& nz, float& x0, float& z0) const; bool reach(const std::vector<u8>& f, int nx, int nz, float x0, float z0, vec3 p, float r = 1.3f) const;
 };
 std::string zoneFile(const ZoneDef& z, int floor, bool arena); const Prop& decor(Renderer* r, const std::string& data, const std::string& name); void decorClear(Renderer* r);

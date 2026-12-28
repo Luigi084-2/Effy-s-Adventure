@@ -629,6 +629,7 @@ avant memoire
 arrivee arrivee_coeur
 boss crados boss_crados
 
+boutique forge La forge de Basile
 boutique valclair L'épicerie d'Odette
 vend sante pouvoir antidote plume effy2 belle2 soin feu
 boutique valclair2 L'épicerie d'Odette

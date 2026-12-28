@@ -1,5 +1,17 @@
 # Journal des versions
 
+## 0.3.0
+- Mini-carte ronde en haut à droite, et carte complète du niveau dans le menu (touche C, bouton View)
+- Forge : les armes, griffes et crocs de toute l'équipe s'améliorent cinq fois, dans les boutiques ou chez Basile
+- Équipement et sphères : choix du personnage par portrait, avec un « ! » quand une meilleure arme attend dans le sac
+- Fiches d'aide la première fois que l'on trouve un objet, une arme, une sphère… à relire dans Menu > Aide
+- Après une victoire, Effy fait tournoyer son épée et la pose sur l'épaule ; Maurice fait de même avec son laser
+- Échelles : Effy grimpe avec les mains et les pieds sur les barreaux, et on ne passe plus à côté
+- Corrigé : Effy gardait l'épée en l'air après un combat
+- Corrigé : fossé en haut des escaliers de Valclair, et passages bloqués sur d'autres escaliers et ponts
+- Corrigé : l'épée est bien celle de Mamy Jeannine dans l'introduction ; livres qui dépassaient de la bibliothèque
+- Les sauvegardes des versions précédentes restent valables
+
 ## 0.2.0
 - Vrais modèles 3D, textures, musiques et bruitages livrés en fichiers : le jeu ne fabrique plus rien sur ton PC
 - Personnages et ennemis plus détaillés, avec textures et relief des matières

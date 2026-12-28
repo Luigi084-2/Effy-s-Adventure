@@ -1,0 +1,59 @@
+# Fiches affichées à la première fois, puis relues dans Menu > Aide.
+# [identifiant] Titre            page : ouvre cette page du menu avec « Montre-moi » (carte, equipement, spheres, equipe, quetes)
+# {ok} {menu} {carte} {courir} {prec} {suiv} {retour} sont remplacés par la touche ou le bouton réglé.
+[carte] Se repérer
+page carte
+La carte ronde, en haut à droite, tourne avec toi : le haut, c'est toujours devant.
+Flèche verte : la suite du chemin. Bleu : un point de repos. Jaune : quelqu'un à qui parler. Rouge : une bestiole.
+Appuie sur {carte} pour voir tout le niveau.
+[coffres] Un coffre !
+Approche-toi et appuie sur {ok}. Dedans, il y a des sous, des fioles, des armes ou des sphères.
+Les plus beaux sont souvent cachés au bout d'un petit chemin, ou en haut d'une échelle.
+[repos] Le cristal de repos
+Il soigne toute l'équipe et sauvegarde la partie. Appuie sur {ok} à côté de lui.
+Il y en a toujours un avant les gros combats. Ce n'est pas un hasard : profites-en !
+[echelles] Les échelles
+Appuie sur {ok} au pied d'une échelle pour monter, et en haut pour descendre. Garde {courir} enfoncé pour aller plus vite.
+On ne grimpe pas sur la falaise à côté : il faut passer par l'échelle.
+[ennemis] Une bestiole !
+Si tu la touches, le combat commence. Tu peux aussi la contourner, ou courir avec {courir}.
+Se battre rapporte de l'expérience et des sous. Vaincue, elle ne revient pas tant que tu restes dans la zone.
+[fioles] Les fioles
+Les fioles de santé rendent des PV, les fioles de pouvoir rendent des PM.
+Elles servent en combat, avec « Objets », ou tranquillement dans le menu avec {menu}.
+[plume] La plume
+Quand un ami tombe à 0 PV, la plume le relève. En combat, choisis « Objets », puis l'ami à relever.
+Gardes-en toujours une ou deux dans le sac.
+[armes] Une nouvelle arme
+page equipement
+Chaque arme va à un seul personnage : épée pour Effy, griffes pour Belle, pistolet pour Maurice, crocs pour Vicky et pour Fox.
+Ouvre le menu, choisis « Équipement », clique sur le portrait, puis sur l'arme. Une pastille orange signale une meilleure arme dans le sac.
+Une belle arme frappe plus fort et porte plus de sphères.
+[spheres] Une sphère magique
+page spheres
+Une sphère donne sa magie à celui qui la porte. Tout le monde peut en porter : Effy, Belle, Maurice, Vicky et Fox.
+Ouvre le menu, choisis « Sphères », un portrait, un emplacement, puis la sphère à y poser.
+Elle grandit à chaque combat gagné et apprend de nouveaux sorts. Tu peux la reprendre et la donner à quelqu'un d'autre quand tu veux.
+[forge] La forge
+Ici, on améliore les armes de toute l'équipe : épée, pistolet, griffes et crocs, jusqu'à +5.
+Chaque niveau augmente l'attaque et la magie. Les niveaux +2 et +4 ajoutent un emplacement de sphère.
+L'amélioration reste sur l'arme. Mieux vaut améliorer celle que tu vas garder un moment.
+[boutique] La boutique
+« Acheter » montre ce que l'objet change pour toi. « Vendre » reprend tes vieilles affaires à moitié prix.
+« Améliorer » rend plus fortes les armes de toute l'équipe.
+[equipe] Un nouvel ami !
+page equipe
+Trois amis se battent à la fois. Les autres attendent en réserve, et gagnent quand même de l'expérience.
+Change l'équipe quand tu veux dans le menu, avec « Équipe ». Pense aussi à lui donner une sphère !
+[elan] L'Élan
+La jauge rose se remplit quand on prend des coups. Pleine, elle remplace « Attaquer » par une attaque spéciale, très puissante.
+Elle reste pleine d'un combat à l'autre : garde-la pour une grosse bête.
+[niveaux] Niveau supérieur
+Avec l'expérience, chacun devient plus fort : plus de PV, de PM, d'attaque et de défense. Le maximum est le niveau 99.
+Si un gardien est trop fort, quelques combats de plus et une meilleure arme changent tout.
+[quetes] Une quête
+page quetes
+Quelqu'un a besoin d'un coup de main. Tes quêtes sont notées dans le menu, avec « Quêtes ».
+Elles ne sont pas obligatoires, mais la récompense vaut souvent le détour.
+[vaisseau] Le vaisseau
+Il t'emmène dans les régions déjà visitées. Tu peux revenir au village, ou chercher les coffres oubliés.

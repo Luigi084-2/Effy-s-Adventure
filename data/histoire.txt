@@ -39,8 +39,8 @@ effy(joie): C'est le plus beau jour de ma vie !
 belle: Un gorille veut éteindre les étoiles, et c'est le plus beau jour de ta vie. Bon. Je viens avec toi, sinon tu vas oublier de manger.
 > rejoint belle
 > drapeau ordinateur
-effy: L'épée de grand-mère Adélaïde ! Elle est accrochée au mur depuis toujours. Je crois qu'elle ne m'en voudra pas.
-*: Effy a pris l'épée de son arrière-grand-mère. Elle est rouillée, mais elle est à elle.
+effy: L'épée de Mamy Jeannine ! Elle est accrochée au mur depuis toujours. Je crois qu'elle ne m'en voudra pas.
+*: Effy a pris l'épée de Mamy Jeannine, son arrière-grand-mère. Elle est rouillée, mais elle est à elle.
 > objectif Sors de la maison et demande au village si quelqu'un a vu tomber un vaisseau.
 
 @arrivee_valclair
@@ -78,8 +78,8 @@ papa(joie): Ma fille a sauvé l'univers ! Moi, ce matin, j'ai réparé la tondeu
 > sinon
 > si !papa_vu
 > drapeau papa_vu
-papa: Salut ma puce ! Dis donc, c'est mon épée de quand j'étais petit, ça. Je me demandais où elle était passée.
-effy: Dans le grenier, derrière les enceintes. Papa, un gorille de l'espace veut détruire l'univers.
+papa: Salut ma puce ! Dis donc, c'est l'épée de Mamy Jeannine, ça. Moi, je n'ai jamais eu le droit d'y toucher.
+effy: Papa, un gorille de l'espace veut détruire l'univers.
 papa: Ah. Et il a prévu ça pour quand ?
 effy: Bientôt.
 papa: Alors file. Mais écoute-moi bien : en montagne, dans les ruines, partout, regarde en l'air. Les meilleures choses sont toujours en haut d'une échelle.
@@ -191,6 +191,11 @@ basile(joie): Dix Zonzonnes ! J'entends enfin mon marteau. Voilà ta surprise, j
 > quete_finie zonzonnes
 > sinon
 basile: Une arme sans sphère, c'est comme une tartine sans confiture. Ça marche, mais c'est triste.
+basile: Tu veux que j'améliore quelque chose ? Épée, pistolet, griffes, crocs… je prends tout. Même les dents.
+> choix Améliorer une arme | Pas maintenant
+> si choix=1
+> boutique forge
+> fin
 > fin
 > fin
 

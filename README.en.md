@@ -10,7 +10,10 @@ One morning, Effy's computer receives a message from Mars: Crados, a giant goril
 - Four regions (countryside, Mars, China, Nevada), 40 areas and a 50-floor tower
 - Stairs, ladders, rope bridges, terraces and ravines to explore
 - Turn-based battles with time gauges; enemies are visible on the map
-- Magic spheres that fit into weapons and grow with you; levels up to 99
+- Round minimap, and a full level map in the menu
+- Every companion's weapon, claws or fangs can be upgraded five times at the forge
+- Magic spheres for every party member, growing with you; levels up to 99
+- Help cards the first time you meet an item, a weapon or a sphere
 - Vulkan renderer with OpenGL 3.3 fallback, from integrated graphics to high-end cards
 - Xbox controller or keyboard and mouse, fully remappable
 - Automatic updates on Windows, deb and rpm
@@ -20,6 +23,7 @@ The game's text is currently in French. Dialogue and areas are plain text files;
 | | |
 |---|---|
 | ![Village](docs/captures/famille.jpg) | ![Ladder](docs/captures/echelle.jpg) |
+| ![Level map](docs/captures/carte.jpg) | ![Forge](docs/captures/forge.jpg) |
 | ![Great Wall](docs/captures/escalier.jpg) | ![Battle](docs/captures/combat.jpg) |
 
 Build: `cmake -S . -B build -DCMAKE_BUILD_TYPE=Release && cmake --build build`

@@ -88,8 +88,16 @@ L'outil trace les chemins, les escaliers, les échelles et les ponts, puis véri
 - `declencheur endroit rayon scene si condition`
 - `endroit` : `x,z`, `p:0.5` (au milieu du chemin), `b:0` (bout d'une branche) ou `fin`.
 
+Une `boutique` sans aucun article devient une forge : on n'y fait qu'améliorer ses armes.
+
+## `data/didacticiels.txt` : fiches d'aide
+
+Chaque fiche commence par `[identifiant] Titre`, suivie de ses lignes de texte. `page carte` (ou `equipement`, `spheres`, `equipe`, `quetes`) ajoute le bouton « Montre-moi ». `{ok}`, `{menu}`, `{carte}` et les autres touches entre accolades affichent la touche réglée par le joueur.
+
 Les armes, objets, sphères et ennemis sont dans `src/data.cpp`.
 
 ## Vérifier
+
+`fabrique verif data` parcourt chaque escalier et chaque pont dans les deux sens, et vérifie que les falaises ne se franchissent que par les échelles.
 
 `effys-adventure --automate` fait jouer toute l'histoire par un automate, sans image, en quelques secondes. Il signale l'endroit où l'histoire se bloque, ainsi que la durée et le niveau dans chaque zone. `--automate --tour` fait de même pour la Tour des Étoiles, et `--difficulte 0`, `1` ou `2` change la difficulté.
