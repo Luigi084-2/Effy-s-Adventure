@@ -10,6 +10,7 @@ type interieur
 musique titre
 arrivee reveil
 apres valclair cadeau
+sortie -5.4,14.2;253
 pnj belle belle -1.2,1.4 90 belle_dort Belle
 declencheur 2.5,-0.9 1.7 ordinateur si reveil !fin_histoire
 
@@ -20,13 +21,15 @@ type ville
 niveau 1
 graine 11
 taille 27
-avant chambre
+maison -8.1,21.1 1
+maison -15.4,16.5 2
 apres bois epee
 arrivee arrivee_valclair
 coffres sante*2 sous*50
-pnj maman pnj:k -4.5,15 160 maman Élodie, la maman d'Effy
-pnj porte_luigi objet:panneau -7.2,13.4 150 porte_luigi Maison de Luigi
-pnj papa pnj:n -9.4,11.6 110 papa_dehors Luigi, le papa d'Effy si epee
+pnj maman pnj:k -4.9,17.0 159 maman Élodie, la maman d'Effy
+pnj porte_elodie objet:panneau -8.15,16.8 159 porte_elodie Maison d'Élodie
+pnj papa pnj:n -13.1,11.9 137 papa_dehors Luigi, le papa d'Effy
+pnj porte_luigi objet:panneau -11.5,14.7 137 porte_luigi Maison de Luigi
 pnj gerald pnj:o 4.2,3.5 200 gerald Papou Gérald
 pnj gina pnj:m 2.3,5.2 190 gina Mamou Gina
 pnj jeannine pnj:l -3.6,3.4 150 jeannine Mamie Jeannine

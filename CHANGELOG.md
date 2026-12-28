@@ -3,6 +3,12 @@
 ## 0.5.1
 - Ouverture : le logo du studio RezoPC en 3D sur fond noir, avec son accord sonore ; une touche suffit pour passer
 - Écran-titre : Timéo et Aurora rejoignent l'équipe
+- Début de l'aventure : Effy sait qu'elle doit demander l'épée à son papa, qui l'attend devant sa maison, voisine de celle d'Élodie
+- Corrigé : les habitants parlaient de l'épée d'Effy avant qu'elle ne l'ait reçue
+- Corrigé : le moulin de Valclair était planté dans une maison ; l'outil refuse maintenant tout bâtiment qui en touche un autre
+- Corrigé : troncs d'arbres coupés en deux
+- Corrigé : taches sur la tête et les habits des personnages vus de loin
+- Bruits de pas plus doux et moins fréquents, avec leur propre réglage de volume dans Options, Son
 - Générique : un jeu de Luigi LAPLACE, scénario de Justine Francart, studio RezoPC
 
 ## 0.5.0

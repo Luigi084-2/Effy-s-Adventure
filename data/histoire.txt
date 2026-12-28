@@ -76,13 +76,16 @@ belle: Je te préviens : je ne cours pas après les souris extraterrestres, je n
 effy(joie): Promis !
 > rejoint belle
 > drapeau ordinateur cadeau
-> objectif Sors de la maison et va voir ta famille, au village.
+effy: Et il nous faut de quoi nous défendre… Je sais ! L'épée de la famille ! Elle est accrochée au mur, chez papa.
+belle: La vieille lame, au-dessus de la tondeuse ?
+effy: Celle-là. Il habite juste à côté. Viens, on va la lui demander.
+> objectif Sors, et va demander l'épée de la famille à ton papa. Sa maison est juste à côté de celle de maman.
 
 @bloque:chambre
 effy: Pas tout de suite ! L'ordinateur fait un bruit bizarre.
 
 @bloque:valclair
-belle: Tu comptes sauver l'univers les mains vides ? Va voir ton papa, chez lui. Il a toujours des trucs qui traînent.
+belle: Tu comptes sauver l'univers les mains vides ? Va d'abord demander l'épée à ton papa. Il est devant sa maison, juste à côté de celle de ta maman.
 
 @arrivee_valclair
 > si retour_terre !retour_vu
@@ -91,9 +94,10 @@ belle: Tu comptes sauver l'univers les mains vides ? Va voir ton papa, chez lui.
 > si !valclair_vu
 > drapeau valclair_vu
 > chapitre 3 Le village et ses habitants
-effy: Bon. Avant de partir sur Mars, il faut prévenir tout le monde. Et trouver de quoi se défendre.
-belle: Et des provisions. J'insiste sur les provisions.
-> objectif Parle à ta famille, puis va voir Luigi, ton papa, dans sa maison.
+effy: Papa est là, devant chez lui ! D'abord, je lui demande l'épée. Après, on prévient tout le monde.
+belle: Et on prend des provisions. J'insiste sur les provisions.
+> drapeau !papa
+> objectif Demande l'épée de la famille à Luigi, ton papa. Il est devant sa maison, juste à côté.
 > fin
 > fin
 
@@ -125,10 +129,17 @@ maman: Tu as encore de la confiture sur la joue. Viens là, que je te requinque.
 > fin
 > fin
 
+@porte_elodie
+*: « Maison d'Élodie. Effy, ta chambre n'est toujours pas rangée. »
+> choix Rester dehors | Entrer dans ma chambre
+> si choix=2
+> aller chambre
+> fin
+
 @porte_luigi
-> si !epee
+> si !luigi_vu
 *: « Maison de Luigi. Attention à la marche. Et au moteur dans l'entrée. »
-> aller maisonluigi
+effy: Papa est juste là, devant sa porte. Je vais lui demander d'abord.
 > sinon
 *: « Maison de Luigi. Attention à la marche. Et au moteur dans l'entrée. »
 > choix Rester dehors | Entrer
@@ -138,12 +149,10 @@ maman: Tu as encore de la confiture sur la joue. Viens là, que je te requinque.
 > fin
 
 @arrivee_luigi
-> si !luigi_vu
-> drapeau luigi_vu
-papa(joie): Salut ma puce ! Attention où tu poses les pieds, j'ai démonté la tondeuse. Elle marchait trop bien, c'était louche.
-effy: Papa, tu n'aurais pas quelque chose pour… une grande aventure ?
-*: Au-dessus de l'établi, quelque chose brille faiblement, accroché au mur.
-> objectif Regarde la vieille épée accrochée au mur de Luigi.
+> si !atelier_vu
+> drapeau atelier_vu
+papa: Attention où tu poses les pieds, le reste de la tondeuse est par terre. L'épée est là-bas, au mur.
+> objectif Approche-toi de l'épée accrochée au mur.
 > fin
 
 @papa
@@ -151,13 +160,8 @@ papa: Regarde tout ce que tu veux, mais ne tire pas sur le fil rouge. Ni sur le 
 
 @epee_mur
 > si !epee
-effy: Papa… c'est quoi, cette épée ?
-papa: Ah, celle-là ! C'est Mamie Jeannine qui me l'a offerte, quand j'étais jeune.
-effy: Une vraie ? Elle marche encore ?
+effy: Elle est encore plus belle que dans mon souvenir. Elle marche encore ?
 papa: Une épée, ça n'a pas de piles, tu sais. C'est même tout l'intérêt.
-effy: Je peux l'emprunter ? C'est pour sauver l'univers.
-papa: Hmm. Sauver l'univers. Et tu rentres à quelle heure ?
-effy: Dès qu'il est sauvé.
 *: Luigi décroche l'épée, souffle sur la poussière, et la regarde un long moment. Puis il la tend à Effy.
 papa: Elle a connu quelques aventures avant de finir accrochée à ce mur. Prends-en soin, elle a une histoire et une valeur sentimentale.
 > cache epee
@@ -177,12 +181,28 @@ papa: Alors, elle te plaît, cette épée ?
 @auto_sortie_luigi
 > efface vu:auto_sortie_luigi
 > si !epee
-effy: Attends… cette épée, sur le mur. Il faut que je demande à papa.
+effy: Je ne pars pas sans l'épée ! Elle est là, accrochée au mur.
 > sinon
-> aller valclair -5.6,11.6;150
+> aller valclair -7.8,9.8;137
 > fin
 
 @papa_dehors
+> si !luigi_vu
+> drapeau luigi_vu
+> efface !papa
+papa(joie): Salut ma puce ! Ne marche pas sur les boulons, j'ai démonté la tondeuse. Elle marchait trop bien, c'était louche.
+effy: Papa, j'ai un grand service à te demander. L'épée de la famille, celle qui est accrochée chez toi… tu me la prêtes ?
+papa: L'épée que Mamie Jeannine m'a offerte quand j'étais jeune ? Et c'est pour quoi faire ?
+effy: C'est pour sauver l'univers.
+papa: Hmm. Sauver l'univers. Et tu rentres à quelle heure ?
+effy: Dès qu'il est sauvé.
+papa: Bon. C'est raisonnable. Entre, elle est au mur.
+> aller maisonluigi
+> fin
+> si !epee
+papa: L'épée est toujours au mur. Entre, je te la donne.
+> aller maisonluigi
+> fin
 > si fin_histoire
 papa(joie): Ma fille a sauvé l'univers ! Moi, ce matin, j'ai réparé la tondeuse. Chacun son échelle.
 > soin
@@ -231,6 +251,10 @@ gina: Tu as bonne mine, mon trésor. Un peu maigre. Reviens dîner quand tu aura
 > fin
 
 @jeannine
+> si !epee
+jeannine: Bonjour, ma petite Effy ! Tu cherches ton papa ? Il est devant sa maison, à côté de celle de ta maman. Reviens me voir après, j'aurai une histoire pour toi.
+> stop
+> fin
 > si fin_histoire
 jeannine: L'étoile de la légende brille de nouveau, au-dessus de la forêt. Je la vois de ma fenêtre. Merci, ma petite.
 > sinon
@@ -326,6 +350,10 @@ ronron: On ne se quittera plus jamais. Sauf pour manger.
 > fin
 
 @basile
+> si !epee
+basile: Bonjour Effy ! La forge est ouverte, mais je ne vois rien à forger. Reviens quand tu auras une arme, je te montrerai un secret.
+> stop
+> fin
 > si !basile_vu
 > drapeau basile_vu
 basile: Montre-moi cette épée… L'épée de Luigi ! Regarde sur la garde, ces petits trous. On y met des sphères magiques.
@@ -352,6 +380,10 @@ basile: Tu veux que j'améliore quelque chose ? Épée, pistolet, griffes, harna
 > fin
 
 @timeo
+> si !epee
+timeo: Salut Effy ! Tu vas voir ton père ? Il est devant chez lui. Il a des boulons plein les poches, c'est trop drôle.
+> stop
+> fin
 > si !timeo_vu
 > drapeau timeo_vu
 timeo: Effy ! T'as une ÉPÉE ? Une vraie ? Où tu vas ?

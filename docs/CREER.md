@@ -94,6 +94,7 @@ L'outil trace les chemins, les escaliers, les échelles et les ponts, puis véri
 - `pnj id modele endroit angle scene Nom affiché si condition`
 - Modèles des personnages : `pnj:a` à `pnj:o`, `alien:1`, un héros, `bete:chat` (panda, coyote, blaireau, écureuil sans accent), ou un décor à examiner comme `objet:levier`.
 - `declencheur endroit rayon scene si condition`
+- `maison x,z style` : place une maison à un endroit précis (style 1 à 4). `sortie x,z;angle` : où l'on arrive dans la zone suivante.
 - `endroit` : `x,z`, `p:0.5` (au milieu du chemin), `b:0` (bout d'une branche) ou `fin`.
 
 Un habitant dont la scène commence par `boutique_` reçoit un kiosque SHOP dans les villages : il se tient derrière le comptoir, tourné selon son angle.
