@@ -27,6 +27,7 @@ Un matin, l'ordinateur d'Effy reçoit un message de Mars. Crados, un gorille gé
 - **Boutiques, coffres, quêtes, bestiaire**, et des niveaux jusqu'à 99.
 - **Dialogues en français** et treize musiques orchestrées, dont une par région.
 - **Fiches d'aide** la première fois que l'on croise un objet, une arme ou une sphère, à relire dans le menu.
+- **Image** : Vulkan ou OpenGL, FSR, génération d'images ×2 ou ×3, écrans à fréquence variable et ultra-larges.
 - **Trois difficultés**, de facile à relevée, modifiables à tout moment.
 
 ## Installer

@@ -15,6 +15,7 @@ One morning, Effy's computer receives a message from Mars: Crados, a giant goril
 - Magic spheres for every party member, growing with you; levels up to 99
 - Help cards the first time you meet an item, a weapon or a sphere
 - Vulkan renderer with OpenGL 3.3 fallback, from integrated graphics to high-end cards
+- FSR 1 upscaling, built-in ×2 or ×3 frame generation, variable refresh rate option
 - Xbox controller or keyboard and mouse, fully remappable
 - Automatic updates on Windows, deb and rpm
 

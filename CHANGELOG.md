@@ -1,5 +1,11 @@
 # Journal des versions
 
+## 0.4.0
+- Mise à l'échelle FSR 1 d'AMD, en quatre niveaux, sur toutes les cartes graphiques
+- Génération d'images intégrée, ×2 ou ×3, sous Windows et Linux, en Vulkan comme en OpenGL
+- Option fréquence variable (VRR) pour les écrans FreeSync et G-Sync
+- Fin de combat : la jauge d'expérience monte sous tes yeux, niveau par niveau, et affiche ce qu'il reste à gagner
+
 ## 0.3.0
 - Mini-carte ronde en haut à droite, et carte complète du niveau dans le menu (touche C, bouton View)
 - Forge : les armes, griffes et crocs de toute l'équipe s'améliorent cinq fois, dans les boutiques ou chez Basile

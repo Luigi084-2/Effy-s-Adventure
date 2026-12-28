@@ -6,6 +6,7 @@
 | volk | chargement de Vulkan | MIT |
 | Vulkan-Headers (Khronos) | en-têtes Vulkan | Apache-2.0 / MIT |
 | stb_truetype, stb_image, stb_image_write, stb_vorbis | polices, images, musiques | domaine public / MIT |
+| FidelityFX Super Resolution 1 (AMD) | mise à l'échelle de l'image | MIT (`third_party/fsr/LICENSE`) |
 | cgltf | lecture des modèles GLB | MIT |
 | xatlas | dépliage des textures (outil fabrique) | MIT |
 | meshoptimizer | allègement des modèles (outil fabrique) | MIT |
