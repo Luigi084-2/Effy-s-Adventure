@@ -1,5 +1,8 @@
 # Journal des versions
 
+## 0.5.2
+- Corrigé : personnages superposés ou présents trop tôt quand un dialogue commence dès l'arrivée dans un lieu (Luigi avait quatre bras !)
+
 ## 0.5.1
 - Ouverture : le logo du studio RezoPC en 3D sur fond noir, avec son accord sonore ; une touche suffit pour passer
 - Écran-titre : Timéo et Aurora rejoignent l'équipe

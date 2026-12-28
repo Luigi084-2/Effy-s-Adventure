@@ -48,8 +48,7 @@ biome atelier
 type interieur
 musique titre
 arrivee arrivee_luigi
-pnj papa pnj:n -2.4,-1.4 60 papa Luigi, le papa d'Effy si !epee
-pnj papa2 pnj:n -2.4,-1.4 60 papa Luigi, le papa d'Effy si epee
+pnj papa pnj:n -2.4,-1.4 60 papa Luigi, le papa d'Effy
 pnj epee objet:epee_murale 0.6,-3.86 0 epee_mur Une vieille épée si !epee
 declencheur 4.4,2.9 1.0 auto_sortie_luigi
 
