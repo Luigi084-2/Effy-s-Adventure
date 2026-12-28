@@ -33,7 +33,7 @@ struct GMesh { GLuint vao, vb, ib; int n; };
 struct GLRenderer : Renderer {
     SDL_Window* win = nullptr; SDL_GLContext ctx = nullptr; GfxOpts o;
     Prog mesh, shadow, sky, dyn, post; std::vector<GMesh> meshes; std::vector<int> freeIds;
-    GLuint ubo = 0, boneBuf = 0, dynVao = 0, dynVb = 0, emptyVao = 0, texArr = 0, uiTex[2] = {}, shTex = 0, shFbo = 0;
+    std::vector<std::pair<GLuint, GLuint>> mats; GLuint texArrN = 0; GLuint ubo = 0, boneBuf = 0, dynVao = 0, dynVb = 0, emptyVao = 0, texArr = 0, uiTex[2] = {}, shTex = 0, shFbo = 0;
     GLuint msFbo = 0, msCol = 0, msDep = 0, scFbo = 0, scTex = 0; int sw = 0, sh = 0, ssamp = 0, shSize = 0; GLint uboAlign = 256; int maxSamples = 4;
 
     GLuint compile(GLenum t, const char* s, std::string& err) {
@@ -45,7 +45,7 @@ struct GLRenderer : Renderer {
         p.id = glCreateProgram(); glAttachShader(p.id, a); glAttachShader(p.id, b); glLinkProgram(p.id); GLint ok; glGetProgramiv(p.id, GL_LINK_STATUS, &ok);
         if (!ok) { char l[2048]; glGetProgramInfoLog(p.id, 2048, nullptr, l); err += l; return false; }
         glUseProgram(p.id); p.model = glGetUniformLocation(p.id, "MODEL"); p.tint = glGetUniformLocation(p.id, "TINT"); p.extra = glGetUniformLocation(p.id, "EXTRA");
-        const char* n[] = {"texArr", "texShadow", "texFont", "texImg", "texScene"}; for (int i = 0; i < 5; i++) glUniform1i(glGetUniformLocation(p.id, n[i]), 2 + i);
+        const char* n[] = {"texArr", "texShadow", "texFont", "texImg", "texScene", "texArrN", "texAlb", "texNrm"}; for (int i = 0; i < 8; i++) glUniform1i(glGetUniformLocation(p.id, n[i]), 2 + i);
         GLuint u = glGetUniformBlockIndex(p.id, "Frame"); if (u != GL_INVALID_INDEX) glUniformBlockBinding(p.id, u, 0);
         u = glGetUniformBlockIndex(p.id, "Bones"); if (u != GL_INVALID_INDEX) glUniformBlockBinding(p.id, u, 1); return true;
     }
@@ -63,7 +63,7 @@ struct GLRenderer : Renderer {
         glGenBuffers(1, &ubo); glGenBuffers(1, &boneBuf); glGenBuffers(1, &dynVb); glGenVertexArrays(1, &emptyVao); glGenVertexArrays(1, &dynVao); glBindVertexArray(dynVao); glBindBuffer(GL_ARRAY_BUFFER, dynVb);
         auto at = [](int i, int n, GLenum t, bool nm, size_t st, size_t off) { glEnableVertexAttribArray(i); glVertexAttribPointer(i, n, t, nm, GLsizei(st), (void*)off); };
         at(0, 3, GL_FLOAT, false, sizeof(DVtx), offsetof(DVtx, p)); at(1, 2, GL_FLOAT, false, sizeof(DVtx), offsetof(DVtx, uv)); at(2, 4, GL_UNSIGNED_BYTE, true, sizeof(DVtx), offsetof(DVtx, col)); at(3, 1, GL_FLOAT, false, sizeof(DVtx), offsetof(DVtx, mode)); at(4, 4, GL_FLOAT, false, sizeof(DVtx), offsetof(DVtx, ex));
-        u8 white[4] = {255, 255, 255, 255}; setUITex(0, 1, 1, white); setUITex(1, 1, 1, white);
+        u8 white[4] = {255, 255, 255, 255}; setUITex(0, 1, 1, white); setUITex(1, 1, 1, white); u8 fl[4] = {128, 128, 255, 255}; { std::vector<std::vector<u8>> w1{std::vector<u8>(white, white + 4)}, n1{std::vector<u8>(fl, fl + 4)}; mats.push_back({tex2D(1, 1, w1), tex2D(1, 1, n1)}); setNormalArray(1, 1, n1); }
         setOptions(opt); return true;
     }
     ~GLRenderer() override { if (ctx) SDL_GL_DestroyContext(ctx); }
@@ -79,10 +79,15 @@ struct GLRenderer : Renderer {
         GMesh m; m.n = int(i.size()); glGenVertexArrays(1, &m.vao); glBindVertexArray(m.vao); glGenBuffers(1, &m.vb); glBindBuffer(GL_ARRAY_BUFFER, m.vb); glBufferData(GL_ARRAY_BUFFER, v.size() * sizeof(Vtx), v.data(), GL_STATIC_DRAW);
         glGenBuffers(1, &m.ib); glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, m.ib); glBufferData(GL_ELEMENT_ARRAY_BUFFER, i.size() * 4, i.data(), GL_STATIC_DRAW);
         auto at = [](int k, int n, GLenum t, bool nm, size_t off) { glEnableVertexAttribArray(k); glVertexAttribPointer(k, n, t, nm, sizeof(Vtx), (void*)off); };
-        at(0, 3, GL_FLOAT, false, offsetof(Vtx, p)); at(1, 3, GL_FLOAT, false, offsetof(Vtx, n)); at(2, 4, GL_UNSIGNED_BYTE, true, offsetof(Vtx, col)); at(3, 4, GL_UNSIGNED_BYTE, true, offsetof(Vtx, b)); at(4, 4, GL_UNSIGNED_BYTE, true, offsetof(Vtx, w)); at(5, 1, GL_FLOAT, false, offsetof(Vtx, mat));
+        at(0, 3, GL_FLOAT, false, offsetof(Vtx, p)); at(1, 3, GL_FLOAT, false, offsetof(Vtx, n)); at(2, 4, GL_UNSIGNED_BYTE, true, offsetof(Vtx, col)); at(3, 4, GL_UNSIGNED_BYTE, true, offsetof(Vtx, b)); at(4, 4, GL_UNSIGNED_BYTE, true, offsetof(Vtx, w)); at(5, 1, GL_FLOAT, false, offsetof(Vtx, mat)); at(6, 2, GL_FLOAT, false, offsetof(Vtx, uv));
         glBindVertexArray(0); if (!freeIds.empty()) { int id = freeIds.back(); freeIds.pop_back(); meshes[id] = m; return note(id, i.size()); } meshes.push_back(m); return note(int(meshes.size()) - 1, i.size());
     }
     void destroyMesh(int id) override { auto& m = meshes[id]; glDeleteVertexArrays(1, &m.vao); glDeleteBuffers(1, &m.vb); glDeleteBuffers(1, &m.ib); m.n = 0; freeIds.push_back(id); }
+    void setNormalArray(int size, int layers, const std::vector<std::vector<u8>>& mips) override {
+        if (!texArrN) glGenTextures_(1, &texArrN); glActiveTexture_(GL_TEXTURE7); glBindTexture_(GL_TEXTURE_2D_ARRAY, texArrN); for (size_t l = 0; l < mips.size(); l++) glTexImage3D_(GL_TEXTURE_2D_ARRAY, GLint(l), GL_RGBA8, size >> l, size >> l, layers, 0, GL_RGBA, GL_UNSIGNED_BYTE, mips[l].data());
+        glTexParameteri_(GL_TEXTURE_2D_ARRAY, GL_TEXTURE_MAX_LEVEL, int(mips.size()) - 1); glTexParameteri_(GL_TEXTURE_2D_ARRAY, GL_TEXTURE_MIN_FILTER, GL_LINEAR_MIPMAP_LINEAR); glTexParameteri_(GL_TEXTURE_2D_ARRAY, GL_TEXTURE_MAG_FILTER, GL_LINEAR); }
+    GLuint tex2D(int w, int h, const std::vector<std::vector<u8>>& m) { GLuint t; glGenTextures_(1, &t); glActiveTexture_(GL_TEXTURE8); glBindTexture_(GL_TEXTURE_2D, t); for (size_t l = 0; l < m.size(); l++) glTexImage2D_(GL_TEXTURE_2D, GLint(l), GL_RGBA8, std::max(1, w >> l), std::max(1, h >> l), 0, GL_RGBA, GL_UNSIGNED_BYTE, m[l].data()); glTexParameteri_(GL_TEXTURE_2D, GL_TEXTURE_MAX_LEVEL, int(m.size()) - 1); glTexParameteri_(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR_MIPMAP_LINEAR); glTexParameteri_(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR); glTexParameterf_(GL_TEXTURE_2D, 0x84FE, 4.f); while (glGetError_()) {} return t; }
+    int createMaterial(int w, int h, const std::vector<std::vector<u8>>& a, const std::vector<std::vector<u8>>& n) override { mats.push_back({tex2D(w, h, a), n.empty() ? mats[0].second : tex2D(w, h, n)}); return int(mats.size()) - 1; }
     void setTexArray(int size, int layers, const std::vector<std::vector<u8>>& mips) override {
         if (!texArr) glGenTextures_(1, &texArr); glActiveTexture_(GL_TEXTURE2); glBindTexture_(GL_TEXTURE_2D_ARRAY, texArr);
         for (size_t l = 0; l < mips.size(); l++) glTexImage3D_(GL_TEXTURE_2D_ARRAY, GLint(l), GL_RGBA8, size >> l, size >> l, layers, 0, GL_RGBA, GL_UNSIGNED_BYTE, mips[l].data());
@@ -105,21 +110,21 @@ struct GLRenderer : Renderer {
     void push(Prog& p, const mat4& m, const vec4& t, const vec4& e) { glUniformMatrix4fv(p.model, 1, 0, m.m); glUniform4fv(p.tint, 1, &t.x); glUniform4fv(p.extra, 1, &e.x); }
     size_t boneStride = 0;
     void drawMeshes(FrameData& f, Prog& p, bool shadowPass, bool blend) {
-        glUseProgram(p.id); int lastBone = -2;
+        glUseProgram(p.id); int lastBone = -2, lastTex = -1;
         for (auto& d : f.draws) { if (shadowPass ? (d.flags & (DF_NOSHADOW | DF_BLEND)) != 0 : ((d.flags & DF_SHADOWONLY) || bool(d.flags & DF_BLEND) != blend)) continue; auto& m = meshes[d.mesh]; if (!m.n) continue;
             if (d.bone != lastBone) { glBindBufferRange(GL_UNIFORM_BUFFER, 1, boneBuf, std::max(0, d.bone) * boneStride, BONES * 48); lastBone = d.bone; }
-            push(p, d.model, d.tint, d.extra); glBindVertexArray(m.vao); glDrawElements_(GL_TRIANGLES, m.n, GL_UNSIGNED_INT, nullptr); }
+            if (!shadowPass && d.tex != lastTex) { lastTex = d.tex; auto& k = mats[d.tex]; glActiveTexture_(GL_TEXTURE8); glBindTexture_(GL_TEXTURE_2D, k.first); glActiveTexture_(GL_TEXTURE9); glBindTexture_(GL_TEXTURE_2D, k.second); } push(p, d.model, d.tint, d.extra); glBindVertexArray(m.vao); glDrawElements_(GL_TRIANGLES, m.n, GL_UNSIGNED_INT, nullptr); }
     }
     void render(FrameData& f, int W, int H) override {
         if (W < 1 || H < 1) return; int w = std::max(16, int(W * o.scale)), h = std::max(16, int(H * o.scale)); targets(w, h);
-        f.u.misc.x = o.bloom; f.u.misc.y = 1.f / shSize; f.u.misc.z = shSize > 2048 ? 2 : 1; f.u.misc2.z = float(W) / H; if (o.shadow <= 0) f.u.sunDir.w = 0;
+        f.u.misc.x = o.bloom; f.u.misc.w = o.bump; f.u.misc.y = 1.f / shSize; f.u.misc.z = shSize > 2048 ? 2 : 1; f.u.misc2.z = float(W) / H; if (o.shadow <= 0) f.u.sunDir.w = 0;
         glBindBuffer(GL_UNIFORM_BUFFER, ubo); glBufferData(GL_UNIFORM_BUFFER, sizeof(FrameU), &f.u, GL_STREAM_DRAW); glBindBufferRange(GL_UNIFORM_BUFFER, 0, ubo, 0, sizeof(FrameU));
         boneStride = (BONES * 48 + uboAlign - 1) / uboAlign * uboAlign; size_t nb = std::max<size_t>(1, f.bones.size() / (BONES * 3)); static std::vector<u8> bb; bb.resize(nb * boneStride);
         for (size_t i = 0; i < f.bones.size() / (BONES * 3); i++) memcpy(&bb[i * boneStride], &f.bones[i * BONES * 3], BONES * 48);
         glBindBuffer(GL_UNIFORM_BUFFER, boneBuf); glBufferData(GL_UNIFORM_BUFFER, bb.size(), bb.data(), GL_STREAM_DRAW);
         size_t nf = f.fx.size(), na = f.fxAdd.size(), nu = f.ui.size(); glBindBuffer(GL_ARRAY_BUFFER, dynVb); glBufferData(GL_ARRAY_BUFFER, (nf + na + nu + 1) * sizeof(DVtx), nullptr, GL_STREAM_DRAW);
         if (nf) glBufferSubData(GL_ARRAY_BUFFER, 0, nf * sizeof(DVtx), f.fx.data()); if (na) glBufferSubData(GL_ARRAY_BUFFER, nf * sizeof(DVtx), na * sizeof(DVtx), f.fxAdd.data()); if (nu) glBufferSubData(GL_ARRAY_BUFFER, (nf + na) * sizeof(DVtx), nu * sizeof(DVtx), f.ui.data());
-        glActiveTexture_(GL_TEXTURE2); glBindTexture_(GL_TEXTURE_2D_ARRAY, texArr); glActiveTexture_(GL_TEXTURE3); glBindTexture_(GL_TEXTURE_2D, 0);
+        glActiveTexture_(GL_TEXTURE2); glBindTexture_(GL_TEXTURE_2D_ARRAY, texArr); glActiveTexture_(GL_TEXTURE7); glBindTexture_(GL_TEXTURE_2D_ARRAY, texArrN); glActiveTexture_(GL_TEXTURE3); glBindTexture_(GL_TEXTURE_2D, 0);
         glEnable_(GL_DEPTH_TEST); glDepthMask_(1); glDepthFunc_(GL_LEQUAL); glDisable_(GL_BLEND); glDisable_(GL_CULL_FACE);
         if (o.shadow > 0) { glBindFramebuffer(GL_FRAMEBUFFER, shFbo); glViewport_(0, 0, shSize, shSize); glClear_(GL_DEPTH_BUFFER_BIT); glEnable_(GL_POLYGON_OFFSET_FILL); glPolygonOffset_(1.5f, 2.f); drawMeshes(f, shadow, true, false); glDisable_(GL_POLYGON_OFFSET_FILL); }
         glActiveTexture_(GL_TEXTURE3); glBindTexture_(GL_TEXTURE_2D, shTex);

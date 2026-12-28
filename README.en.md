@@ -8,16 +8,20 @@
 One morning, Effy's computer receives a message from Mars: Crados, a giant gorilla, wants to put out every star. Effy takes down her great-grandmother's sword and sets off with Belle the cat, Maurice the alien, Vicky the terrier and Fox the fox.
 
 - Four regions (countryside, Mars, China, Nevada), 40 areas and a 50-floor tower
+- Stairs, ladders, rope bridges, terraces and ravines to explore
 - Turn-based battles with time gauges; enemies are visible on the map
 - Magic spheres that fit into weapons and grow with you; levels up to 99
 - Vulkan renderer with OpenGL 3.3 fallback, from integrated graphics to high-end cards
 - Xbox controller or keyboard and mouse, fully remappable
 - Automatic updates on Windows, deb and rpm
 
-The game's text is currently in French. Dialogue and areas are plain text files (see [docs/CREER.md](docs/CREER.md)), and translations are welcome.
+The game's text is currently in French. Dialogue and areas are plain text files; models (GLB), textures, music (OGG) and sounds can be replaced without recompiling (see [docs/CREER.md](docs/CREER.md)), and translations are welcome.
 
-![Battle](docs/captures/combat.jpg)
+| | |
+|---|---|
+| ![Village](docs/captures/famille.jpg) | ![Ladder](docs/captures/echelle.jpg) |
+| ![Great Wall](docs/captures/escalier.jpg) | ![Battle](docs/captures/combat.jpg) |
 
 Build: `cmake -S . -B build -DCMAKE_BUILD_TYPE=Release && cmake --build build`
 
-Idea, story and characters: **Luigi Laplace**. Programming, music and scenery made with Claude. Licence: [GPL-3.0](LICENSE).
+Idea, story and characters: **Luigi Laplace**. Programming, models, music and scenery made with Claude. Instruments: FluidR3 soundfont. Licence: [GPL-3.0](LICENSE).

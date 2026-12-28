@@ -7,7 +7,7 @@ void main(){
   if(m==1){ float d=texture(texFont,vUV).r; float w=max(fwidth(d)*0.75,0.004); float a=smoothstep(0.5-w,0.5+w,d);
     if(vE.x>0.0){ float o=smoothstep(0.5-vE.x-w,0.5-vE.x+w,d); c=vec4(mix(vE.yzw,vC.rgb,a),vC.a*o); } else c.a*=a; }
   else if(m==2||m==4){ vec2 q=abs(vUV)-vE.xy+vE.z; float d=length(max(q,0.0))+min(max(q.x,q.y),0.0)-vE.z; float w=fwidth(d);
-    if(m==4) c*=texture(texImg,vE.w>1.5?vec2(0):(vUV/vE.xy*0.5+0.5)*0.25+vec2(mod(floor(vE.w*16.0+0.5),4.0),floor(floor(vE.w*16.0+0.5)/4.0))*0.25);
+    if(m==4) c*=texture(texImg,vE.w>1.5?vec2(0):(vUV/vE.xy*0.5+0.5)*0.2+vec2(mod(floor(vE.w*32.0+0.5),5.0),floor(floor(vE.w*32.0+0.5)/5.0))*0.2);
     float a=1.0-smoothstep(-w*.5,w*.5,d); if(m==2&&vE.w>0.0) a*=smoothstep(-vE.w-w*.5,-vE.w+w*.5,d); c.a*=a; }
   else if(m==3){ float d=length(vUV); c.a*=pow(max(1.0-d,0.0),vE.x>0.0?vE.x:1.5); }
   else if(m==5){ float d=length(vUV); c.a*=smoothstep(0.12,0.0,abs(d-0.85)); }

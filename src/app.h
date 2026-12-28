@@ -10,7 +10,7 @@
 #include <functional>
 enum Act2 { K_UP, K_DOWN, K_LEFT, K_RIGHT, K_OK, K_BACK, K_MENU, K_RUN, K_CAML, K_CAMR, K_PREV, K_NEXT, K_COUNT };
 struct Settings {
-    int fullscreen = 1, winW = 1280, winH = 720, api = 0, vsync = 1, fpsCap = 0, scale = 100, msaa = 4, shadow = 2, density = 2, detail = 1, bloom = 1, view = 2, showFps = 0; // api 0 auto 1 vulkan 2 opengl
+    int fullscreen = 1, winW = 1280, winH = 720, api = 0, vsync = 1, fpsCap = 0, scale = 100, msaa = 4, shadow = 2, density = 2, detail = 1, bloom = 1, view = 2, showFps = 0, tex = 2, bump = 1, resW = 0, resH = 0; // api 0 auto 1 vulkan 2 opengl
     AudioVol vol; int atbActive = 0, difficulty = 0, textSpeed = 1, battleSpeed = 0, invertY = 0, camSens = 5, autoCam = 1, autoUpdate = 1, objective = 1, vibrate = 1; std::string skipped; bool fresh = true;
     int key[K_COUNT], pad[K_COUNT]; Settings(); void load(const std::string& f); void save(const std::string& f) const; void preset(int p); int presetOf() const;
 };
@@ -25,9 +25,9 @@ struct UI { // repère virtuel : hauteur 1080
 struct Screen { App& a; bool done = false; Screen(App& x) : a(x) {} virtual ~Screen() = default; virtual void update(float dt) = 0; virtual void draw() = 0; virtual bool is3D() { return false; } virtual void scene(FrameData&) {} };
 struct Updater;
 struct App {
-    SDL_Window* win = nullptr; std::unique_ptr<Renderer> R; Settings set; Input in; UI ui{*this}; Save sv; std::vector<std::unique_ptr<Screen>> stack, pending; std::string dataDir, prefDir; FrameData fr; bool quit = false, dry = false, headless = false, bot = false; float time = 0, fade = 0, fadeT = 0, fadeSpeed = 2; vec3 fadeCol; float fps = 60; std::unique_ptr<Updater> upd; std::string toast; float toastT = 0; SDL_Gamepad* pad = nullptr; double simWalk = 0; int slot = -1; std::vector<u8>* shot = nullptr; int pixW = 1280, pixH = 720;
+    SDL_Window* win = nullptr; std::unique_ptr<Renderer> R; Settings set; Input in; UI ui{*this}; Save sv; std::vector<std::unique_ptr<Screen>> stack, pending; std::string dataDir, prefDir; FrameData fr; bool paix = false; bool quit = false, dry = false, headless = false, bot = false; float time = 0, fade = 0, fadeT = 0, fadeSpeed = 2; vec3 fadeCol; float fps = 60; std::unique_ptr<Updater> upd; std::string toast; float toastT = 0; SDL_Gamepad* pad = nullptr; double simWalk = 0; int slot = -1; std::vector<u8>* shot = nullptr; int pixW = 1280, pixH = 720;
     std::map<std::string, std::unique_ptr<Model>> models; std::map<std::string, int> weaponMesh; int crystalMesh = -1, chestMesh = -1, lidMesh = -1, bladesMesh = -1, arrowMesh = -1, iceMesh = -1, rockMesh = -1, sphMesh = -1, cageMesh = -1;
-    Model* model(const std::string& id); int weapon(const std::string& id); void push(Screen* s) { pending.emplace_back(s); } bool initGfx(std::string& err); void applyGfx(bool window = true); void applyAudio(); void portraits(); void pump(float dt); void frame(float dt); void say(const std::string& s) { toast = s; toastT = 3; }
+    Model* model(const std::string& id); int weapon(const std::string& id); int objet(const std::string& nom); void loadTextures(); std::vector<vec2> resolutions(); void push(Screen* s) { pending.emplace_back(s); } bool initGfx(std::string& err); void applyGfx(bool window = true); void applyAudio(); bool portraits(const std::string& sortie); void pump(float dt); void frame(float dt); void say(const std::string& s) { toast = s; toastT = 3; }
     void fadeTo(float v, float speed = 2.5f, vec3 c = {}) { fadeT = v; fadeSpeed = speed; fadeCol = c; } bool fadeDone() const { return std::fabs(fade - fadeT) < .01f; } std::string saveFile(int i) const { return prefDir + "sauvegarde" + std::to_string(i + 1) + ".sav"; } bool saveTo(int i); bool loadFrom(int i, Save& s); void rumble(float s, int ms); void newGame(); void startField(); void drawCreature(FrameData& f, const Model& m, const Anim& an, mat4 w, PoseOut& po, const std::string& weapon = "", vec4 tint = {1, 1, 1, 0}, float flash = 0, float alpha = 1); void loadCommon(); GfxOpts opts() const;
 };
 std::string keyName(int sc); std::string padName(int b); std::string fmtTime(double s); std::string num(int n);

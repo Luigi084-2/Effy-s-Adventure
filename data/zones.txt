@@ -22,8 +22,11 @@ avant chambre
 apres bois ordinateur
 arrivee arrivee_valclair
 coffres sante*2 sous*50
-pnj maman pnj:d -4.5,15 160 maman Maman
-pnj marcel pnj:c 4.2,3.5 200 marcel Papi Marcel
+pnj maman pnj:k -4.5,15 160 maman Élodie, la maman d'Effy
+pnj papa pnj:n -7.2,13.4 130 papa Luigi, le papa d'Effy
+pnj gerald pnj:o 4.2,3.5 200 gerald Papou Gérald
+pnj gina pnj:m 2.3,5.2 190 gina Mamou Gina
+pnj jeannine pnj:l -3.6,3.4 150 jeannine Mamy Jeannine
 pnj odette pnj:b -9,-2 90 boutique_valclair Odette, l'épicière
 pnj basile pnj:a 9.5,-6 250 basile Basile, le forgeron
 pnj timeo pnj:j 6,11 220 timeo Timéo
@@ -92,6 +95,7 @@ boss courantdair boss_courantdair
 zone grotte
 nom Grotte aux Échos
 biome grotte
+musique grotte
 niveau 6
 graine 41
 longueur 11
@@ -204,6 +208,7 @@ boss contremaitre boss_contremaitre
 zone cristal
 nom Mines de Cristal
 biome cristal
+musique grotte
 niveau 14
 graine 107
 longueur 13
@@ -266,6 +271,7 @@ boss magmator boss_magmator
 zone ruche
 nom La Ruche écarlate
 biome ruche
+musique grotte
 niveau 20
 graine 126
 longueur 13
@@ -344,6 +350,7 @@ pnj passeur pnj:f p:0.45 90 passeur Le passeur Yu
 zone lanternes
 nom Grotte des Mille Lanternes
 biome lanternes
+musique grotte
 niveau 26
 graine 377
 longueur 12
@@ -353,7 +360,6 @@ ennemis lanterneuse encensoir luciolune
 coffres feu esprit sante3 pouvoir2*2 plume*3 sous*3500
 avant fleuve
 apres jade
-musique chine
 arrivee arrivee_lanternes
 boss merelanterne boss_merelanterne
 
@@ -515,6 +521,7 @@ declencheur p:0.55 5 epave
 zone mine
 nom Mine du Coyote
 biome mine
+musique grotte
 niveau 41
 graine 225
 longueur 14
@@ -562,6 +569,7 @@ boss colonel boss_colonel
 zone soussol
 nom Sous-sols de la Zone 52
 biome base
+musique grotte
 niveau 46
 graine 443
 longueur 13
@@ -571,7 +579,6 @@ ennemis agentcafard neantule ressassin
 coffres effy7 drain sante3*3 pouvoir2*4 elixir sous*12000
 avant zone52
 apres rivage
-musique nevada
 arrivee arrivee_soussol
 pnj cafardeau alien:3 p:0.5 90 stagiaire Le stagiaire
 
@@ -594,6 +601,7 @@ declencheur p:0.5 5 rivage_etoile
 zone memoire
 nom La Fusée des souvenirs
 biome memoire
+musique souvenir
 niveau 49
 graine 465
 longueur 13
@@ -603,7 +611,6 @@ ennemis oubliette vipernoir neantule
 coffres maurice8 vicky8 sante3*4 pouvoir2*4 elixir*2 garde
 avant rivage
 apres coeur
-musique nevada
 arrivee arrivee_memoire
 declencheur p:0.45 5 hublot
 boss oubli boss_oubli

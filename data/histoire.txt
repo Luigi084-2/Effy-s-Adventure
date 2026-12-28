@@ -47,7 +47,7 @@ effy: L'épée de grand-mère Adélaïde ! Elle est accrochée au mur depuis tou
 > si !valclair_vu
 > drapeau valclair_vu
 belle: Tout le village est dehors. Quelqu'un a forcément vu quelque chose tomber du ciel.
-effy: Papi Marcel ! Il ne dort jamais, il regarde les étoiles toute la nuit.
+effy: Papou ! Il ne dort jamais, il regarde les étoiles toute la nuit.
 > fin
 
 @maman
@@ -71,32 +71,94 @@ maman: Tu as encore de la confiture sur la joue. Viens là, que je te requinque.
 > fin
 > fin
 
-@marcel
+@papa
+> si fin_du_jeu
+papa(joie): Ma fille a sauvé l'univers ! Moi, ce matin, j'ai réparé la tondeuse. Chacun son échelle.
+> soin
+> sinon
+> si !papa_vu
+> drapeau papa_vu
+papa: Salut ma puce ! Dis donc, c'est mon épée de quand j'étais petit, ça. Je me demandais où elle était passée.
+effy: Dans le grenier, derrière les enceintes. Papa, un gorille de l'espace veut détruire l'univers.
+papa: Ah. Et il a prévu ça pour quand ?
+effy: Bientôt.
+papa: Alors file. Mais écoute-moi bien : en montagne, dans les ruines, partout, regarde en l'air. Les meilleures choses sont toujours en haut d'une échelle.
+belle: Une échelle. Il en parle comme si j'avais des pouces.
+papa: Et si une machine refuse de marcher, on ne tape pas dessus. On l'écoute d'abord. Ensuite, on tape dessus.
+> donne sous 40
+> donne pouvoir 1
+> sinon
+papa: Je suis fier de toi, tu sais. Allez, montre-leur de quel bois on se chauffe dans la famille !
+> fin
+> fin
+
+@gina
+> si fin_du_jeu
+gina(joie): Le gorille a fini mon gratin. Tout le plat ! Enfin quelqu'un qui sait manger.
+> soin
+> sinon
+> si !gina_vue
+> drapeau gina_vue
+gina: Effy, mon trésor ! Tu pars à l'aventure ? Pas le ventre vide, j'espère.
+effy: Mamou, j'ai déjà mangé deux tartines.
+gina: Deux ! Pauvre petite, tu ne tiens plus debout. Tiens, mets ça dans ton sac. Et partage avec le chat.
+belle: Cette femme est la seule personne raisonnable de ce village.
+> donne sante 2
+gina: Et si ton Papou te réclame encore des champignons bleus, sois gentille, prends-lui-en. Mais il fera sa soupe dehors !
+> sinon
+gina: Tu as bonne mine, mon trésor. Un peu maigre. Reviens dîner quand tu auras sauvé tout le monde.
+> soin
+*: Rien que l'odeur du gratin vous remet sur pied !
+> fin
+> fin
+
+@jeannine
+> si fin_du_jeu
+jeannine(joie): J'ai tricoté une écharpe pour ton gorille. Neuf mètres. Il avait froid au cou, là-haut, dans les étoiles.
+> sinon
+> si !jeannine_vue
+> drapeau jeannine_vue
+jeannine: Approche, ma petite Effy, que je te voie mieux… Oh, mais tu as l'épée !
+effy: Tu la connais, Mamy Jeannine ?
+jeannine: Je pense bien ! À ton âge, je chassais les vipères du jardin avec. Elles étaient moins grosses, il faut dire. Et moins bien coiffées.
+jeannine: Un secret, rien que pour toi : garde ton Élan pour les grosses bêtes. Rien ne sert de sortir le grand jeu pour une puce.
+> donne plume 1
+jeannine: Et prends cette plume. Quand un ami tombe, elle le relève. J'en garde toujours une sur moi. À mon âge, on tombe souvent.
+> sinon
+> si region_chine
+jeannine: La Chine ! J'ai toujours voulu y aller. Tu me ramèneras une lanterne ?
+> sinon
+jeannine: Va, ma petite. Moi, je surveille le puits. Il ne s'est encore jamais sauvé, mais on ne sait jamais.
+> fin
+> fin
+> fin
+
+@gerald
 > si !marcel_vu
 > drapeau marcel_vu
-marcel: Ah, ma petite Effy ! Tu as vu, cette nuit ? Une étoile est tombée derrière les collines. Une belle, avec des hublots.
-effy: Avec des hublots ? Papi Marcel, c'est notre vaisseau !
-marcel: Pour y aller, il faut traverser le bois, les collines, le marais, le vieux château… et la grotte. Une petite promenade, quoi.
-marcel: Mais attention : depuis que cette étoile est tombée, les insectes et les serpents sont devenus énormes. Et mal élevés.
+gerald: Ah, ma petite Effy ! Tu as vu, cette nuit ? Une étoile est tombée derrière les collines. Une belle, avec des hublots.
+effy: Avec des hublots ? Papou, c'est notre vaisseau !
+gerald: Pour y aller, il faut traverser le bois, les collines, le marais, le vieux château… et la grotte. Une petite promenade, quoi.
+gerald: Mais attention : depuis que cette étoile est tombée, les insectes et les serpents sont devenus énormes. Et mal élevés.
 belle: Des insectes énormes. Enfin un peu de sport.
 > donne sous 60
-marcel: Tiens, quelques sous. Passe chez Odette avant de partir. Et si tu trouves des champignons bleus, j'en cherche trois pour ma soupe !
-> quete champignons Trois champignons bleus pour Papi Marcel
+gerald: Tiens, quelques sous. Passe chez Odette avant de partir. Et si tu trouves des champignons bleus, j'en cherche trois pour ma soupe !
+> quete champignons Trois champignons bleus pour Papou Gérald
 > objectif Traverse le Bois des Murmures, au nord du village.
 > sinon
 > si objet:champignon>=3 !champignons_ok
 > drapeau champignons_ok
 > retire champignon 3
-marcel(joie): Mes champignons bleus ! Sens-moi ça ! On dirait la pluie sur un trottoir chaud.
-marcel: Prends cette sphère. Je l'ai trouvée en 1962, dans un nid de pie. Elle fait bzzz.
+gerald(joie): Mes champignons bleus ! Sens-moi ça ! On dirait la pluie sur un trottoir chaud.
+gerald: Prends cette sphère. Je l'ai trouvée en 1962, dans un nid de pie. Elle fait bzzz.
 > donne esprit
 > donne sous 300
 > quete_finie champignons
 > sinon
 > si fin_du_jeu
-marcel: Cette nuit, j'ai recompté les étoiles. Elles sont toutes là. Merci, ma petite.
+gerald: Cette nuit, j'ai recompté les étoiles. Elles sont toutes là. Merci, ma petite.
 > sinon
-marcel: Le Bois des Murmures est au nord. S'il murmure trop fort, chante ! Il déteste ça.
+gerald: Le Bois des Murmures est au nord. S'il murmure trop fort, chante ! Il déteste ça.
 > fin
 > fin
 > fin
@@ -480,6 +542,7 @@ maurice: Ces cristaux gardent les souvenirs de ceux qui passent. En tendant l'or
 > fin
 
 @cristal_memoire
+> musique souvenir
 > son glace
 *: Un grand cristal s'allume. À l'intérieur, une image tremble : une petite cabine de métal, un hublot, et une toute petite main poilue contre la vitre.
 voix|Une voix d'enfant: Ils ont dit qu'ils revenaient demain. Demain, c'est quand ?
@@ -488,6 +551,7 @@ effy: C'était… un bébé gorille ? Tout seul, dans l'espace ?
 belle: Ce souvenir est très ancien. Il date des premières fusées.
 vicky: Il attendait quelqu'un. Moi aussi, j'ai attendu devant une porte, une fois. C'est long.
 > drapeau souvenir1
+> musique zone
 
 @arrivee_ruines
 > si !ruines_vues
@@ -633,11 +697,13 @@ belle: J'ai une envie terrible d'y faire mes griffes. Toutes mes griffes.
 > fin
 
 @empreintes
+> musique souvenir
 fox: Attendez. Regardez ces empreintes. Ici, le gorille s'est arrêté. Longtemps.
 effy: Il a dessiné quelque chose dans la terre… Une fusée. Et un petit bonhomme, avec une blouse blanche.
 maurice: Il a barré le bonhomme. Puis il a effacé la barre. Puis il l'a refaite.
 vicky: On fait ça, quand on est fâché contre quelqu'un qu'on aime.
 > drapeau souvenir2
+> musique zone
 
 @arrivee_rizieres
 > si !rizieres_vues
@@ -847,6 +913,7 @@ effy(joie): Je suis née pour ça.
 > fin
 
 @labo
+> musique souvenir
 *: Un vieux bureau, couvert de poussière. Un écran s'allume tout seul.
 archive|Archive, 14 mai 1961: Journal du docteur Hélène Marceau. La fusée de Crados ne répond plus. Ils veulent arrêter les recherches.
 archive|Archive, 2 mars 1974: Treize ans que je l'appelle, toutes les nuits. Je lui avais dit « à demain ». Je continuerai demain.
@@ -856,6 +923,7 @@ effy: Il croit qu'elle l'a oublié. Il a passé toute sa vie à le croire.
 maurice: Il n'a jamais reçu les messages. Moi, au moins… moi, tu m'as répondu.
 effy: Il était tout seul avec une radio cassée, et elle, elle parlait dans le vide. Alors on va le lui dire. Même s'il ne veut pas écouter.
 > drapeau souvenir3
+> musique zone
 
 @boss_colonel
 colonel|Colonel Cafard: Halte ! Ceci est un dépôt de chaises ! Circulez !
@@ -903,6 +971,7 @@ crados: « Pour Crados… notre petite étoile. »
 effy: Elle t'a appelé toutes les nuits, pendant trente-huit ans. Ta radio était cassée. Elle n'a jamais arrêté. Elle disait que les étoiles, c'était sa façon de te faire signe.
 crados: … Toutes ces étoiles. Et moi, j'allais les…
 maurice: On a retrouvé un de ses messages. Il a mis très longtemps à rentrer. Écoute.
+> musique souvenir
 voix|La voix d'Hélène: … si tu m'entends, petite étoile, lève les yeux. Je suis juste en dessous…
 > attendre 1
 *: Le grand gorille s'assoit. Et pour la première fois depuis soixante ans, il pleure.

@@ -4,7 +4,7 @@
 #include <cstdint>
 #include <algorithm>
 constexpr float PI = 3.14159265358979f;
-using u8 = uint8_t; using u32 = uint32_t;
+using u8 = uint8_t; using u32 = uint32_t; using u16 = uint16_t;
 struct vec2 { float x = 0, y = 0; };
 struct vec3 {
     float x = 0, y = 0, z = 0;

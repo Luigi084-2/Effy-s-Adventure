@@ -6,7 +6,7 @@
 #include <memory>
 struct SDL_Window;
 
-struct Vtx { vec3 p, n; u32 col; u8 b[4]; u8 w[4]; float mat; };           // maillages (w[0] = sensibilité au vent si non animé)
+struct Vtx { vec3 p, n; u32 col = 0xffffff; u8 b[4] = {}; u8 w[4] = {}; float mat = 0; vec2 uv{-1, -1}; }; // maillages ; uv < 0 : texture projetée (w[0] = sensibilité au vent si non animé)
 struct DVtx { vec3 p; vec2 uv; u32 col; float mode; vec4 ex; };             // interface et effets
 inline u32 rgba(float r, float g, float b, float a = 1) { auto c = [](float v) { return u32(clampf(v, 0, 1) * 255 + .5f); }; return c(r) | c(g) << 8 | c(b) << 16 | c(a) << 24; }
 inline u32 rgba(vec3 c, float a = 1) { return rgba(c.x, c.y, c.z, a); }
@@ -18,7 +18,7 @@ struct FrameU {                       // std140, identique au bloc GLSL
     vec4 lpos[6], lcol[6];
 };
 enum { DF_NOSHADOW = 1, DF_BLEND = 2, DF_SHADOWONLY = 4 };
-struct DrawCmd { int mesh; mat4 model; vec4 tint{1, 1, 1, 0}; vec4 extra{0, 0, 0, 1}; int bone = -1; int flags = 0; }; // extra : animé, visage, éclat, opacité
+struct DrawCmd { int mesh; mat4 model; vec4 tint{1, 1, 1, 0}; vec4 extra{0, 0, 0, 1}; int bone = -1; int flags = 0; int tex = 0; }; // extra : animé, visage, éclat, opacité
 struct FrameData {
     FrameU u; std::vector<DrawCmd> draws; std::vector<vec4> bones; // 3 vec4 par os, BONES os par personnage
     std::vector<DVtx> fx, fxAdd, ui;                               // triangles
@@ -27,7 +27,7 @@ struct FrameData {
     void clear() { draws.clear(); bones.clear(); fx.clear(); fxAdd.clear(); ui.clear(); }
 };
 constexpr int BONES = 40;
-struct GfxOpts { bool vsync = true; int msaa = 4; int shadow = 2048; float scale = 1; bool bloom = true; };
+struct GfxOpts { bool vsync = true; int msaa = 4; int shadow = 2048; float scale = 1; bool bloom = true; bool bump = true; };
 
 struct Renderer {
     std::string api, device; bool integrated = false; std::vector<int> tris; // triangles par maillage (statistiques)
@@ -38,6 +38,8 @@ struct Renderer {
     virtual int createMesh(const std::vector<Vtx>& v, const std::vector<u32>& i) = 0;
     virtual void destroyMesh(int id) = 0;
     virtual void setTexArray(int size, int layers, const std::vector<std::vector<u8>>& mips) = 0; // un bloc par niveau, toutes couches
+    virtual int createMaterial(int w, int h, const std::vector<std::vector<u8>>& albedo, const std::vector<std::vector<u8>>& normal) = 0; // niveaux RGBA ; rend un identifiant (0 = aucun)
+    virtual void setNormalArray(int size, int layers, const std::vector<std::vector<u8>>& mips) = 0;
     virtual void setUITex(int slot, int w, int h, const u8* rgbaData) = 0;                         // 0 = police, 1 = images
     virtual void render(FrameData& f, int w, int h) = 0;
     static constexpr int kFrameBuf = 12 << 20;

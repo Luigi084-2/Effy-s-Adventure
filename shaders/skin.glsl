@@ -1,6 +1,6 @@
 UBO(1) uniform Bones { vec4 bones[120]; };
 layout(location=0) in vec3 aP; layout(location=1) in vec3 aN; layout(location=2) in vec4 aC;
-layout(location=3) in vec4 aB; layout(location=4) in vec4 aW; layout(location=5) in float aM;
+layout(location=3) in vec4 aB; layout(location=4) in vec4 aW; layout(location=5) in float aM; layout(location=6) in vec2 aT;
 void place(out vec3 wp, out vec3 wn){
   vec3 p=aP, n=aN;
   if(EXTRA.x>0.5){

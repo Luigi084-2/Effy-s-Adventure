@@ -9,18 +9,19 @@ Un matin, l'ordinateur d'Effy reçoit un message de Mars. Crados, un gorille gé
 
 | | |
 |---|---|
-| ![Valclair](docs/captures/valclair.jpg) | ![Mars](docs/captures/mars.jpg) |
-| ![Chine](docs/captures/chine.jpg) | ![Fleuve des Lucioles](docs/captures/fleuve.jpg) |
-| ![Combat](docs/captures/combat.jpg) | ![Crados](docs/captures/boss.jpg) |
-| ![Nevada](docs/captures/nevada.jpg) | ![Dialogue](docs/captures/dialogue.jpg) |
+| ![La famille d'Effy](docs/captures/famille.jpg) | ![Une échelle à Valclair](docs/captures/echelle.jpg) |
+| ![La Grande Muraille](docs/captures/escalier.jpg) | ![Le Cœur du Vide](docs/captures/vide.jpg) |
+| ![Combat](docs/captures/combat.jpg) | ![Arésia, sur Mars](docs/captures/mars.jpg) |
+| ![Forêt de Bambous](docs/captures/chine.jpg) | ![Fleuve des Lucioles](docs/captures/fleuve.jpg) |
 
 ## Le jeu
 
 - **Quatre régions** : la campagne, Mars, la Chine et le désert du Nevada. 40 zones, plus une tour de 50 étages.
+- **Des lieux en relief** : escaliers, échelles, ponts suspendus, terrasses et ravins. Les plus beaux coffres sont souvent en hauteur.
 - **Combats au tour par tour** à jauges de temps. Les ennemis se voient sur la carte et peuvent être évités.
 - **Sphères magiques** à poser dans les armes. Elles grandissent au combat et apprennent de nouveaux sorts.
 - **Boutiques, coffres, quêtes, bestiaire**, et des niveaux jusqu'à 99.
-- **Dialogues en français** et une musique par région.
+- **Dialogues en français** et treize musiques orchestrées, dont une par région.
 - **Trois difficultés**, de facile à relevée, modifiables à tout moment.
 
 ## Installer
@@ -60,10 +61,10 @@ Sous Linux, il faut les paquets de développement de X11, Wayland et OpenGL (lis
 
 ## Participer
 
-Les dialogues et les zones sont de simples fichiers texte : voir [docs/CREER.md](docs/CREER.md). Traductions, corrections et nouvelles régions sont les bienvenues.
+Les dialogues et les zones sont de simples fichiers texte. Les modèles (GLB), textures (JPG, PNG), musiques (OGG) et bruitages (WAV) se remplacent sans recompiler : voir [docs/CREER.md](docs/CREER.md). Traductions, corrections et nouvelles régions sont les bienvenues.
 
 ## Crédits
 
 Idée, histoire et personnages : **Luigi Laplace**. D'après et pour **Effy**.
-Programmation, musiques et décors réalisés avec Claude.
+Programmation, modèles, musiques et décors réalisés avec Claude. Instruments : banque de sons FluidR3.
 Licence [GPL-3.0](LICENSE). Composants tiers : [THIRD_PARTY.md](THIRD_PARTY.md).

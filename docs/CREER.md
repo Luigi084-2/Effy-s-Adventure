@@ -1,6 +1,24 @@
 # Modifier ou agrandir l'aventure
 
-Deux fichiers texte, dans `data/`, contiennent les zones et toute l'histoire. Il suffit de les modifier et de relancer le jeu : pas besoin de recompiler.
+Tout est dans `data/`. Il suffit de modifier un fichier et de relancer le jeu : pas besoin de recompiler.
+
+| Dossier ou fichier | Contenu |
+|---|---|
+| `histoire.txt`, `zones.txt` | Dialogues, scènes et description des lieux |
+| `modeles/heros`, `habitants`, `ennemis` | Personnages animés (GLB, avec squelette et textures) |
+| `modeles/decor`, `modeles/objets` | Arbres, maisons, coffres, armes… (GLB) |
+| `textures` | Matières (`herbe.jpg`), leur relief (`herbe_relief.jpg`), visages et portraits |
+| `musique`, `sons` | Musiques (OGG) et bruitages (WAV ou OGG) |
+| `zones` | Terrain, décor et chemins préparés pour chaque zone |
+
+## Remplacer un modèle, une texture ou une musique
+
+Garde le même nom de fichier.
+
+- **Modèles** : les GLB s'ouvrent dans Blender. Pour un personnage, garde les os `os_00`, `os_01`… et les propriétés du maillage : les animations s'en servent. Le maillage qui finit par `_leger` est la version affichée de loin.
+- **Décors** : le nom du matériau choisit la texture (`bois`, `roche`, `tuile`, `herbe`…). Le modèle est posé sur le sol, à l'origine.
+- **Textures** : carrées, 1024 × 1024.
+- **Musiques** : le fichier entier tourne en boucle. Pour garder une introduction, note dans `musique/boucles.txt` la seconde où reprendre.
 
 ## `data/histoire.txt` : dialogues et scènes
 
@@ -53,6 +71,16 @@ coffres sante*3 feu effy4
 avant bois
 apres collines
 ```
+
+Après avoir ajouté une zone, ou changé son `biome`, sa `graine`, sa `longueur`, sa `taille` ou ses `branches`, il faut préparer son terrain avec l'outil « fabrique » :
+
+```
+cmake -S . -B build -DEFFY_FABRIQUE=ON
+cmake --build build
+./build/fabrique zones data ma_foret
+```
+
+L'outil trace les chemins, les escaliers, les échelles et les ponts, puis vérifie que tout est accessible. `fabrique verif data` contrôle toutes les zones. Il refait aussi le reste : `modeles`, `textures`, `decor`, `objets`, `sons`. Les musiques viennent de `tools/fabrique/musique.py`.
 
 - `graine` : un nombre au hasard ; le changer donne un autre tracé.
 - `biome` : campagne, foret, collines, marais, chateau, grotte, clairiere, mars, marsville, serre, glace, cristal, ruines, volcan, ruche, chineville, bambou, riziere, fleuve, lanternes, montagne, neige, muraille, jardin, temple, nevadaville, sel, fantome, canyon, mine, nuit, base, memoire, vide, tour.

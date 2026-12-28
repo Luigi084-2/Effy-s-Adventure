@@ -2,6 +2,7 @@
 #define UBO(b) layout(std140,set=0,binding=b)
 #define TEX(b) layout(set=0,binding=b)
 #define IO(n) layout(location=n)
+#define TEX1(b) layout(set=1,binding=b)
 layout(push_constant) uniform PC{ mat4 model; vec4 tint; vec4 extra; } pc;
 #define MODEL pc.model
 #define TINT pc.tint
@@ -12,6 +13,7 @@ layout(push_constant) uniform PC{ mat4 model; vec4 tint; vec4 extra; } pc;
 #define UBO(b) layout(std140)
 #define TEX(b)
 #define IO(n)
+#define TEX1(b)
 uniform mat4 MODEL; uniform vec4 TINT; uniform vec4 EXTRA;
 #define FIXCLIP(p)
 #define FLIPV(v) (v)

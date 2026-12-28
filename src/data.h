@@ -43,3 +43,4 @@ struct GameData { std::map<std::string, ZoneDef> zones; std::vector<std::string>
 extern GameData GD;
 bool evalCond(const Save& s, const std::string& c, int choice = 0);
 ZoneDef towerZone(int floor);
+std::string modelFile(const std::string& id); // identifiant interne -> fichier dans data/modeles
