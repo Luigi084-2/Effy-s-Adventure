@@ -32,4 +32,6 @@ The game's text is currently in French. Dialogue and areas are plain text files;
 
 Build: `cmake -S . -B build -DCMAKE_BUILD_TYPE=Release && cmake --build build`
 
+<p align="center"><img src="docs/studio.jpg" width="420" alt="RezoPC"></p>
+
 A game by **Luigi LAPLACE**. Story: **Justine Francart**. Studio: **RezoPC**. Programming, models, music and scenery made with Claude. Instruments: FluidR3 soundfont. Licence: [GPL-3.0](LICENSE).

@@ -75,6 +75,8 @@ Les dialogues et les zones sont de simples fichiers texte. Les modèles (GLB), t
 
 ## Crédits
 
+<p align="center"><img src="docs/studio.jpg" width="420" alt="Studio RezoPC"></p>
+
 Un jeu de **Luigi LAPLACE**. Scénario : **Justine Francart**. Studio : **RezoPC**. D'après et pour **Effy**.
 Programmation, modèles, musiques et décors réalisés avec Claude. Instruments : banque de sons FluidR3.
 Licence [GPL-3.0](LICENSE). Composants tiers : [THIRD_PARTY.md](THIRD_PARTY.md).

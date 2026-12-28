@@ -12,5 +12,5 @@ static void modeles(const std::string& data, const std::string& filtre) {
 }
 int main(int c, char** v) {
     std::string quoi = c > 1 ? v[1] : "tout", data = c > 2 ? v[2] : "data", f = c > 3 ? v[3] : "", err; if (!GD.load(data, err)) { fprintf(stderr, "%s\n", err.c_str()); return 1; } bool t = quoi == "tout"; if (t || quoi == "modeles" || quoi == "textures" || quoi == "decor") gTex = makeTextures(1024);
-    if (t || quoi == "textures") fabriquerTextures(data); if (t || quoi == "modeles") modeles(data, f); if (t || quoi == "objets") fabriquerObjets(data); if (t || quoi == "decor") fabriquerDecor(data); if (t || quoi == "sons") fabriquerSons(data); if (t || quoi == "zones" || quoi == "verif") if (!fabriquerZones(data, f, quoi == "verif")) return 2; return 0;
+    if (t || quoi == "textures") fabriquerTextures(data); if (t || quoi == "modeles") modeles(data, f); if (t || quoi == "objets") fabriquerObjets(data); if (quoi == "logo") fabriquerLogo(f.empty() ? "tools/fabrique/logo/RezoPC_Logo.stl" : f, data); if (t || quoi == "decor") fabriquerDecor(data); if (t || quoi == "sons") fabriquerSons(data); if (t || quoi == "zones" || quoi == "verif") if (!fabriquerZones(data, f, quoi == "verif")) return 2; return 0;
 }

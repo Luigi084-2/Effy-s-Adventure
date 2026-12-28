@@ -104,6 +104,8 @@ Une `boutique` sans aucun article devient une forge : on n'y fait qu'améliorer 
 
 Chaque fiche commence par `[identifiant] Titre`, suivie de ses lignes de texte. `page carte` (ou `equipement`, `spheres`, `equipe`, `quetes`) ajoute le bouton « Montre-moi ». `{ok}`, `{menu}`, `{carte}` et les autres touches entre accolades affichent la touche réglée par le joueur.
 
+Le logo d'ouverture vient de `tools/fabrique/logo/RezoPC_Logo.stl` : `fabrique logo data` refait le modèle après une modification.
+
 Les armes, objets, sphères et ennemis sont dans `src/data.cpp`.
 
 ## Vérifier

@@ -1,6 +1,8 @@
 # Journal des versions
 
 ## 0.5.1
+- Ouverture : le logo du studio RezoPC en 3D sur fond noir, avec son accord sonore ; une touche suffit pour passer
+- Écran-titre : Timéo et Aurora rejoignent l'équipe
 - Générique : un jeu de Luigi LAPLACE, scénario de Justine Francart, studio RezoPC
 
 ## 0.5.0
