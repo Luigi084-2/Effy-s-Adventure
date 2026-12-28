@@ -1,0 +1,21 @@
+#include <winver.h>
+1 ICON "@CMAKE_SOURCE_DIR@/packaging/windows/effy.ico"
+1 VERSIONINFO
+FILEVERSION @PROJECT_VERSION_MAJOR@,@PROJECT_VERSION_MINOR@,@PROJECT_VERSION_PATCH@,0
+PRODUCTVERSION @PROJECT_VERSION_MAJOR@,@PROJECT_VERSION_MINOR@,@PROJECT_VERSION_PATCH@,0
+BEGIN
+ BLOCK "StringFileInfo"
+ BEGIN
+  BLOCK "040C04B0"
+  BEGIN
+   VALUE "FileDescription", "Effy's Adventure"
+   VALUE "ProductName", "Effy's Adventure"
+   VALUE "CompanyName", "Luigi Laplace"
+   VALUE "LegalCopyright", "Luigi Laplace, GPL-3.0"
+  END
+ END
+ BLOCK "VarFileInfo"
+ BEGIN
+  VALUE "Translation", 0x040C, 1200
+ END
+END

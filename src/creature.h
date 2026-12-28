@@ -1,0 +1,20 @@
+// Personnages et ennemis : squelette, maillage généré, animations procédurales (pieds posés au sol).
+#pragma once
+#include "meshgen.h"
+#include <string>
+#include <functional>
+enum class Rig { Biped, Quad, Insect, Serpent };
+enum class Act { None, Attack, Shoot, Cast, Hit, KO, Victory, Defend, Talk, Item, Rise };
+struct Model {
+    std::string id; Rig rig = Rig::Biped; int mesh = -1, n = 0; int parent[BONES]; vec3 rest[BONES]; float height = 1.3f, radius = .35f, scale = 1;
+    float l1 = 0, l2 = 0, hipY = 0, ankle = 0; bool sword = false, gun = false, ape = false, wings = false, cobra = false, tailSting = false, claws = false; float legSpan = 0, segLen = 0; int nseg = 0; vec3 headC; MeshData cpu;
+};
+struct Anim {
+    float t = 0, phase = 0, speed = 0, spd = 0, walk = 0, blink = 0, nextBlink = 2; Act act = Act::None; float actT = 0, actLen = 1; float look = 0, lagX = 0, lagZ = 0, turn = 0, prevYaw = 0; bool armed = false, ready = false, talking = false, happy = false; int variant = 0; float hurt = 0; vec3 hop;
+    void play(Act a, float len, int var = 0) { act = a; actT = 0; actLen = len; variant = var; }
+    void update(const Model& m, float dt, float yaw);
+};
+struct PoseOut { mat4 weapon; vec3 head, center; int face = 0; };
+void poseModel(const Model& m, const Anim& a, mat4 world, std::vector<vec4>& bones, PoseOut& out); // ajoute BONES*3 vec4
+Model makeModel(const std::string& id, float detail); // ids : effy belle maurice vicky fox crados, pnj:*, monstre:*
+MeshData makeWeapon(int style, vec3 blade, vec3 guard);  // 0 épée, 1 pistolet

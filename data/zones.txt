@@ -1,0 +1,636 @@
+# Zones du jeu. Modifiable sans recompiler. Voir docs/CREER.md pour la liste des mots reconnus.
+region terre
+
+zone chambre
+nom Chambre d'Effy
+biome chambre
+type interieur
+musique titre
+arrivee reveil
+apres valclair ordinateur
+pnj belle belle -1.2,1.4 90 belle_dort Belle
+declencheur 2.5,-0.9 1.7 ordinateur si reveil
+
+zone valclair
+nom Valclair, le village
+biome campagne
+type ville
+niveau 1
+graine 11
+taille 27
+avant chambre
+apres bois ordinateur
+arrivee arrivee_valclair
+coffres sante*2 sous*50
+pnj maman pnj:d -4.5,15 160 maman Maman
+pnj marcel pnj:c 4.2,3.5 200 marcel Papi Marcel
+pnj odette pnj:b -9,-2 90 boutique_valclair Odette, l'épicière
+pnj basile pnj:a 9.5,-6 250 basile Basile, le forgeron
+pnj timeo pnj:j 6,11 220 timeo Timéo
+pnj lison pnj:b -7,-12 40 lison Lison
+
+zone bois
+nom Bois des Murmures
+biome foret
+niveau 1
+graine 24
+longueur 10
+branches 4
+groupes 11
+ennemis scarapince zonzonne gribouillon
+coffres feu sante*2 champignon soin sous*80 plume
+avant valclair
+apres collines
+arrivee tuto_combat
+boss scarabaron boss_scarabaron
+
+zone collines
+nom Collines du Vieux Moulin
+biome collines
+niveau 3
+graine 37
+longueur 11
+branches 4
+groupes 12
+ennemis zonzonne couleuvrille gribouillon scarapince
+coffres sante*3 champignon foudre pouvoir sous*150
+avant bois
+apres marais
+arrivee arrivee_collines
+pnj meunier pnj:c p:0.45 90 meunier Le meunier Anselme
+
+zone marais
+nom Marais des Chandelles
+biome marais
+niveau 4
+graine 311
+longueur 10
+branches 4
+groupes 11
+ennemis lumioche vasouille couleuvrille
+coffres sante*3 vent sous*200 antidote*3
+avant collines
+apres chateau
+arrivee arrivee_marais
+pnj lucette pnj:b p:0.5 90 lucette Lucette, la pêcheuse
+
+zone chateau
+nom Château des Courants d'Air
+biome chateau
+niveau 5
+graine 322
+longueur 11
+branches 5
+groupes 12
+ennemis fantomante lumioche scarapince
+coffres plume*2 barriere pouvoir*2 sante*4 sous*250
+avant marais
+apres grotte
+arrivee arrivee_chateau
+boss courantdair boss_courantdair
+
+zone grotte
+nom Grotte aux Échos
+biome grotte
+niveau 6
+graine 41
+longueur 11
+branches 5
+groupes 13
+ennemis chuchotis couleuvrille scarapince
+coffres glace champignon effy3 sante*3 pouvoir plume*2
+avant chateau
+apres clairiere
+arrivee arrivee_grotte
+boss grandecho boss_echo
+
+zone clairiere
+nom Clairière de l'étoile tombée
+biome clairiere
+niveau 7
+graine 52
+longueur 5
+branches 2
+groupes 5
+ennemis zonzonne couleuvrille chuchotis
+coffres pouvoir*2 vitalite
+avant grotte
+arrivee arrivee_clairiere
+
+region mars
+
+zone dunes
+nom Dunes de l'Arrivée
+biome mars
+niveau 8
+graine 63
+longueur 11
+branches 4
+groupes 12
+ennemis moustikraz cobrouille
+coffres sante*4 vent boulon sous*300 plume
+apres aresia
+arrivee arrivee_mars
+pnj maurice maurice p:0.12 180 maurice_mars Maurice si !maurice_la
+declencheur p:0.10 5 maurice_mars si !maurice_la
+boss geolier boss_geolier
+pnj vicky vicky fin 180 vicky_cage Vicky si maurice_la !vicky_la
+
+zone aresia
+nom Arésia, la cité aux dômes
+biome marsville
+type ville
+niveau 9
+graine 71
+taille 30
+avant dunes
+apres rouille aresia_vue
+arrivee arrivee_aresia
+coffres pouvoir*2 sous*400
+pnj ziloune alien:2 0,-5 0 ziloune Doyenne Ziloune
+pnj bloup alien:1 -10,2 90 boutique_aresia Bloup, le marchand
+pnj krik alien:3 11,-3 270 krik Krik, l'ingénieur
+pnj pim alien:0 7,10 200 pim Pim
+pnj nova alien:4 -8,-13 30 nova Nova
+pnj gorn alien:2 13,-12 300 gorn Gorn, chasseur retraité
+
+zone rouille
+nom Canyon de Rouille
+biome mars
+niveau 10
+graine 82
+longueur 12
+branches 5
+groupes 13
+ennemis rouillopode cobrouille moustikraz
+coffres vicky3 sante2*2 boulon terre pouvoir*2 plume
+avant aresia
+apres serres
+arrivee arrivee_rouille
+boss pincefer boss_pincefer
+pnj fox fox fin 180 fox_cage Fox si !fox_la
+
+zone serres
+nom Serres Suspendues
+biome serre
+niveau 12
+graine 96
+longueur 12
+branches 5
+groupes 14
+ennemis vrillon moustikraz rouillopode
+coffres maurice4 poison sante2*3 boulon sous*600 antidote*4
+avant rouille
+apres usine
+arrivee arrivee_serres
+pnj jardinier alien:0 p:0.5 90 jardinier Plume-de-Lune, jardinier
+
+zone usine
+nom Usine à Boulons
+biome base
+niveau 13
+graine 333
+longueur 12
+branches 5
+groupes 13
+ennemis boulonnard moustikraz rouillopode
+coffres pouvoir*3 garde sante2*3 sous*900 plume*2
+avant serres
+apres cristal
+musique mars
+arrivee arrivee_usine
+boss contremaitre boss_contremaitre
+
+zone cristal
+nom Mines de Cristal
+biome cristal
+niveau 14
+graine 107
+longueur 13
+branches 6
+groupes 14
+ennemis cristalope rouillopode vrillon
+coffres esprit belle4 pouvoir*3 sante2*3 plume*2 barriere
+avant usine
+apres glace
+arrivee arrivee_cristal
+declencheur p:0.55 5 cristal_memoire
+
+zone glace
+nom Mer de Glace
+biome glace
+niveau 16
+graine 344
+longueur 12
+branches 5
+groupes 13
+ennemis givrelle cristalope boulonnard
+coffres glace sante2*4 pouvoir*3 sous*1100 plume*2
+avant cristal
+apres ruines
+musique mars
+arrivee arrivee_glace
+pnj frimas alien:1 p:0.5 90 frimas Frimas, pêcheur sous la glace
+
+zone ruines
+nom Ruines des Anciens
+biome ruines
+niveau 17
+graine 118
+longueur 12
+branches 5
+groupes 14
+ennemis gardoscar cristalope cobrouille
+coffres fox4 reveil pouvoir2 sante2*4 sous*1200
+avant glace
+apres volcan
+arrivee arrivee_ruines
+boss gardien boss_gardien
+
+zone volcan
+nom Mont Olympe
+biome volcan
+niveau 18
+graine 355
+longueur 12
+branches 6
+groupes 13
+ennemis braisard cobrouille gardoscar
+coffres feu vicky4 pouvoir2 sante2*5 sous*1600 plume*2
+avant ruines
+apres ruche
+musique mars
+arrivee arrivee_volcan
+boss magmator boss_magmator
+
+zone ruche
+nom La Ruche écarlate
+biome ruche
+niveau 20
+graine 126
+longueur 13
+branches 6
+groupes 15
+ennemis ouvriere vrillon gardoscar
+coffres effy5 force pouvoir2 sante2*5 plume*3 garde
+avant volcan
+arrivee arrivee_ruche
+boss mandibulle boss_mandibulle
+
+region chine
+
+zone longyun
+nom Longyun, le village des nuages
+biome chineville
+type ville
+niveau 21
+graine 133
+taille 28
+apres bambous longyun_vue
+arrivee arrivee_longyun
+coffres sante2*3 sous*1500
+pnj wen pnj:f 0,-6 0 wen Maître Wen
+pnj meilin pnj:e -10,3 90 boutique_longyun Mei-Lin, la marchande
+pnj bao pnj:i 7,8 210 bao Bao
+pnj lan pnj:e 11,-6 280 lan Lan, la tisserande
+pnj huo pnj:f -9,-12 40 huo Vieux Huo
+
+zone bambous
+nom Forêt de Bambous
+biome bambou
+niveau 22
+graine 144
+longueur 13
+branches 5
+groupes 14
+ennemis mantefol serpentin rizicol
+coffres the maurice5 sante2*4 hate sous*2000
+avant longyun
+apres rizieres
+arrivee arrivee_bambous
+declencheur p:0.6 5 empreintes
+
+zone rizieres
+nom Rizières du Miroir
+biome riziere
+niveau 23
+graine 155
+longueur 13
+branches 5
+groupes 14
+ennemis rizicol mantefol jadelle
+coffres the belle5 pouvoir2*2 sante2*5 drain
+avant bambous
+apres fleuve
+arrivee arrivee_rizieres
+pnj paysan pnj:f p:0.4 90 paysan Tonton Riz
+
+zone fleuve
+nom Fleuve des Lucioles
+biome fleuve
+niveau 24
+graine 366
+longueur 12
+branches 5
+groupes 13
+ennemis luciolune rizicol serpentin
+coffres sante2*5 pouvoir2*2 poison sous*3000
+avant rizieres
+apres lanternes
+musique chine
+arrivee arrivee_fleuve
+pnj passeur pnj:f p:0.45 90 passeur Le passeur Yu
+
+zone lanternes
+nom Grotte des Mille Lanternes
+biome lanternes
+niveau 26
+graine 377
+longueur 12
+branches 6
+groupes 13
+ennemis lanterneuse encensoir luciolune
+coffres feu esprit sante3 pouvoir2*2 plume*3 sous*3500
+avant fleuve
+apres jade
+musique chine
+arrivee arrivee_lanternes
+boss merelanterne boss_merelanterne
+
+zone jade
+nom Monts de Jade
+biome montagne
+niveau 27
+graine 166
+longueur 14
+branches 6
+groupes 15
+ennemis jadelle brumelin serpentin
+coffres the vicky5 fortune sante3 pouvoir2*2 plume*3
+avant lanternes
+apres neige
+arrivee arrivee_jade
+boss bananard boss_bananard
+
+zone neige
+nom Col des Neiges
+biome neige
+niveau 29
+graine 388
+longueur 12
+branches 5
+groupes 14
+ennemis flocriquet brumelin givrelle
+coffres maurice6 sante3 pouvoir2*3 sous*4200 plume*3
+avant jade
+apres muraille
+musique chine
+arrivee arrivee_neige
+declencheur p:0.5 5 bonhomme
+
+zone muraille
+nom Muraille des Brumes
+biome muraille
+niveau 30
+graine 177
+longueur 14
+branches 5
+groupes 15
+ennemis brumelin mantefol encensoir
+coffres fox6 vitesse sante3 pouvoir2*2 sous*4000
+avant neige
+apres jardin
+arrivee arrivee_muraille
+declencheur p:0.5 5 muraille_vue
+
+zone jardin
+nom Jardins de l'Empereur
+biome jardin
+niveau 32
+graine 399
+longueur 12
+branches 6
+groupes 14
+ennemis pivoinette mantefol encensoir
+coffres belle6 vitalite sante3*2 pouvoir2*2 sous*5000 elixir
+avant muraille
+apres temple
+musique chine
+arrivee arrivee_jardin
+pnj empereur pnj:f p:0.5 90 empereur Un très vieux jardinier
+
+zone temple
+nom Temple du Serpent-Monde
+biome temple
+niveau 33
+graine 188
+longueur 13
+branches 6
+groupes 15
+ennemis encensoir jadelle serpentin
+coffres effy7 sagesse sante3*2 pouvoir2*3 plume*3 elixir
+avant jardin
+arrivee arrivee_temple
+boss longsifflard boss_longsifflard
+
+region nevada
+
+zone dusty
+nom Dusty Creek
+biome nevadaville
+type ville
+niveau 34
+graine 199
+taille 28
+apres sel dusty_vu
+arrivee arrivee_dusty
+coffres sante3 sous*3000
+pnj rosa pnj:h 0,-6 0 rosa Shérif Rosa
+pnj hank pnj:g -10,2 90 boutique_dusty Hank, du bazar
+pnj billy pnj:j 8,8 200 billy Billy
+pnj jo pnj:g 11,-6 280 jo Vieux Jo
+pnj daisy pnj:h -8,-12 40 daisy Daisy
+
+zone sel
+nom Désert de Sel
+biome sel
+niveau 35
+graine 203
+longueur 14
+branches 5
+groupes 15
+ennemis scorpitre criquetaille crotalfred
+coffres pepite belle7 sante3*2 pouvoir2*2 sous*5000
+avant dusty
+apres fantome
+arrivee arrivee_sel
+
+zone fantome
+nom Silver Gulch, ville fantôme
+biome fantome
+niveau 36
+graine 410
+longueur 13
+branches 6
+groupes 14
+ennemis croquemitraille scorpitre ressassin
+coffres reveil sante3*2 pouvoir2*2 sous*7000 plume*3 terre
+avant sel
+apres canyon
+musique nevada
+arrivee arrivee_fantome
+boss crocfantome boss_crocfantome
+
+zone canyon
+nom Canyon des Coyotes
+biome canyon
+niveau 38
+graine 214
+longueur 14
+branches 6
+groupes 16
+ennemis crotalfred poussierat scorpitre
+coffres pepite vicky7 sante3*2 pouvoir2*3 plume*4 vitalite
+avant fantome
+apres lac
+arrivee arrivee_canyon
+declencheur p:0.5 5 feu_de_camp
+
+zone lac
+nom Lac Asséché
+biome sel
+niveau 39
+graine 421
+longueur 13
+branches 5
+groupes 14
+ennemis poussierat criquetaille antennard
+coffres fox7 sante3*2 pouvoir2*3 sous*8000 elixir
+avant canyon
+apres mine
+musique nevada
+arrivee arrivee_lac
+declencheur p:0.55 5 epave
+
+zone mine
+nom Mine du Coyote
+biome mine
+niveau 41
+graine 225
+longueur 14
+branches 6
+groupes 16
+ennemis poussierat agentcafard criquetaille
+coffres pepite maurice8 sante3*2 pouvoir2*3 garde sous*8000
+avant lac
+apres radar
+arrivee arrivee_mine
+boss coyotaupe boss_coyotaupe
+
+zone radar
+nom Station Radar 7
+biome nuit
+niveau 42
+graine 432
+longueur 13
+branches 6
+groupes 15
+ennemis antennard agentcafard croquemitraille
+coffres sagesse sante3*3 pouvoir2*3 plume*4 sous*9000 vitesse
+avant mine
+apres zone52
+musique nevada
+arrivee arrivee_radar
+declencheur p:0.85 6 antenne
+
+zone zone52
+nom Zone 52
+biome base
+niveau 44
+graine 236
+longueur 15
+branches 6
+groupes 17
+ennemis agentcafard neantule scorpitre
+coffres fox8 force sante3*3 elixir pouvoir2*4 plume*4
+avant radar
+apres soussol
+arrivee arrivee_zone52
+declencheur p:0.45 5 labo
+boss colonel boss_colonel
+
+zone soussol
+nom Sous-sols de la Zone 52
+biome base
+niveau 46
+graine 443
+longueur 13
+branches 6
+groupes 15
+ennemis agentcafard neantule ressassin
+coffres effy7 drain sante3*3 pouvoir2*4 elixir sous*12000
+avant zone52
+apres rivage
+musique nevada
+arrivee arrivee_soussol
+pnj cafardeau alien:3 p:0.5 90 stagiaire Le stagiaire
+
+zone rivage
+nom Rivage du Vide
+biome vide
+niveau 47
+graine 454
+longueur 13
+branches 5
+groupes 15
+ennemis neantule oubliette ressassin
+coffres sante3*4 pouvoir2*4 plume*4 force elixir
+avant soussol
+apres memoire
+musique nevada
+arrivee arrivee_rivage
+declencheur p:0.5 5 rivage_etoile
+
+zone memoire
+nom La Fusée des souvenirs
+biome memoire
+niveau 49
+graine 465
+longueur 13
+branches 6
+groupes 15
+ennemis oubliette vipernoir neantule
+coffres maurice8 vicky8 sante3*4 pouvoir2*4 elixir*2 garde
+avant rivage
+apres coeur
+musique nevada
+arrivee arrivee_memoire
+declencheur p:0.45 5 hublot
+boss oubli boss_oubli
+
+zone coeur
+nom Le Cœur du Vide
+biome vide
+niveau 51
+graine 247
+longueur 15
+branches 5
+groupes 16
+ennemis neantule vipernoir agentcafard
+coffres effy8 elixir*2 sante3*4 pouvoir2*4 belle8
+avant memoire
+arrivee arrivee_coeur
+boss crados boss_crados
+
+boutique valclair L'épicerie d'Odette
+vend sante pouvoir antidote plume effy2 belle2 soin feu
+boutique valclair2 L'épicerie d'Odette
+vend sante sante2 pouvoir antidote plume effy2 belle2 effy3 belle3 soin feu glace foudre vitalite
+boutique aresia Chez Bloup, tout neuf ou presque
+vend sante sante2 pouvoir antidote plume effy3 belle3 maurice2 maurice3 vicky2 vicky3 soin glace foudre vent
+boutique aresia2 Chez Bloup, tout neuf ou presque
+vend sante sante2 pouvoir antidote plume effy4 belle4 maurice4 vicky4 fox2 fox3 fox4 soin feu glace foudre vent terre vitalite esprit
+boutique longyun La maison des Mille Thés
+vend sante sante2 pouvoir pouvoir2 antidote plume effy5 belle5 maurice5 vicky5 fox5 effy6 belle6 maurice6 vicky6 fox6 soin vent terre reveil barriere hate garde
+boutique dusty Bazar de Hank
+vend sante2 sante3 pouvoir pouvoir2 antidote plume effy7 belle7 maurice7 vicky7 fox7 effy8 belle8 maurice8 vicky8 fox8 reveil hate force sagesse vitesse drain echo

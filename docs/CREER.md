@@ -1,0 +1,67 @@
+# Modifier ou agrandir l'aventure
+
+Deux fichiers texte, dans `data/`, contiennent les zones et toute l'histoire. Il suffit de les modifier et de relancer le jeu : pas besoin de recompiler.
+
+## `data/histoire.txt` : dialogues et scènes
+
+```
+@ma_scene
+effy: Bonjour !
+belle(joie): Miaou.
+*: Une phrase du narrateur.
+wen|Voix lointaine: Le nom affiché peut être changé après la barre.
+> donne sante 3
+```
+
+- `@nom` commence une scène.
+- `qui: texte` fait parler quelqu'un. `(joie)` et `(peur)` changent son attitude.
+- `> commande` agit sur le jeu.
+
+| Commande | Effet |
+|---|---|
+| `si condition` … `sinon` … `fin` | Choix selon l'avancement (voir plus bas) |
+| `drapeau a b`, `efface a` | Note ou oublie un évènement |
+| `donne objet nombre`, `retire objet nombre` | Objets, armes, sphères ou `sous` |
+| `rejoint personnage` | Ajoute un héros à l'équipe |
+| `combat ennemi1 ennemi2` | Lance un combat ; la scène continue après la victoire |
+| `boutique nom`, `voyage` | Ouvre une boutique, ou la carte du vaisseau |
+| `quete id Titre`, `quete_finie id` | Quêtes |
+| `objectif texte` | Texte affiché en haut de l'écran |
+| `soin` | Rend les PV et les PM |
+| `aller zone x,z;angle` | Change de zone |
+| `choix Oui \| Non` | Pose une question (`si choix=1`, `si choix=2`) |
+| `musique nom`, `son nom`, `attendre 1.5` | Ambiance |
+| `noir`, `blanc`, `clair`, `tremble` | Effets d'écran |
+| `anim qui victoire` | Animation : `victoire`, `magie`, `coup` |
+| `scene nom` | Passe à une autre scène |
+
+Conditions : `drapeau`, `!drapeau`, `tue:zonzonne>=10`, `objet:the>=3`, `niveau>=20`, `sous>=500`, `tour>=50`. Plusieurs conditions sur la même ligne doivent toutes être vraies.
+
+## `data/zones.txt` : lieux
+
+```
+zone ma_foret
+nom Ma forêt à moi
+biome foret
+niveau 12
+graine 77
+longueur 10
+branches 4
+groupes 12
+ennemis zonzonne gribouillon
+coffres sante*3 feu effy4
+avant bois
+apres collines
+```
+
+- `graine` : un nombre au hasard ; le changer donne un autre tracé.
+- `biome` : campagne, foret, collines, marais, chateau, grotte, clairiere, mars, marsville, serre, glace, cristal, ruines, volcan, ruche, chineville, bambou, riziere, fleuve, lanternes, montagne, neige, muraille, jardin, temple, nevadaville, sel, fantome, canyon, mine, nuit, base, memoire, vide, tour.
+- `pnj id modele endroit angle scene Nom affiché si condition`
+- `declencheur endroit rayon scene si condition`
+- `endroit` : `x,z`, `p:0.5` (au milieu du chemin), `b:0` (bout d'une branche) ou `fin`.
+
+Les armes, objets, sphères et ennemis sont dans `src/data.cpp`.
+
+## Vérifier
+
+`effys-adventure --automate` fait jouer toute l'histoire par un automate, sans image, en quelques secondes. Il signale l'endroit où l'histoire se bloque, ainsi que la durée et le niveau dans chaque zone. `--automate --tour` fait de même pour la Tour des Étoiles, et `--difficulte 0`, `1` ou `2` change la difficulté.

@@ -1,0 +1,23 @@
+<p align="center"><img src="docs/icone.png" width="180" alt="Effy's Adventure"></p>
+<h1 align="center">Effy's Adventure</h1>
+<p align="center"><b>A little girl, a sword, and a whole universe to save.</b><br>A free 3D role-playing game for Windows and Linux, by <b>Luigi Laplace</b>, for Effy</p>
+<p align="center"><a href="../../releases/latest"><b>Download</b></a> · <a href="README.md">Français</a></p>
+
+![Title screen](docs/captures/titre.jpg)
+
+One morning, Effy's computer receives a message from Mars: Crados, a giant gorilla, wants to put out every star. Effy takes down her great-grandmother's sword and sets off with Belle the cat, Maurice the alien, Vicky the terrier and Fox the fox.
+
+- Four regions (countryside, Mars, China, Nevada), 40 areas and a 50-floor tower
+- Turn-based battles with time gauges; enemies are visible on the map
+- Magic spheres that fit into weapons and grow with you; levels up to 99
+- Vulkan renderer with OpenGL 3.3 fallback, from integrated graphics to high-end cards
+- Xbox controller or keyboard and mouse, fully remappable
+- Automatic updates on Windows, deb and rpm
+
+The game's text is currently in French. Dialogue and areas are plain text files (see [docs/CREER.md](docs/CREER.md)), and translations are welcome.
+
+![Battle](docs/captures/combat.jpg)
+
+Build: `cmake -S . -B build -DCMAKE_BUILD_TYPE=Release && cmake --build build`
+
+Idea, story and characters: **Luigi Laplace**. Programming, music and scenery made with Claude. Licence: [GPL-3.0](LICENSE).

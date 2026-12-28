@@ -1,0 +1,92 @@
+name: Compilation et publication
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  linux:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Outils
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ninja-build rpm libx11-dev libxext-dev libxrandr-dev libxcursor-dev libxi-dev libxfixes-dev libxss-dev libxtst-dev libwayland-dev libxkbcommon-dev wayland-protocols libdecor-0-dev libegl1-mesa-dev libgl1-mesa-dev libasound2-dev libpulse-dev libpipewire-0.3-dev libdbus-1-dev libudev-dev
+      - name: Compiler
+        run: |
+          cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DEFFY_REPO=${{ github.repository }}
+          cmake --build build
+      - name: Terminer le jeu avec l'automate
+        run: |
+          ./build/effys-adventure --automate --difficulte 0 | tail -3
+          ./build/effys-adventure --automate --difficulte 2 | tail -3
+          ./build/effys-adventure --automate --tour | tail -2
+        shell: bash
+      - name: Paquets deb et rpm
+        run: cd build && cpack -G "DEB;RPM"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: linux
+          path: |
+            build/*.deb
+            build/*.rpm
+          if-no-files-found: error
+  windows:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Outils
+        run: sudo apt-get update && sudo apt-get install -y ninja-build mingw-w64 nsis
+      - name: Compiler pour Windows
+        run: |
+          cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_TOOLCHAIN_FILE=packaging/windows/mingw.cmake -DEFFY_REPO=${{ github.repository }}
+          cmake --build build
+          x86_64-w64-mingw32-strip build/effys-adventure.exe
+      - name: Installateur
+        run: |
+          V=$(sed -n 's/^project(EffysAdventure VERSION \([0-9.]*\).*/\1/p' CMakeLists.txt)
+          mkdir -p sortie
+          makensis -V2 -DVERSION=$V -DSRC=$PWD -DBIN=$PWD/build -DOUT=$PWD/sortie/Effys-Adventure-Setup-$V.exe packaging/windows/effy.nsi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows
+          path: sortie/*.exe
+          if-no-files-found: error
+  essai-windows:
+    needs: windows
+    runs-on: windows-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: windows
+      - name: Installer puis terminer le jeu avec l'automate
+        shell: pwsh
+        run: |
+          $setup = Get-ChildItem *.exe | Select-Object -First 1
+          Start-Process $setup.FullName -ArgumentList '/S' -Wait
+          $exe = "$env:ProgramFiles\Effys Adventure\effys-adventure.exe"
+          $p = Start-Process $exe -ArgumentList '--automate' -Wait -PassThru
+          if ($p.ExitCode -ne 0) { throw "L'automate n'a pas terminé le jeu (code $($p.ExitCode))" }
+  publication:
+    needs: [linux, windows, essai-windows]
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: paquets
+          merge-multiple: true
+      - name: Publier si la version est nouvelle
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          V=$(sed -n 's/^project(EffysAdventure VERSION \([0-9.]*\).*/\1/p' CMakeLists.txt)
+          if gh release view "v$V" >/dev/null 2>&1; then echo "La version $V est déjà publiée."; exit 0; fi
+          awk -v v="$V" '/^## /{if(f)exit; f=($2==v); next} f' CHANGELOG.md > notes.md
+          gh release create "v$V" --target "$GITHUB_SHA" --title "Effy's Adventure $V" --notes-file notes.md paquets/*

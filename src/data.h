@@ -1,0 +1,45 @@
+// Règles et contenus : objets, armes, sphères magiques, ennemis, zones, histoire.
+#pragma once
+#include <string>
+#include <vector>
+#include <map>
+#include <set>
+#include "mathx.h"
+enum Elem { E_NONE, E_FEU, E_GLACE, E_FOUDRE, E_VENT, E_TERRE, E_POISON, E_SOIN };
+const char* elemName(int e);
+enum class Kind { Heal, HealMp, Revive, Cure, Key, Full };
+struct ItemDef { std::string id, name, desc; Kind kind; int power, price; };
+struct WeaponDef { std::string id, name, desc; int who, atk, mag, slots, price; u32 c1, c2; };
+struct Spell { std::string name; int elem = 0; float power = 0; int mp = 0; bool all = false; int kind = 0; }; // kind : 0 attaque 1 soin 2 réveil 3 barrière 4 hâte 5 poison 6 drain 7 purge
+struct SphereDef { std::string id, name, desc; int elem, price; std::vector<int> ap; std::vector<Spell> spells; int passive; u32 col; }; // passive : 0 non 1 PV 2 PM 3 force 4 fortune 5 écho 6 vitesse 7 magie 8 garde
+struct EnemyDef { std::string id, name, shape; float hp, atk, def, spd, mag; int weak, resist; std::string special; int spElem; float xp, sous; std::string drop; float dropP; bool boss; int actions; };
+struct CharDef { std::string id, name, limit, limitDesc; float hp, mp, atk, def, mag, spd; };
+constexpr int NCHAR = 5;
+extern const CharDef CHARS[NCHAR];
+const std::vector<ItemDef>& items(); const std::vector<WeaponDef>& weapons(); const std::vector<SphereDef>& spheres(); const std::vector<EnemyDef>& enemies();
+const ItemDef* item(const std::string&); const WeaponDef* weapon(const std::string&); const SphereDef* sphere(const std::string&); const EnemyDef* enemy(const std::string&);
+int xpFor(int level); // expérience à gagner pour passer de level à level+1
+
+struct SphereInst { std::string id; int ap = 0; int owner = -1, slot = -1; int level() const; };
+struct Member { bool in = false; int level = 1, xp = 0, hp = 1, mp = 1; std::string weapon; float elan = 0; };
+struct Stats { int hp, mp, atk, def, mag, spd; float fortune = 1; bool echo = false; };
+struct Quest { std::string id, title; int state = 0; }; // 1 en cours, 2 terminée
+struct Save {
+    std::string zone = "chambre", entry = "debut", place, objective; Member m[NCHAR]; std::vector<int> party{0}; int sous = 60; std::map<std::string, int> inv; std::vector<std::string> arms; std::vector<SphereInst> sph; std::set<std::string> flags; std::map<std::string, int> kills, vars; std::vector<Quest> quests; double time = 0; int tower = 0; int battles = 0; std::string savedAt;
+    Stats stats(int who) const; bool has(const std::string& f) const { return flags.count(f) > 0; }
+    void give(const std::string& id, int n); void addSphere(const std::string& id); int slots(int who) const; int inSlot(int who, int slot) const; void equipWeapon(int who, const std::string& id); void setSphere(int inst, int who, int slot); std::vector<Spell> spellsOf(int who) const; int join(const std::string& id, int level); int maxLevel() const; bool gainXp(int who, int xp); void healAll();
+    std::string serialize() const; bool parse(const std::string& s);
+};
+struct NpcDef { std::string id, model, at, name, script, cond; float yaw = 0; bool sit = false; };
+struct ChestDef { std::string what; int n = 1; };
+struct TrigDef { std::string at, script, cond; float r = 4; };
+struct ZoneDef {
+    std::string id, name, biome, music, region, type = "donjon", prev, next, nextCond, prevCond, boss, bossScript; int level = 1, seed = 1, nodes = 8, branches = 3, groups = 8; float size = 24; std::vector<std::string> foes; std::vector<ChestDef> chests; std::vector<NpcDef> npcs; std::vector<TrigDef> trigs; bool save = true; std::string enter;
+};
+struct ShopDef { std::string id, name; std::vector<std::string> goods; };
+struct Line { int type; std::string a, b; int jump = -1; }; // 0 réplique (a = qui, b = texte), 1 commande (a = nom, b = suite)
+using Script = std::vector<Line>;
+struct GameData { std::map<std::string, ZoneDef> zones; std::vector<std::string> zoneOrder; std::map<std::string, ShopDef> shops; std::map<std::string, Script> scripts; bool load(const std::string& dir, std::string& err); };
+extern GameData GD;
+bool evalCond(const Save& s, const std::string& c, int choice = 0);
+ZoneDef towerZone(int floor);

@@ -1,0 +1,46 @@
+// Interface de rendu commune à Vulkan et OpenGL. Le jeu remplit un FrameData, le moteur choisi le dessine.
+#pragma once
+#include "mathx.h"
+#include <vector>
+#include <string>
+#include <memory>
+struct SDL_Window;
+
+struct Vtx { vec3 p, n; u32 col; u8 b[4]; u8 w[4]; float mat; };           // maillages (w[0] = sensibilité au vent si non animé)
+struct DVtx { vec3 p; vec2 uv; u32 col; float mode; vec4 ex; };             // interface et effets
+inline u32 rgba(float r, float g, float b, float a = 1) { auto c = [](float v) { return u32(clampf(v, 0, 1) * 255 + .5f); }; return c(r) | c(g) << 8 | c(b) << 16 | c(a) << 24; }
+inline u32 rgba(vec3 c, float a = 1) { return rgba(c.x, c.y, c.z, a); }
+inline vec3 hex(u32 h) { return {((h >> 16) & 255) / 255.f, ((h >> 8) & 255) / 255.f, (h & 255) / 255.f}; }
+
+struct FrameU {                       // std140, identique au bloc GLSL
+    mat4 vp, lvp, ivp;
+    vec4 cam, sunDir, sunCol, ambUp, ambDn, fog, skyTop, skyHor, misc, misc2, mount;
+    vec4 lpos[6], lcol[6];
+};
+enum { DF_NOSHADOW = 1, DF_BLEND = 2, DF_SHADOWONLY = 4 };
+struct DrawCmd { int mesh; mat4 model; vec4 tint{1, 1, 1, 0}; vec4 extra{0, 0, 0, 1}; int bone = -1; int flags = 0; }; // extra : animé, visage, éclat, opacité
+struct FrameData {
+    FrameU u; std::vector<DrawCmd> draws; std::vector<vec4> bones; // 3 vec4 par os, BONES os par personnage
+    std::vector<DVtx> fx, fxAdd, ui;                               // triangles
+    vec4 fade{0, 0, 0, 0}, post{0, 0, 1, 0};                       // couleur de fondu ; tourbillon, temps, halo, vignette
+    bool sky = true, present = true; std::vector<u8>* capture = nullptr; int capW = 0, capH = 0;
+    void clear() { draws.clear(); bones.clear(); fx.clear(); fxAdd.clear(); ui.clear(); }
+};
+constexpr int BONES = 40;
+struct GfxOpts { bool vsync = true; int msaa = 4; int shadow = 2048; float scale = 1; bool bloom = true; };
+
+struct Renderer {
+    std::string api, device; bool integrated = false; std::vector<int> tris; // triangles par maillage (statistiques)
+    int note(int id, size_t idx) { if (id >= int(tris.size())) tris.resize(id + 1); tris[id] = int(idx / 3); return id; }
+    virtual ~Renderer() = default;
+    virtual bool init(SDL_Window* w, const GfxOpts& o, std::string& err) = 0;
+    virtual void setOptions(const GfxOpts& o) = 0;
+    virtual int createMesh(const std::vector<Vtx>& v, const std::vector<u32>& i) = 0;
+    virtual void destroyMesh(int id) = 0;
+    virtual void setTexArray(int size, int layers, const std::vector<std::vector<u8>>& mips) = 0; // un bloc par niveau, toutes couches
+    virtual void setUITex(int slot, int w, int h, const u8* rgbaData) = 0;                         // 0 = police, 1 = images
+    virtual void render(FrameData& f, int w, int h) = 0;
+    static constexpr int kFrameBuf = 12 << 20;
+};
+std::unique_ptr<Renderer> createVulkan();
+std::unique_ptr<Renderer> createOpenGL();

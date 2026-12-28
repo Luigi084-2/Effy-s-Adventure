@@ -1,0 +1,19 @@
+#ifdef VULKAN
+#define UBO(b) layout(std140,set=0,binding=b)
+#define TEX(b) layout(set=0,binding=b)
+#define IO(n) layout(location=n)
+layout(push_constant) uniform PC{ mat4 model; vec4 tint; vec4 extra; } pc;
+#define MODEL pc.model
+#define TINT pc.tint
+#define EXTRA pc.extra
+#define FIXCLIP(p) p.y=-p.y; p.z=(p.z+p.w)*0.5;
+#define FLIPV(v) (1.0-(v))
+#else
+#define UBO(b) layout(std140)
+#define TEX(b)
+#define IO(n)
+uniform mat4 MODEL; uniform vec4 TINT; uniform vec4 EXTRA;
+#define FIXCLIP(p)
+#define FLIPV(v) (v)
+#endif
+UBO(0) uniform Frame { mat4 vp, lvp, ivp; vec4 cam, sunDir, sunCol, ambUp, ambDn, fog, skyTop, skyHor, misc, misc2, mount; vec4 lpos[6]; vec4 lcol[6]; };

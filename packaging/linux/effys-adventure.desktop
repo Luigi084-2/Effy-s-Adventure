@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Effy's Adventure
+GenericName=Jeu de rôle
+Comment=Une petite fille, une épée, et tout l'univers à sauver
+Exec=effys-adventure
+Icon=effys-adventure
+Terminal=false
+Categories=Game;RolePlaying;
+Keywords=rpg;effy;aventure;
+PrefersNonDefaultGPU=true
