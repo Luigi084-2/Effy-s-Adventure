@@ -1,5 +1,17 @@
 # Journal des versions
 
+## 0.5.4
+- Les scènes de l'histoire sont jouées, et plus seulement racontées : l'hologramme de Maurice, l'épée que Luigi décroche, le feu de camp dans la nuit, les animaux libérés, la fête sur Mars…
+- Les gardiens vaincus se relèvent et restent là tant qu'ils ont quelque chose à dire ; certains rapetissent ou s'éteignent
+- Les personnages regardent celui qui parle, et celui qui parle regarde celui à qui il répond ; l'équipe se place autour d'Effy
+- Les voix à distance apparaissent en hologramme
+- Caméra des dialogues : elle vise les visages, évite les obstacles et s'approche aussi dans les maisons et le vaisseau
+- L'Éteigneur Stellaire, une immense fleur de métal, se dresse derrière Crados ; le vaisseau est visible à Valclair
+- Nouveaux figurants : lapin, sanglier, oiseaux, héron, bonhomme de neige, Crados sans sa couronne
+- Histoire relue : traducteurs d'oreille pour que Timéo et Aurora comprennent les animaux, fragment de Chine, coordonnées de Mars, nom de la ville fantôme, promesse de Fox
+- Le bois près du village s'appelle Bois des Noisettes, pour ne plus le confondre avec la Forêt des Murmures, en Chine
+- Corrigé : Aurora tenait déjà son bâton avant de le recevoir ; portrait vide du lapin
+
 ## 0.5.3
 - Musiques réorchestrées pour un grand orchestre : mêmes mélodies, jusqu'à trente pistes par morceau, des cordes aux timbales, dans une même salle de concert
 - Chaque morceau progresse, du plus intime au plus ample, et dure plus longtemps ; les aigus sont adoucis et la guitare saturée a disparu des combats

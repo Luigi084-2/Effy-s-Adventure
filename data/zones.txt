@@ -12,6 +12,7 @@ arrivee reveil
 apres valclair cadeau
 sortie -5.4,14.2;253
 pnj belle belle -1.2,1.4 90 belle_dort Belle
+pnj deco_coussin objet:coussin -2.55,.55 0 rien Le coussin de Belle
 declencheur 2.5,-0.9 1.7 ordinateur si reveil !fin_histoire
 
 zone valclair
@@ -39,6 +40,7 @@ pnj timeo timeo 6,11 220 timeo Timéo si !inscription
 pnj timeo2 timeo 2.6,12.5 200 timeo_retour Timéo si retour_terre
 pnj aurora aurora 0.6,11.8 170 aurora Aurora si retour_terre
 pnj depart objet:panneau 12.5,12 230 depart_valclair Le vaisseau, posé derrière le village si pret_chine
+pnj nefposee objet:../decor/vaisseau_1 16.5,15 230 depart_valclair Le vaisseau si retour_terre
 pnj lison pnj:b -7,-12 40 lison Lison
 pnj ronron bete:chat 8.4,7.6 230 ronron Ronron, le chat d'Odette
 
@@ -53,7 +55,7 @@ pnj epee objet:epee_murale 0.6,-3.86 0 epee_mur Une vieille épée si !epee
 declencheur 4.4,2.9 1.0 auto_sortie_luigi
 
 zone bois
-nom Bois des Murmures
+nom Bois des Noisettes
 biome foret
 niveau 1
 graine 24
@@ -914,6 +916,8 @@ coffres elixir*3 sante3*5 pouvoir2*5 elixir*2
 avant generateurs
 musique final
 arrivee arrivee_eteigneur
+pnj deco_fleur objet:eteigneur loin:46 0 rien L'Éteigneur Stellaire si !crados_vaincu
+pnj deco_fleur2 objet:eteigneur_libre loin:46 0 rien La fleur de lumière si crados_vaincu
 boss crados boss_crados
 
 # ============================== BOUTIQUES ==============================

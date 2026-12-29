@@ -33,7 +33,9 @@ effy: Tu as entendu, toi aussi ? Ça vient de l'ordinateur.
 > son pc
 *: EXPÉDITEUR INCONNU — MESSAGE D'URGENCE INTERGALACTIQUE.
 effy: « Urgence intergalactique »… C'est sûrement encore une blague de Timéo.
-> anim effy magie
+> regarde 2.1,-3.2
+> apparait maurice maurice 1.72,-3.1 holo haut .92 ech .72 cap 25
+> eclat 1.72,-3.1 5affa0 40
 *: Effy ouvre le message. L'écran s'allume d'un coup, et un petit hologramme vert se met à flotter au-dessus du clavier.
 maurice|Hologramme(joie): Allô ? ALLÔ ? Ça marche ? Quelqu'un a ouvert ? Quelqu'un a OUVERT !
 effy(peur): Aaah ! Il y a un monsieur vert dans mon ordinateur !
@@ -50,17 +52,23 @@ effy: Moi ? Mais je suis une petite fille.
 maurice: Tu es la petite fille qui a ouvert le message. C'est déjà beaucoup.
 maurice: Oh ! Attends, Effy ! J'allais oublier ! J'ai quelque chose pour toi !
 > son glace
-> anim effy magie
+> regarde maurice
+> anim maurice magie
+> rayon maurice effy 5affa0
+> eclat effy 5affa0 50
 *: L'hologramme se met à briller. Une petite lumière verte traverse l'écran et enveloppe Effy, tout doucement, comme une couverture.
 effy: Ça chatouille ! Qu'est-ce que c'est ?
 maurice: Un pouvoir très spécial. Mais je ne te dirai pas lequel.
 effy: Oh, allez !
 maurice(joie): Tu le découvriras bien assez tôt !
 > son pc
+> regarde maurice
+> disparait maurice
 *: L'hologramme disparaît. La chambre redevient silencieuse.
 > attendre 0.6
 > musique zone
 > chapitre 2 Le cadeau mystérieux
+> va belle 1.2,.2
 *: Effy reste devant son ordinateur, la bouche ouverte. Derrière elle, Belle se redresse et s'étire.
 belle: Bon, c'est pas tout ça, mais ça fait un moment que j'attends mes croquettes !
 effy(peur): QUOI ?!
@@ -162,9 +170,15 @@ papa: Regarde tout ce que tu veux, mais ne tire pas sur le fil rouge. Ni sur le 
 > si !epee
 effy: Elle est encore plus belle que dans mon souvenir. Elle marche encore ?
 papa: Une épée, ça n'a pas de piles, tu sais. C'est même tout l'intérêt.
+> regarde papa
+> va papa 1.55,-2.9
+> attendre 1.2
+> cache epee
+> apparait lame objet:effy1 papa:.5:35 haut .85
+> anim papa donne
 *: Luigi décroche l'épée, souffle sur la poussière, et la regarde un long moment. Puis il la tend à Effy.
 papa: Elle a connu quelques aventures avant de finir accrochée à ce mur. Prends-en soin, elle a une histoire et une valeur sentimentale.
-> cache epee
+> disparait lame
 > drapeau epee
 > son epee
 > anim effy victoire
@@ -294,7 +308,7 @@ gerald: Il y a un ancien chemin forestier, après le bois et les collines. Plus 
 > donne sous 60
 gerald: Et si jamais tu tombes sur un petit coffret, là-bas… Il est à moi. Je l'ai enterré en 1962. Je ne sais plus où. Ne l'ouvre pas !
 > quete coffret Le trésor de Papou Gérald : retrouver son coffret dans la vieille forêt
-> objectif Traverse le Bois des Murmures, au nord du village.
+> objectif Traverse le Bois des Noisettes, au nord du village.
 > sinon
 > si objet:coffret !coffret_ok
 > retire coffret 1
@@ -309,7 +323,7 @@ gerald: Des billes. Les plus belles du canton. Et l'une d'elles n'est pas vraime
 > si fin_histoire
 gerald: Cette nuit, j'ai recompté les étoiles. Elles sont toutes là. Merci, ma petite.
 > sinon
-gerald: Le Bois des Murmures est au nord. S'il murmure trop fort, chante ! Il déteste ça.
+gerald: Le Bois des Noisettes est au nord. Si les écureuils te bombardent, chante ! Ils détestent ça.
 > fin
 > fin
 > fin
@@ -410,7 +424,7 @@ belle: Ils ne répondent même pas. Si on les touche, on se bat. Chacun a une ja
 belle: Tu peux attaquer, lancer une technique ou de la magie, te soigner ou te défendre. Et l'autre jauge, la rose, c'est l'Élan. Pleine, on fait quelque chose de spectaculaire.
 effy: On ne leur fera pas de mal, hein ?
 belle: On va juste leur remettre les idées en place. Moi, on me fait ça avec un balai.
-> objectif Traverse le Bois des Murmures et découvre ce qu'ont les animaux.
+> objectif Traverse le Bois des Noisettes et découvre ce qu'ont les animaux.
 > fin
 
 @noisette
@@ -438,6 +452,9 @@ grandlapin|Grand Lapin: PARTEZ ! Je ne sais plus… Je ne veux pas… ÇA FAIT M
 effy: Tiens bon, Grand Lapin ! On va te les enlever !
 > combat grandlapin
 > son glace
+> regarde grandlapin
+> attendre 1
+> devient grandlapin bete:lapin 1.1
 *: Les cristaux se brisent. Le grand lapin secoue ses oreilles, et rapetisse à vue d'œil.
 grandlapin|Lapin: Oh… Merci. J'ai mordu un arbre. Je crois que je vais aller m'excuser auprès de l'arbre.
 grandlapin|Lapin: Va voir le vieux blaireau, dans les collines. Il ne dort jamais, il voit tout. Surtout ce qui ne le regarde pas.
@@ -465,10 +482,13 @@ meunier: Encore un peu de brioche ? Allez, encore un peu de brioche.
 
 @cristaux_noirs
 > musique grotte
+> apparait cristaux objet:cristal_noir devant:2.2:15
+> regarde cristaux
 *: Au bord du chemin, quelque chose dépasse de la terre : une grappe de cristaux, noirs comme la nuit, avec une lueur violette tout au fond.
 effy: Voilà les cailloux dont parlait Noisette. On dirait qu'ils… respirent.
 belle: Mes poils se dressent. Tous. Même ceux des pattes.
 effy: C'est ça qui rend les animaux malheureux. J'en prends un petit morceau, bien emballé. Maurice saura ce que c'est.
+> anim effy donne
 > donne cristalnoir 1
 > drapeau cristaux_vus
 belle: Je te préviens, si un de ces machins me transforme en chat fou furieux, je te laisse te débrouiller toute seule !
@@ -483,6 +503,7 @@ blaireau: De la vieille forêt. Trois nuits de suite, j'ai vu des lumières. Ver
 effy: Des choses qui cliquettent ?
 blaireau: Aucun animal ne cliquette, petite. Le passage est caché derrière les ronces. Je vais vous l'ouvrir. Mais moi, je n'y retourne pas.
 > son terre
+> anim blaireau attaque
 *: Le vieux blaireau écarte les ronces d'un coup d'épaule. Un sentier oublié s'enfonce sous les arbres.
 > objectif Entre dans la vieille forêt par le passage du blaireau.
 > sinon
@@ -533,6 +554,7 @@ timeo: Et je ne suis pas venu les mains vides. Regarde ce que j'ai trouvé près
 effy(joie): Le même symbole ! Timéo, c'est peut-être la clé !
 > son pc
 > tremble
+> anim timeo donne
 *: Timéo pose la plaque contre la porte. Un grondement. Des lumières s'allument l'une après l'autre, au fond d'un long couloir.
 timeo: J'ai ouvert une base extraterrestre. Avec une plaque. MOI.
 effy: Il faut que je te dise un truc. Belle parle. Un gorille veut éteindre les étoiles. Et je pars sur Mars.
@@ -579,7 +601,10 @@ timeo: Elle compte en jours. Elle s'est ennuyée, la pauvre.
 sentinelle|Sentinelle: ACTIVATION DU PROTOCOLE : ÉCRASER.
 timeo: Je retire « la pauvre ».
 > combat sentinelle
+> pose sentinelle ko
 > son pc
+> apparait carte objet:carte_relief sentinelle:2 holo haut .75
+> regarde carte
 *: La machine s'éteint dans un dernier bip. Au centre de la salle, une carte en lumière se déploie : le village, la forêt, le marais… et un point qui clignote.
 > drapeau carte_vaisseau
 > chapitre 7 Le vaisseau oublié
@@ -630,9 +655,12 @@ belle: Elle prend son temps pour la troisième. C'est une artiste.
 > fin
 
 @piece_boussole
+> apparait boule objet:pelote devant:1.8 bleu haut .3 ech 1.3
+> regarde boule
 *: Au bout du ponton, coincée entre deux roseaux, une petite boule de verre tourne toute seule.
 effy: La boussole stellaire ! Elle pointe… vers le ciel.
 timeo: Logique. C'est là qu'on va.
+> disparait boule
 > donne boussole 1
 > objectif Continue vers le vieux château : le condensateur doit y être.
 
@@ -653,6 +681,7 @@ belle: Il est tout seul depuis des siècles. Ça ne rend pas aimable.
 > combat grandecho
 grandecho|Le Grand Écho: Vous… vous m'avez répondu. Coup pour coup. C'était presque une conversation.
 effy: Si tu nous donnes le cœur, je reviendrai te raconter mes aventures. Promis.
+> anim grandecho magie
 grandecho|Le Grand Écho: Promis ?… Promis. Tenez.
 > donne moteur
 > objectif Rejoins la clairière du vaisseau.
@@ -667,6 +696,7 @@ maurice|Voix de Maurice: Kssshhh… Effy ? Effy, tu m'entends ? J'ai capté la b
 effy: Maurice ! On a les trois pièces ! On arrive !
 maurice|Voix de Maurice: Dépêchez-vous ! Crados sait que quelqu'un a ouvert mon message. Il a envoyé une créature pour vous empêcher de partir ! Une grande, avec des… kssshhh… des ailes !
 vicky: Des ailes ?
+> ombre
 > tremble
 *: Une ombre immense passe devant le soleil.
 > objectif Chasse la créature de Crados pour libérer l'accès au vaisseau.
@@ -679,6 +709,9 @@ rapace|Rapace de Crados: Il m'a donné ces cristaux. Regarde comme je suis GRAND
 timeo: Bon. Cette fois, je n'ai même pas peur. … Si. Mais j'y vais quand même.
 > combat rapace
 > son glace
+> regarde rapace
+> attendre .8
+> devient rapace vautour/5a4438/d88a7a/115 .5
 rapace|Petit vautour: Kra… Oh. Je suis redevenu petit. Vous savez quoi ? Les branches sont bien plus confortables, à cette taille.
 rapace|Petit vautour: Il y en aura d'autres, sur votre route. Beaucoup d'autres. Bon vol, les sans-ailes.
 > donne sous 700
@@ -864,6 +897,7 @@ timeo(joie): Voilà ! Exactement comme je l'avais prévu !
 > si trajet_mars !dunes_vues
 > si rep_reacteur rep_navigation rep_bouclier
 > musique mars
+> regarde 0,-3.6
 *: Le vaisseau sort du nuage de cailloux. Et derrière le hublot, toute ronde, toute rouge, apparaît la planète Mars.
 effy: Elle est tellement belle…
 vicky: C'est une balle ?
@@ -937,6 +971,9 @@ geolier|Douanier Cobrouille: Burp… Tout est en règle. Bienvenue sur Mars. Le 
 > objectif Entre dans Luméria et trouve Maurice.
 
 @arrivee_lumeria
+> si crados_vaincu !fin_histoire
+> scene fete_lumeria
+> sinon
 > si !lumeria_vue
 > drapeau lumeria_vue dest:lumeria
 effy(joie): Une ville sous des dômes ! Et tout le monde ressemble à ma peluche !
@@ -945,6 +982,7 @@ timeo: Ils ont l'air inquiets, non ? Et la moitié des lampes sont éteintes.
 > sinon
 > si boss:labo !depart_terre
 > scene depart_mars
+> fin
 > fin
 > fin
 
@@ -958,6 +996,12 @@ belle: Il est très bien renseigné, ce garçon. Vous avez prévu des croquettes
 maurice: Elle a miaulé quelque chose. C'est un poème ?
 effy: Elle demande des croquettes. Maurice, ton cadeau marche ! Je parle avec les animaux !
 maurice: Je le savais ! Enfin, je l'espérais. La dernière personne à l'essayer s'était mise à comprendre les tables.
+maurice: Et pour tes amis, j'ai fabriqué ceci. Un traducteur d'oreille ! Il ne donne pas le pouvoir. Mais il écoute très bien.
+> anim maurice donne
+> son pc
+timeo(joie): Ça chatouille… Vicky ? Dis quelque chose !
+vicky: Ça fait des jours que je te dis que ton lacet est défait.
+timeo: … Oh.
 > chapitre 10 La cité de Luméria
 maurice: Voici Luméria, la capitale. Une immense centrale lui donne sa lumière. Mais depuis des semaines, les quartiers s'éteignent, un par un.
 maurice: Et les cristaux noirs apparaissent partout. Il faut aider les habitants, ils ont vu des choses. Commençons par Bloup, Vesta et Krik. Et le petit Pim, il raconte de drôles d'histoires.
@@ -1165,6 +1209,8 @@ jardinier: Fais dodo, petite courgette, fais dodo, t'auras de l'eau…
 
 @echantillon1
 > son glace
+> apparait cristaux objet:cristal_noir devant:2 ech .8
+> regarde cristaux
 *: Sous une feuille large comme une table, un cristal noir bourdonne. Une seule note. Toujours la même.
 effy: Je le prends pour Vesta. Bien emballé. Avec deux chaussettes de Timéo.
 timeo: Hé ! Je me demandais où elles étaient !
@@ -1187,6 +1233,8 @@ effy: L'Éteigneur ? C'est ça, le nom de sa machine ?
 contremaitre|Contremaître Écrou: J'en ai trop dit. AU TRAVAIL !
 > combat contremaitre
 contremaitre|Contremaître Écrou: Pouce… C'est la pause. Ma première depuis 1987. C'est… c'est agréable, dites donc.
+> eclat contremaitre 6aff8a 60
+> regarde contremaitre
 *: Un par un, les voyants violets des robots redeviennent verts.
 > donne boulon
 > donne sous 1200
@@ -1276,12 +1324,17 @@ effy: Vous pourriez vous rendormir ? On ferait très doucement !
 magmator|Magmator: TROP TARD. JE SUIS RONCHON.
 > combat magmator
 magmator|Magmator: Ouah… Ça m'a fatigué. La porte est là. Fermez bien derrière vous. Bonne… nuit…
+> pose magmator ko
+> regarde magmator
+> attendre 1.4
 > donne sous 2000
 > objectif Entre dans le laboratoire interdit.
 
 @arrivee_labo
 > si !labo_vu
 > drapeau labo_vu
+> suit maurice
+> attendre 1.2
 maurice: Me voilà ! J'ai couru. Je ne cours jamais. Je comprends pourquoi.
 effy: Maurice ! Tu connais cet endroit ?
 maurice: … Oui. Je le reconnais. C'était le laboratoire de Crados.
@@ -1291,25 +1344,40 @@ maurice: Avançons. Je vous expliquerai. Je vous le promets.
 > fin
 
 @labo_photo
-*: Sur un bureau, une photo dans un cadre. Des savants en blouse blanche. Au milieu, un gorille immense, avec un nœud papillon. Et à côté de lui… un petit Martien vert.
+> suit maurice
+> apparait bureau objet:terminal devant:2.1
+> apparait p1 crados:sans bureau bleu haut 1.45 ech .42
+> apparait p2 maurice bureau:.42:80 bleu haut 1.45 ech .42
+> apparait p3 alien:2 bureau:.42:-80 bleu haut 1.45 ech .42
+> apparait p4 alien:4 bureau:.8:-80 bleu haut 1.45 ech .40
+> regarde p1
+> son pc
+*: Sur un bureau, un cadre s'allume tout seul : une photo en relief. Des savants, bien alignés. Au milieu, un gorille immense, avec un nœud papillon. Et à côté de lui… un petit Martien vert.
 effy: Maurice. C'est toi.
 maurice: C'était le jour de l'inauguration. Il avait mis son plus beau nœud papillon. Personne n'a pensé à lui faire un compliment. Moi non plus.
 
 @labo_machine
+> suit maurice
 > son elan
+> apparait maquette objet:maquette_etoile devant:2.6
+> regarde maquette
 *: Au centre de la pièce, une maquette. Une étoile en verre, prise dans des griffes de métal.
 maurice: Le Cœur des Étoiles. On voulait concentrer un tout petit peu d'énergie stellaire. Pour chauffer les maisons. Rien de plus.
 maurice: Et puis Crados a compris qu'on pouvait en prendre beaucoup plus. De quoi devenir invincible.
 belle: Et il s'est servi.
 
 @boss_gardeprofond
+> suit maurice
 > chapitre 13 Le gardien des profondeurs
+> regarde gardeprofond 5
 *: Le sol s'ouvre. Une main de métal, grande comme une voiture, se pose sur le bord.
 gardeprofond|Gardien des Profondeurs: SÉCURITÉ. LABORATOIRE FERMÉ. EMPLOYÉ MAURICE : LICENCIÉ. VISITEURS : À ÉCRASER.
 maurice: C'est Boulon ! Notre robot de sécurité ! Il arrosait les plantes ! Qu'est-ce que Crados t'a fait, Boulon ?
 effy: Il a des boucliers d'énergie ! Tapez quand ils tombent !
 > combat gardeprofond
+> pose gardeprofond ko
 > son pc
+> regarde gardeprofond 4
 *: Le géant se fige. Une petite trappe s'ouvre dans sa poitrine. Dedans : un disque de données, et un arrosoir minuscule.
 > donne disque 1
 > chapitre 14 Le secret de Maurice
@@ -1337,7 +1405,12 @@ effy: Elle est… plus légère. Et elle brille !
 > drapeau depart_terre
 timeo: Effy… Il faut que je te dise. Ma mère a réussi à appeler le standard de Mars. J'ai des devoirs. Et elle a sa voix de quand elle sourit mais que ce n'est pas bon signe.
 effy: Tu dois rentrer ?
+> va krik timeo:1.6
 timeo: Krik me ramène avec sa navette. Mais je reste sur le coup ! Je surveille le village ! Et dès que tu repasses, je remonte à bord !
+> va timeo effy:7:150
+> va krik effy:7:165
+> regarde timeo 4
+> attendre 2.4
 > quitte timeo
 belle: Il va me manquer. Ne le répétez pas. Je nierai.
 maurice: Une dernière chose. Ma collection ! Des bibelots martiens. J'en ai laissé un peu partout, pendant mes voyages. Si vous en voyez trois qui clignotent…
@@ -1348,8 +1421,9 @@ maurice: Une dernière chose. Ma collection ! Des bibelots martiens. J'en ai lai
 @retour_valclair
 > drapeau retour_vu
 > chapitre 16 Les retrouvailles au village
+> accourt gina jeannine maman papa gerald
 maman(joie): EFFY ! Elle est là ! Luigi, elle est LÀ !
-*: Tout le village accourt. Élodie, Luigi, Jeannine, Gina, Gérald. Les gens regardent Maurice. Maurice regarde la fontaine.
+*: Tout le village accourt. Élodie, Luigi, Jeannine, Gina, Gérald. Les gens regardent Maurice. Maurice regarde le puits.
 gina: Il est tout vert, ce petit. Il ne mange pas assez.
 maurice: Bonjour, madame. Je viens en paix. Et j'ai un petit creux.
 belle: Mon coussin. Dites-moi que personne n'a touché à mon coussin.
@@ -1380,6 +1454,7 @@ aurora: Et le cristal noir ? Tu en as un ? Je peux le voir ?
 effy: Juste un éclat, dans la poche de Maurice. Mais ne le touche…
 > son glace
 > anim aurora magie
+> eclat aurora ffe07a 50
 *: Aurora tend la main. Une lumière dorée apparaît autour de ses doigts. Doucement. Comme si elle avait toujours été là.
 maurice(peur): Par mes deux antennes !
 aurora: C'est moi qui fais ça ? C'est normal ? Ça ne fait pas mal. C'est tiède.
@@ -1396,8 +1471,13 @@ maurice: Je ne me trompe presque j—
 aurora(peur): Pardon ! Pardon, je n'ai pas fait exprès !
 effy: Ce n'est pas ta faute. Il y a des créatures, là-bas ! Il faut protéger le village !
 aurora: Je viens avec toi. C'est moi qui les ai réveillées. Et je veux comprendre ce que j'ai dans les mains.
-*: Mamie Jeannine sort de chez elle avec un long bâton, terminé par une étoile de cristal.
+> va jeannine effy:1.7:-50
+> attendre 1.6
+> apparait baton objet:aurora1 jeannine:.45:55 haut .75
+> regarde jeannine
+*: Mamie Jeannine arrive de chez elle avec un long bâton, terminé par une étoile de cristal.
 jeannine: Il était planté à côté de l'épée, dans l'herbe brûlée. J'ai toujours pensé que c'était pour les rideaux. Je crois qu'il est pour toi, ma chérie.
+> disparait baton
 > rejoint aurora
 > objectif Protège le village : repousse les créatures à la lisière.
 > aller lisiere
@@ -1415,16 +1495,22 @@ belle: Une magicienne qui soigne. Enfin quelqu'un d'utile.
 > fin
 
 @boss_vaguenoire
+> regarde vaguenoire 5
 *: Entre les sapins, des centaines d'éclats noirs s'assemblent. Une jambe. Deux bras. Et deux yeux violets.
 vaguenoire|Vague noire: … LUMIÈRE … DONNEZ …
 maurice: C'est le cristal d'Aurora ! Il a attiré tous les autres !
 aurora: Il a faim. Je le sens. Il n'est même pas méchant. Il a juste… tellement faim.
 > combat vaguenoire
+> regarde vaguenoire
+> attendre .8
 > anim aurora magie
+> rayon aurora vaguenoire fff0b0
 > son soin
+> devient vaguenoire objet:cristal_repos .7
 *: Aurora pose la main sur le dernier éclat. Le noir s'en va, comme de l'encre dans l'eau. Il reste un petit cristal transparent.
 aurora: J'ai réussi ! Vous avez vu ? Il est redevenu propre !
 maurice(joie): Purifié ! Elle a PURIFIÉ un cristal noir ! C'est impossible ! C'est formidable !
+maurice: Tiens, mets ça à ton oreille. Un traducteur, comme celui de Timéo. Pour voyager avec nous, il faut pouvoir discuter avec Belle.
 effy(joie): Aurora, il faut que tu viennes avec nous en Chine.
 aurora: J'ai déjà fait mon sac. Hier soir. Au cas où.
 > donne reveil
@@ -1434,7 +1520,11 @@ aurora: J'ai déjà fait mon sac. Hier soir. Au cas où.
 > aller valclair 3,14;190
 
 @depart_valclair
-*: Le vaisseau attend, posé dans le pré. Une vache le regarde.
+> si !pret_chine
+effy: Pas encore ! Timéo et Aurora m'attendent, sur la place du village.
+> stop
+> fin
+*: Le vaisseau attend, posé dans l'herbe, comme s'il avait toujours habité là.
 > si longyun_vue
 > voyage
 > sinon
@@ -1579,11 +1669,11 @@ effy: Le panda nous a dit que tu te battais tout seul.
 fox: C'était mon territoire. Trente-deux terriers, quatorze nids, et une source avec des écrevisses. Les cliquetants ont tout pris. J'en casse un, il en vient trois.
 fox: Je n'ai besoin de personne.
 effy: Moi non plus, je croyais. Et puis j'ai eu Belle. Et Timéo. Et tout le monde. On t'aide à récupérer ton territoire, et après, tu fais ce que tu veux.
-fox: … À une condition. On ne me donne pas d'ordres.
-effy(joie): D'accord !
-fox: C'est un ordre, ça, « d'accord » ?
+fox: … D'accord pour ça. Je récupère mon territoire, et je m'en vais. Et à une condition : on ne me donne pas d'ordres.
+effy(joie): Promis !
+fox: C'est un ordre, ça, « promis » ?
 effy: Non.
-fox: Alors d'accord.
+fox: Alors c'est entendu.
 belle: Super… Encore quelqu'un qui veut donner son avis. On était pourtant très bien avec Maurice et Timéo.
 fox: Je pourrais dire la même chose de toi, petite boule de poils.
 belle(peur): BOULE DE… ! Effy ! Il a dit « boule de poils » ! À MOI !
@@ -1603,10 +1693,17 @@ fox: Maintenant, je dors mal.
 > fin
 
 @territoire_nids
+> apparait heron objet:heron devant:2.2
+> regarde heron
 *: Des nids renversés, dans les roseaux. Dans l'un d'eux, une plume blanche, et un héron tout maigre qui n'ose pas bouger.
 effy: N'aie pas peur. Fox est revenu. On va chasser les machines.
 fox: … Bonsoir, numéro vingt-sept.
+> va fox heron:.8
+> regarde heron
 *: Le héron pose son bec sur la tête du renard, une seconde. Puis il s'envole prévenir les autres.
+> eclat heron ffffff 60
+> son vent
+> disparait heron
 > var animaux 1
 > donne plume 2
 vicky: Tu pleures ?
@@ -1654,6 +1751,8 @@ passeur: Le fleuve coule toujours du même côté. C'est reposant.
 > fin
 
 @territoire_terriers
+> apparait petitblaireau bete:blaireau devant:2.2 ech .6 assis
+> regarde petitblaireau
 *: Une rangée de terriers, sous la berge. Vides. Devant l'un d'eux, un tout petit blaireau attend, assis sur un baluchon.
 effy: Tu attends quelqu'un ?
 petitblaireau|Petit blaireau: Ma maman a dit : « Reste là, je reviens. » Mais les cliquetants font du bruit, là-haut, sous le grand arbre.
@@ -1720,13 +1819,24 @@ effy: Et ces cages, au fond… Le panda avait raison. Ils sont tous là !
 vicky: Je prends la patte gauche !
 fox: Je prends tout le reste.
 > combat fabricateur
+> pose fabricateur ko
 > son coffre
 > son soin
+> apparait l1 bete:oiseau effy:4:35
+> apparait l2 bete:oiseau effy:5:10 haut .6
+> apparait l3 bete:ecureuil effy:3.6:-15
+> apparait l4 bete:ecureuil effy:4.4:-40
+> apparait l5 bete:blaireau effy:3.2:-60 ech 1.1
+> regarde l3 5
 *: La machine s'effondre. Les cages s'ouvrent. Des merles, des hérons, des écureuils, et une grosse maman blaireau qui part en courant vers le fleuve.
 > var animaux 1
 > quete_finie territoire
 > donne hate
 fox: Trente-deux terriers. Quatorze nids. Ils rentrent à la maison.
+> va belle fox:1.1:75
+> attendre 1.4
+> pose belle assis
+> regarde fox
 *: Un moment, personne ne dit rien. Puis Belle s'assied à côté de Fox. À un mètre. Un grand mètre.
 belle: C'était… correct. Pour un renard.
 fox: Venant de vous, chère boule de poils, c'est une déclaration.
@@ -1745,9 +1855,16 @@ timeo: C'est moi, « quelqu'un » ?
 > fin
 
 @bonhomme
+> apparait bonhomme objet:bonhomme_neige devant:2.4
+> regarde bonhomme 5.6
 *: Au milieu du col, un bonhomme de neige. Il porte une couronne en carton et une grande cape. À côté, un panneau : « CRADOS LE MAGNIFIQUE. NE PAS TOUCHER. »
 timeo: Il s'est fait une statue. En neige.
 effy: On peut lui mettre une carotte ?
+> anim effy donne
+> anim aurora magie
+> eclat bonhomme ffffff 30
+> apparait carotte objet:carotte bonhomme:.27 haut 1.55
+> regarde bonhomme 5
 *: Effy lui met une carotte. Aurora lui dessine un sourire. Il a tout de suite l'air plus sympathique.
 
 @arrivee_muraille
@@ -1868,6 +1985,8 @@ effy: Il faut d'abord trouver le bon ordre des leviers.
 > stop
 > fin
 > chapitre 22 Le gardien ancestral
+> apparait fragment objet:fragment effy:1.4:180
+> regarde fragment
 *: Le fragment flotte au-dessus de son socle. Effy tend la main. Alors, derrière elle, la statue ouvre les yeux.
 ancestral|Gardien ancestral: MILLE ANS. MILLE ANS QUE J'ATTENDS CELUI QUI VIENDRA LE PRENDRE. MILLE ANS QUE J'ESPÈRE QU'IL NE VIENDRA PAS.
 effy: Ce n'est pas pour nous ! C'est pour empêcher Crados de l'avoir !
@@ -1876,6 +1995,8 @@ ancestral|Gardien ancestral: ALORS MONTRE-MOI CE QUE TU PROTÈGES, ENFANT. ET CO
 ancestral|Gardien ancestral: TU NE T'ES PAS BATTUE POUR TOI. PAS UNE SEULE FOIS. PRENDS-LE. ET ÉCOUTE.
 > son glace
 > musique souvenir
+> eclat ancestral fff0a0 60
+> regarde ancestral 5
 *: Une voix très ancienne sort de la pierre : « Les fragments tiennent une barrière. Derrière elle dort une énergie qui détruit tout ce qu'elle touche. Ne les réunissez jamais dans la colère. »
 > donne fragment 1
 > chapitre 23 La véritable menace
@@ -1888,6 +2009,9 @@ effy: Tu… t'en vais ?
 fox: Tous les animaux ont un territoire. S'il n'y a plus de planètes, il n'y a plus de terriers. Je reste. Et ce n'est pas un ordre : c'est moi qui décide.
 vicky(joie): OUAIS ! LE RENARD RESTE !
 belle: Je suis entourée d'enthousiastes. C'est épuisant.
+> disparait fragment
+> regarde ancestral 5
+> rayon ancestral effy ffd860
 *: Le gardien ancestral pose un doigt de pierre sur l'épée d'Effy. Une écaille d'or, chaude comme un pain, se fond dans la lame.
 > evolue effy3
 > donne sous 9000
@@ -1993,6 +2117,25 @@ effy: Ils disent qu'on les a chassés de chez eux. Que le sol tremble, la nuit. 
 > fin
 
 @feu_de_camp
+> noir
+> nuit
+> apparait feu objet:feu_de_camp devant:1.6
+> place belle feu:1.5:48
+> place vicky feu:1.6:-48
+> place timeo feu:1.6:96
+> place aurora feu:1.6:-96
+> place fox feu:1.7:142
+> place maurice feu:1.7:-142
+> pose belle assis
+> pose vicky assis
+> pose fox assis
+> pose effy assis
+> pose timeo assis
+> pose aurora assis
+> pose maurice assis
+> clair
+> musique souvenir
+> regarde feu 4.2
 *: La nuit tombe d'un coup sur le canyon. L'équipe s'arrête autour d'un petit feu.
 effy: Vous croyez qu'on va y arriver ? Il est tellement grand. Et moi, je dois lever la tête pour voir par-dessus la table.
 aurora: Moi, je dois lever la tête pour TE voir.
@@ -2001,9 +2144,19 @@ fox: Je vais avouer quelque chose. Tout seul, dans ma forêt, je parlais fort. P
 maurice: Huit milliards de messages. Une réponse. Je m'en contente très bien.
 timeo: Je dis tout le temps que je n'ai pas peur. C'est faux. Mais quand je le dis, j'ai un peu moins peur. Vous devriez essayer.
 belle: … J'ai froid. Que personne ne se fasse d'idées, je me rapproche seulement du feu.
+> va belle effy:.62:50
+> etoiles 8
+> regarde feu 4.2
 *: Belle s'est endormie sur les genoux d'Effy. Au-dessus d'eux, une étoile clignote, et tient bon.
 > soin
 > donne elixir 1
+> noir
+> attendre .6
+> jour
+> disparait feu
+> musique zone
+> clair
+*: Au matin, il ne reste que des braises, et sept amis bien reposés.
 
 @arrivee_radar
 > si !radar_vu
@@ -2018,8 +2171,9 @@ belle: Il va l'embrasser.
 > drapeau relais_actif vu:relais
 maurice: Un fil par-ci, un fil par-là… et un coup de pied. On ne tape pas sur les machines, mais celle-ci a l'air d'en avoir envie.
 > son pc
-*: L'antenne se met à tourner en grinçant. Des points s'allument sur l'écran. Un convoi. Dix camions. Tous entrent dans une montagne, juste derrière une ville abandonnée.
-effy: Silver Gulch. La ville fantôme. C'est là que ça se passe.
+> regarde relais
+*: L'antenne se met à tourner en grinçant. Des points s'allument sur l'écran. Un convoi. Dix camions. Tous entrent dans une montagne, juste derrière une ville abandonnée. Un nom clignote : SILVER GULCH.
+effy: Silver Gulch… Une ville fantôme. C'est là que ça se passe.
 > objectif Fouille Silver Gulch, la ville fantôme.
 > sinon
 *: Bip. Bip. L'écran montre toujours la montagne, derrière la ville fantôme.
@@ -2149,19 +2303,27 @@ maurice: Des robots savants. Ils mélangent des cristaux noirs avec… Oh non. A
 fox: Il a une forteresse. Évidemment qu'il a une forteresse.
 
 @dossier2
-*: Un autre dossier, taché de banane. « ÉTEIGNEUR STELLAIRE. État : prêt à 96 %. Il manque UN fragment. Dernière position connue : centrale de Luméria, Mars. »
-maurice(peur): Luméria ! Le dernier fragment est chez MOI ! C'est lui qui alimente la centrale !
+*: Un autre dossier, taché de banane. « ÉTEIGNEUR STELLAIRE. État : prêt à 96 %. Il manque UN fragment. Celui de Chine a disparu. Se rabattre sur l'autre : centrale de Luméria, Mars. »
+maurice(peur): Luméria ! L'endroit inconnu, sur le disque… c'était chez MOI ! C'est ce fragment qui alimente la centrale !
 effy: Alors il va attaquer Mars.
 maurice: Il faut que je les prévienne. Il faut… Il faut qu'on sorte d'ici.
 
 @boss_sujetzero
+> regarde sujetzero 5
 *: Une cuve se fissure. Une bête énorme en sort, hérissée de cristaux. Elle ne regarde personne. Elle tremble.
 sujetzero|Sujet Zéro: Froid… Trop de lumière… QUI ÊTES-VOUS ? QUI SUIS-JE ?
 effy: Tu es un sanglier ! Un très beau sanglier ! On va t'aider !
 sujetzero|Sujet Zéro: ILS DISENT TOUJOURS ÇA !
 > combat sujetzero
+> regarde sujetzero 4
+> attendre 1
+> va aurora sujetzero:1.5
+> attendre .8
 > anim aurora magie
+> rayon aurora sujetzero fff0b0
 > son soin
+> devient sujetzero bete:sanglier
+> regarde sujetzero
 *: Aurora pose ses deux mains sur le front de la bête. Les cristaux deviennent transparents, puis tombent, un par un, comme des dents de lait.
 sujetzero|Sanglier: … Je m'appelais Gaston. Je m'en souviens. J'aimais les glands. Et les siestes.
 effy(joie): Bonjour, Gaston.
@@ -2183,6 +2345,13 @@ vicky: Moi aussi, j'ai été dans une cage. On les ouvre. TOUTES. Maintenant.
 > drapeau cage1_ok
 > combat soldaton soldaton
 > son coffre
+> cache cage1
+> apparait l1 bete:lapin effy:1.9:-40
+> apparait l2 bete:lapin effy:2.4:-20
+> apparait l3 bete:lapin effy:2.9:0
+> apparait l4 bete:lapin effy:2.4:20
+> apparait l5 bete:lapin effy:1.9:40
+> regarde l3 4
 *: La cage s'ouvre. Vingt lapins sortent en file indienne. Le dernier fait une petite révérence.
 belle: Ah, donc ici, on nourrit les prisonniers correctement ? Très intéressant. Je vais peut-être demander une cellule individuelle avec service de croquettes.
 effy: Belle !
@@ -2195,8 +2364,14 @@ belle: Je plaisante. À moitié.
 > drapeau cage2_ok
 > combat dronoir mastoquard
 > son coffre
+> disparait tous
+> cache cage2
+> apparait coyotesse bete:coyote effy:1.9:10
 coyotesse|Une coyote: Libres ? On est libres ? Vous venez de Silver Gulch ? Vous avez vu mon frère ?
 effy: Il hurle toujours à huit heures. Il a dit de vous le dire.
+> pose coyotesse assis
+> anim coyotesse magie
+> regarde coyotesse
 *: La coyote s'assied, lève la tête, et hurle. Très loin, au-dessus, quelqu'un répond.
 > scene cellules
 > fin
@@ -2206,6 +2381,14 @@ effy: Il hurle toujours à huit heures. Il a dit de vous le dire.
 > drapeau cage3_ok
 > combat dronoir dronoir soldaton
 > son coffre
+> disparait tous
+> cache cage3
+> apparait o1 bete:oiseau effy:2:-35
+> apparait o2 bete:oiseau effy:2.6:-10 haut .5
+> apparait o3 bete:oiseau effy:2.2:20 haut .2
+> apparait o4 bete:oiseau effy:2.8:45 haut .7
+> eclat o2 ffffff 60
+> regarde o2 4
 *: Un nuage de plumes et de cris de joie. Quelques oiseaux brillent un peu dans le noir. L'un d'eux passe à travers le mur, puis revient s'excuser.
 maurice: Les cristaux leur ont donné des capacités extraordinaires. Mais instables. Aurora, tu peux les apaiser ?
 aurora: Je leur chante quelque chose. Ça marche avec mon petit cousin.
@@ -2217,6 +2400,9 @@ aurora: Je leur chante quelque chose. Ça marche avec mon petit cousin.
 > drapeau cellules_ouvertes
 > donne elixir 2
 > donne sous 8000
+> disparait tous
+> apparait gaston bete:sanglier devant:2.6:-60
+> regarde gaston
 *: Tous les prisonniers sont libres. Gaston les attend à la sortie, et les compte, deux fois, pour être sûr.
 > objectif Atteins le centre de commandement et arrête la production.
 > fin
@@ -2239,16 +2425,21 @@ commandant|Commandant des Machines: PHASE UN : ÉCRASER. PHASE DEUX : ARMURE. PH
 effy: Merci, c'était très clair !
 > combat commandant
 commandant|Commandant des Machines: ERREUR… LES TROIS POUR CENT… ÉTAIENT… SUFFISANTS…
+> pose commandant ko
 > son pc
 *: Dans tout le réseau, les machines s'arrêtent. Le silence fait presque mal aux oreilles. Un disque sort lentement du pupitre.
 > donne plans 1
 > chapitre 30 La révélation de Crados
 > musique souvenir
+> apparait crados crados commandant:1.6:-90 rouge haut .35 ech 1.15
+> regarde crados 6
 *: Effy glisse le disque dans le lecteur. Un visage immense apparaît sur tous les écrans à la fois.
 crados: Ça enregistre ? Le voyant est rouge, donc ça enregistre. Hum. MOI, CRADOS, GORILLE LE PLUS INTELLIGENT DE L'UNIVERS…
 crados: J'étais le meilleur. Le meilleur ! Et qui l'a dit ? PERSONNE. Ils ont dit : « C'est dangereux, Crados. » « Fais attention, Crados. » « Mets un casque, Crados. »
 crados: Ils m'ont chassé de MON projet. Alors je vais prendre toute l'énergie de l'univers. TOUTE. Et quand il fera noir partout, il n'y aura plus qu'une seule lumière à regarder. MOI.
 crados: Je lancerai l'Éteigneur Stellaire depuis ma forteresse. Il me manque un fragment. Un tout petit. Et il est à Luméria. … On coupe où ? Là ? Non, là ? —
+> son pc
+> disparait crados
 > musique zone
 > attendre 0.6
 maurice: Il n'a jamais accepté. Toutes ces années. Je me disais qu'il allait se calmer. J'aurais dû aller le voir. J'aurais dû lui dire…
@@ -2391,6 +2582,7 @@ vicky: J'aime bien les gens de ce quartier.
 belle: Ils nous applaudissent ?
 effy: Ils t'applaudissent, toi. Regarde, ils crient ton nom.
 belle: Bon, je suppose qu'il va falloir prévoir une statue pour moi aussi. Après tout, je suis présente depuis le début.
+effy: Une statue ? Promis, je leur demanderai.
 > objectif Rallume le générateur des Observatoires.
 > sinon
 *: La valse continue. Deux Martiens dansent. Assez mal.
@@ -2435,21 +2627,34 @@ elite|Capitaine Soldaton: LE MAÎTRE EST OCCUPÉ. REVENEZ APRÈS LA FIN DU MONDE
 timeo: Même pas en rêve.
 elite|Capitaine Soldaton: JE NE RÊVE PAS. JE ME METS EN VEILLE.
 > combat elite
+> pose elite ko
 > tremble
 > musique boss
+> apparait fragment objet:fragment devant:7:16
+> apparait crados crados devant:5.6
+> regarde crados 7
 *: Derrière la dernière porte, une lumière dorée. Et devant la lumière, une ombre immense, avec une couronne.
 crados: Tiens. La petite puce. Et le chat. Et… Maurice. Toujours aussi vert.
 maurice: Crados, arrête. Je t'en prie. Tu n'as pas lu les avertissements !
 crados: JE LES AI LUS ! J'ai trouvé le style ennuyeux !
 > son elan
+> tourne crados fragment
+> anim crados attaque
+> va maurice crados:1.6
+> eclat fragment fff0a0 60
+> disparait fragment
+> regarde crados 6
 *: Crados referme sa main sur le dernier fragment. Maurice se jette sur lui. Un éclair violet. Toute l'équipe est projetée contre le mur.
 > tremble
+> eclat maurice a04aff 80
 > anim tous coup
 effy(peur): Maurice !
 maurice: Ça va. Je n'ai rien. Il n'a… même pas visé. Il a fait attention.
 crados: Tu pensais vraiment pouvoir m'arrêter avec ta petite bande d'amis ? Tu n'es qu'une enfant qui joue à l'héroïne ! Bientôt, toutes les étoiles seront à moi !
 > blanc
+> disparait crados
 > son vaisseau
+> attendre 1
 > clair
 > musique souvenir
 *: Il n'y a plus personne. Plus de fragment. Dans toute la centrale, les lampes s'éteignent, l'une après l'autre.
@@ -2463,12 +2668,21 @@ aurora: Le fragment a laissé une trace. Comme un escargot. Je peux la suivre, j
 @pouvoir_aurora
 > drapeau carte_aurora
 > chapitre 35 Le pouvoir d'Aurora
+> pose aurora assis
+> regarde aurora
 *: Près de la fontaine de Luméria, tout le monde fait silence. Aurora s'assied par terre et ferme les yeux.
 aurora: Je n'y arrive pas. Ça glisse. C'est trop loin. Et si je me trompe, comme au village ?
 effy: Au village, tu avais peur toute seule. Là, on est sept.
+> va timeo aurora:.9:-70
+> va belle aurora:.8:70
+> regarde aurora
 *: Effy prend une main d'Aurora. Timéo prend l'autre. Belle pose une patte sur son genou, l'air de rien.
 > son glace
+> pose aurora debout
 > anim aurora magie
+> etoiles 40
+> va ziloune aurora:1.8:40
+> eclat aurora fff0b0 80
 > musique titre
 *: La lumière sort de ses doigts, monte, s'étire. Des points s'allument au-dessus de la place. Des centaines. Des milliers. C'est l'univers. Tout l'univers, grand comme une place de village.
 aurora: Là. Cet endroit tout noir. Le fil va là.
@@ -2603,10 +2817,19 @@ g_energie|Obsidius: … Personne ne me l'avait demandé.
 g_energie|Obsidius: Je dois vous arrêter. C'est pour ça qu'on m'a fait. Je suis désolé.
 > combat g_energie
 > anim aurora magie
+> rayon aurora g_energie fff0b0
+> regarde g_energie 4
+> son soin
+> devient g_energie objet:cristal_repos .9
+> eclat g_energie ffffff 80
 *: Aurora ouvre les bras. Obsidius devient gris, puis blanc, puis transparent. À l'intérieur, on voit de toutes petites lumières qui dansent.
 g_energie|Obsidius: C'est léger. C'est donc ça, léger. Prenez ma lumière. Elle n'a jamais été à moi. Elle est à vous.
+> rayon g_energie effy fff0b0
+> rayon g_energie effy bfe0ff
+> regarde effy 3
 *: Des milliers d'étincelles se posent sur l'épée. Celles de Mars, de la Chine, du désert. L'une après l'autre, elles s'endorment dans la lame.
 > evolue effy5
+> regarde effy 2.6
 *: Sur la garde, une inscription apparaît, gravée depuis toujours, sous la rouille :
 *: « Le courage ne se mesure pas à la force de son épée, mais à ce que l'on choisit de protéger avec elle. »
 effy: Papa a gardé ça au-dessus de son établi pendant tout ce temps.
@@ -2618,7 +2841,8 @@ effy: Papa a gardé ça au-dessus de son établi pendant tout ce temps.
 > si !eteigneur_vu
 > drapeau eteigneur_vu
 > chapitre 38 Crados, le maître des étoiles
-*: Derrière la vitre, le ciel entier. Et devant, la machine. Elle ressemble à une fleur, une fleur de métal, grande comme une ville, qui s'ouvre lentement.
+> regarde deco_fleur 40 24
+*: Au bout de la passerelle, le ciel entier. Et devant, la machine. Elle ressemble à une fleur, une fleur de métal, grande comme une ville, qui s'ouvre lentement.
 timeo: Effy ? Si jamais je… Enfin, voilà. C'était le meilleur jour de ma vie. Tous les jours. Depuis le début.
 effy: Tu me rediras ça à la maison.
 > objectif Arrête Crados.
@@ -2629,11 +2853,21 @@ crados: Sept. Vous êtes sept. J'ai une armée, une forteresse, quatre gardiens,
 effy: Crados, arrête la machine. Si tu prends tout, il n'y aura plus rien. Même plus de gens pour te regarder.
 crados: MENSONGE ! Ils me regarderont ! Ils seront bien OBLIGÉS !
 > tremble
+> anim crados attaque
+> ciel .1
+> rayon crados deco_fleur a04aff
+> regarde deco_fleur 40 24
 *: Crados abaisse un levier plus grand que lui. Une immense lumière traverse la forteresse. Dehors, les étoiles commencent à disparaître. Une. Trois. Douze.
 belle: Bon. Moi, j'avais une sieste prévue. Il va le regretter.
 > combat crados
 crados: Pfff… Pas mal. PAS MAL ! Mais ça, c'était pour m'échauffer !
 > son elan
+> apparait tas objet:cristal_noir crados:1.7:80 ech 1.7
+> apparait tas2 objet:cristal_noir crados:1.8:-80 ech 1.5
+> anim crados magie
+> rayon tas crados a04aff
+> rayon tas2 crados a04aff
+> regarde crados 5
 *: Crados plonge les deux mains dans une montagne de cristaux noirs. Ils grimpent le long de ses bras, de ses épaules, de sa couronne.
 maurice(peur): Il les absorbe ! TOUS ! Crados, non !
 > soin
@@ -2641,6 +2875,12 @@ maurice(peur): Il les absorbe ! TOUS ! Crados, non !
 crados: ASSEZ ! ASSEZ JOUÉ ! ÉTEIGNEUR ! DONNE-MOI TOUT !
 > tremble
 > musique final
+> disparait tas tas2
+> eclat crados 6a2aff 90
+> rayon deco_fleur crados 6a2aff 26
+> rayon deco_fleur crados a04aff 26
+> rayon deco_fleur crados a04aff 24
+> regarde crados 11 4.5
 *: La fleur de métal se penche. Un rayon de nuit tombe sur Crados. Sa voix sort de partout à la fois.
 aurora: Je peux purifier la machine ! Mais il me faut du temps ! Cassez les générateurs !
 effy: On te couvre ! Belle, Vicky, Fox, Timéo, Maurice : tout le monde autour d'Aurora !
@@ -2650,22 +2890,49 @@ belle: Si tu la touches, gros singe, tu auras affaire à MES GRIFFES PROPRES !
 > musique souvenir
 > blanc
 > clair
+> apparait coeur objet:maquette_etoile crados:2.3:-115 ech 1.4
+> va effy coeur:1.1
+> regarde coeur 4 1.2
 *: Effy court. Elle passe sous les câbles, entre les étincelles. Elle arrive devant le cœur de la machine, et lève l'épée.
 crados: NON ! C'EST À MOI ! TOUT EST À M—
+> anim crados attaque
+> rayon coeur crados fff0b0 1.8
+> regarde crados 5
 *: Crados tend la main vers la lumière. Mais la lumière ne veut plus de lui. Elle se retourne, d'un coup, comme une vague.
 > tremble
 > blanc
 > attendre 0.8
 > clair
 aurora: MAINTENANT, EFFY !
-> anim effy victoire
+> va aurora coeur:1.2:70
+> anim effy attaque
 > son elan
+> attendre .5
+> eclat coeur fff0b0 100
+> rayon coeur deco_fleur ffe08a 1.8
+> anim aurora magie
+> etoiles 40
+> regarde coeur 4 1.2
 *: L'épée des Étoiles touche le cœur. Les mains d'Aurora aussi. Il n'y a pas d'explosion. Juste un très grand soupir, comme quand on pose un sac trop lourd.
+> ciel 1.4
+> disparait coeur
+> cache deco_fleur
+> montre deco_fleur2
+> regarde deco_fleur2 40 26
 *: Dehors, une étoile se rallume. Puis une autre. Puis cent. Puis tellement qu'on ne peut plus compter.
 timeo(joie): LA GRANDE OURSE ! ELLE EST LÀ ! ELLE EST TOUTE LÀ !
 > attendre 0.6
+> va aurora effy:1.5:150
+> devient crados crados:sans 1.45
+> pose crados assis
+> apparait couronne objet:couronne crados:1.3:60
+> regarde crados 4
 *: Au milieu des débris, il reste un gorille. Un simple gorille, assis par terre, sans couronne. Il regarde ses mains.
 crados: J'ai raté.
+> va maurice crados:1.35:-55
+> attendre 1.6
+> pose maurice assis
+> regarde crados 4
 *: Maurice s'approche. Il s'assied à côté de lui.
 maurice: Le jour de l'inauguration. Ton nœud papillon. Il était magnifique. J'aurais dû te le dire.
 crados: … Tu t'en souviens ?
@@ -2679,12 +2946,25 @@ effy: Oui. Moi, je regarderai.
 > noir
 > drapeau crados_vaincu
 > attendre 0.8
-> clair
+> aller lumeria -1,7;180
+
+@fete_lumeria
 > chapitre 39 Le retour de la lumière
 > musique fin
+> apparait crados crados:sans devant:4.6:-42 ech 1.45
+> nuit
+> ciel 2
+> feux 90
+> accourt bloup vesta ziloune krik pim
+> pose bloup danse
+> pose krik danse
+> pose pim danse
+> pose nova danse
+> pose gorn danse
 *: Sur Mars, on danse dans toutes les rues. Les trois quartiers jouent la même valse, à peu près en même temps.
 ziloune|Doyenne Ziloune: Effy, de la Terre. Belle. Timéo. Vicky. Fox. Aurora. Et toi, Maurice. L'univers tout entier vous dit merci. Il n'a pas de voix, alors il m'a demandé de le faire.
 maurice(joie): J'ai quelque chose pour toi ! Et cette fois, je te dis ce que c'est !
+> anim maurice donne
 > son niveau
 > donne medaille 1
 *: GARDIENNE OFFICIELLE DES ÉTOILES DE L'UNIVERS.
@@ -2699,8 +2979,13 @@ crados: Hum. J'ai rallumé l'étoile morte. Celle du début. Avec Aurora. Enfin,
 
 @fin_chambre
 > drapeau epilogue_vu
+> cache timeo vicky maurice fox aurora
 > clair
 *: Le village. La chambre. L'ordinateur. Tout est exactement à sa place, et rien n'est plus tout à fait pareil.
+> va belle -2.5,.6
+> attendre 1.2
+> pose belle assis
+> regarde belle
 *: Belle se précipite sur son coussin préféré, tourne trois fois sur elle-même, et s'effondre.
 belle: Bon, cette fois, j'espère qu'on va pouvoir rester tranquilles un moment. J'ai besoin de repos après toutes ces aventures.
 effy: Tu sais, je crois que je n'oublierai jamais cette aventure.
@@ -2717,10 +3002,14 @@ belle: J'en veux une ICI.
 *: Quelques jours plus tard…
 > son pc
 *: Bip. Bip-bip. BIIIP.
+> regarde 2.1,-3.2
+> apparait maurice maurice 1.72,-3.1 holo haut .92 ech .72 cap 10
 *: EXPÉDITEUR : MAURICE.
 maurice|Message de Maurice: Coucou Effy ! J'espère que tu profites bien de ton retour sur Terre. Je voulais simplement te remercier encore une fois.
 maurice|Message de Maurice: Mais… bon… j'ai une petite nouvelle. Nous venons de détecter une étrange activité dans une galaxie très lointaine.
 maurice|Message de Maurice: Et apparemment, quelque chose d'encore plus mystérieux que Crados vient de se réveiller. Tu serais disponible pour une nouvelle aventure ?
+> disparait maurice
+> tourne effy belle
 *: Effy regarde Belle. Belle ouvre un œil.
 belle: Non.
 effy(joie): Je n'ai encore rien dit !
@@ -2787,7 +3076,7 @@ aurora: Et toi, tu voulais toujours passer devant. On n'a pas beaucoup changé.
 
 @feu:10_belle_aurora
 > quand equipe:aurora bambous_vus
-aurora: Effy, qu'est-ce qu'elle dit, Belle ?
+aurora: Effy, mon traducteur grésille. Qu'est-ce qu'elle dit, Belle ?
 effy: Elle dit que tu as les mains chaudes.
 belle: J'ai dit : « Dis-lui de ne surtout pas s'arrêter de gratter. » Traduis correctement.
 
@@ -2851,6 +3140,8 @@ maurice: Oui. C'est ce qui rend tout le reste si difficile.
 @feu:19_timeo_brave
 > quand quartier3_vu equipe:timeo
 belle: Effy. Dis au petit que je le trouve courageux.
+effy: Il a un traducteur, tu sais. Dis-le-lui toi-même.
+belle: Certainement pas. J'ai une réputation.
 effy: Timéo, Belle te trouve courageux.
 timeo(joie): C'est vrai ?!
 belle: Et ajoute que je nierai tout.
@@ -2924,3 +3215,5 @@ vicky: Rien ne passe. Je suis là.
 fox: Avec vous, je me surprends à frapper pour quelqu'un d'autre. C'est troublant.
 aurora: Je sens les étoiles, derrière les murs. Elles attendent.
 maurice: Crados, tu m'entends ? On arrive.
+
+@rien

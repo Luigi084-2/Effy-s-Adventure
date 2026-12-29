@@ -58,7 +58,7 @@ void main(){
   vec3 H=normalize(L+V); c+=sunCol.rgb*spec*sh*pow(max(dot(N,H),0.0),48.0)*0.55;
   if(EXTRA.x>0.5||spec>1.0) c+=(ambUp.rgb*0.5+sunCol.rgb*0.18*sh)*pow(1.0-max(dot(N,V),0.0),3.0)*(0.25+alb);
   c=mix(c,alb*1.6,em);
-  c=mix(c,vec3(1.3),EXTRA.z);
+  if(EXTRA.z<0.0){ vec3 h=EXTRA.z<-2.5?vec3(0.10,0.42,1.0):EXTRA.z<-1.5?vec3(1.0,0.10,0.06):vec3(0.08,0.95,0.34); float g=dot(alb,vec3(0.35,0.5,0.15)),b=0.72+0.28*sin(vW.y*150.0-cam.w*7.0); b*=0.94+0.06*sin(vW.y*9.0+cam.w*5.0); c=h*(0.16+1.05*sqrt(g)*(0.6+0.4*nl))*b+(h+0.25)*0.55*pow(1.0-max(dot(N,V),0.0),2.0); em=1.0; } else c=mix(c,vec3(1.3),EXTRA.z); // hologramme : vert, rouge ou bleu
   float d=length(vW-cam.xyz); float fg=1.0-exp(-pow(d*fog.a,1.6)); vec3 vd=(vW-cam.xyz)/d;
   vec3 fc=pow(fog.rgb,vec3(2.2)); fc+=sunCol.rgb*0.12*pow(max(dot(vd,L),0.0),6.0); c=mix(c,fc,clamp(fg,0.0,1.0)*(1.0-em*0.5));
   c=c/(1.0+max(c-0.8,0.0)*0.6);

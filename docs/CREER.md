@@ -50,12 +50,22 @@ wen|Voix lointaine: Le nom affiché peut être changé après la barre.
 | `choix Oui \| Non` | Pose une question (`si choix=1`, `si choix=2`) |
 | `musique nom`, `son nom`, `attendre 1.5` | Ambiance |
 | `noir`, `blanc`, `clair`, `tremble` | Effets d'écran |
-| `anim qui victoire` | Animation : `victoire`, `magie`, `coup` |
+| `anim qui victoire` | Animation : `victoire`, `magie`, `coup`, `attaque`, `donne` |
 | `scene nom` | Passe à une autre scène |
 | `acte Acte I \| Titre`, `chapitre 3 Titre` | Affiche un grand carton de titre |
 | `evolue` | Fait passer l'épée d'Effy à sa forme suivante |
 | `quitte personnage` | Retire un héros de l'équipe |
 | `cache id` | Fait disparaître un personnage ou un objet |
+| `apparait id modèle lieu …` | Fait entrer un figurant pour la scène. Options : `holo`, `rouge`, `bleu` (hologramme), `ech 0.6`, `haut 0.9`, `cap 90`, `assis`, `ko` |
+| `disparait id`, `devient id modèle éch` | Le fait partir en fondu ; le transforme |
+| `va qui lieu`, `place qui lieu`, `accourt a b c` | Marche jusqu'au lieu ; s'y trouve d'un coup ; plusieurs habitants viennent autour d'Effy |
+| `regarde quoi distance hauteur` | Toute la scène regarde un point, et la caméra aussi pendant la narration |
+| `tourne qui vers`, `pose qui assis` | Oriente quelqu'un ; poses : `assis`, `debout`, `ko`, `danse` |
+| `suit id` | Un personnage accompagne l'équipe sans se battre, jusqu'à `rejoint` |
+| `eclat lieu couleur n`, `rayon a b couleur` | Gerbe d'étincelles ; rayon de lumière |
+| `ombre`, `feux s`, `etoiles s`, `nuit`, `jour`, `ciel 0.5` | Ombre qui passe, feu d'artifice, étoiles, ambiance |
+
+Un *lieu* s'écrit `x,z`, `p:0.5`, `devant:2:30` (distance et angle devant Effy) ou `id:1.5:60` (autour de quelqu'un). Celui qui parle et ceux qui l'écoutent se tournent d'eux-mêmes. `--automate` signale les répliques dites par quelqu'un qu'on ne voit pas.
 | `stop` | Termine la scène |
 
 Scènes appelées toutes seules : `feu:01_nom` au repos près d'un cristal, et `apres_combat:mars` (ou une autre région) après certains combats. Leur première ligne peut être `> quand condition`.
