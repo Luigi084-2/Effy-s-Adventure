@@ -1,5 +1,14 @@
 # Journal des versions
 
+## 0.5.5
+- Bulles illustrées : chaque objet, arme ou sphère reçu se voit à côté du texte, tout comme la plaque de Timéo, les lettres, les affiches ou les dossiers que l'on examine
+- Une trentaine de scènes racontées sont maintenant jouées à l'écran
+- Menu > Voyager : retour immédiat au village, ou dans un lieu dont le gardien est vaincu, puis retour là où l'on était
+- Quêtes : progression affichée (4 / 10), message et étoile sur le personnage à revoir quand une quête est prête
+- Sauvegarde automatique, à part des quatre emplacements : en changeant de lieu, après une scène, de temps en temps et en quittant. Les sauvegardes des versions 0.5 restent valables
+- Corrigé : Ronron ne reconnaissait jamais sa pelote, ni Papou Gérald son coffret
+- Corrigé : on passait à travers la cage de Vicky, et elle restait autour de lui après sa libération
+
 ## 0.5.4
 - Les scènes de l'histoire sont jouées, et plus seulement racontées : l'hologramme de Maurice, l'épée que Luigi décroche, le feu de camp dans la nuit, les animaux libérés, la fête sur Mars…
 - Les gardiens vaincus se relèvent et restent là tant qu'ils ont quelque chose à dire ; certains rapetissent ou s'éteignent

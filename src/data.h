@@ -46,6 +46,8 @@ using Script = std::vector<Line>;
 struct Didac { std::string id, title, page; std::vector<std::string> lines; };
 struct GameData { std::vector<Didac> didac; std::map<std::string, ZoneDef> zones; std::vector<std::string> zoneOrder; std::map<std::string, ShopDef> shops; std::map<std::string, Script> scripts; bool load(const std::string& dir, std::string& err); };
 extern GameData GD;
+struct Suivi { const char *quete, *cle; int n; const char *qui, *pnj; }; const Suivi* suivi(const std::string& quete); int avance(const Save& s, const Suivi& q); /* où en est une quête */ bool prete(const Save& s, const Quest& q);
+struct Etape { std::string zone, nom, detail; bool gardien; }; std::vector<Etape> voyages(const Save& s, std::string& refus); // accès rapides permis depuis le lieu actuel
 bool evalCond(const Save& s, const std::string& c, int choice = 0);
 ZoneDef towerZone(int floor);
 std::string modelFile(const std::string& id); // identifiant interne -> fichier dans data/modeles
