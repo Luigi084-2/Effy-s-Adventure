@@ -1,5 +1,13 @@
 # Journal des versions
 
+## 0.5.6
+- Cinq lieux où l'on entre vraiment : l'installation oubliée, le Château des Courants d'Air, la Grotte aux Échos, les Serres Suspendues et l'Usine à Boulons
+- De vrais murs, un plafond ou une voûte, des lampes, et des portes qui s'ouvrent devant Effy
+- Chaque entrée se voit de l'extérieur : la porte de métal sous le lierre, les tours du château, l'ouverture de la grotte, l'arche de la serre, l'entrée de l'usine
+- Un mobilier pour chaque lieu : armures, tableaux et chandeliers ; tapis roulants, engrenages et tuyaux ; jardinières ; cristaux ; écrans et lianes
+- Les combats s'y déroulent aussi à l'intérieur
+- Chemins, coffres et quêtes ne changent pas : les parties en cours restent valables
+
 ## 0.5.5
 - Bulles illustrées : chaque objet, arme ou sphère reçu se voit à côté du texte, tout comme la plaque de Timéo, les lettres, les affiches ou les dossiers que l'on examine
 - Une trentaine de scènes racontées sont maintenant jouées à l'écran

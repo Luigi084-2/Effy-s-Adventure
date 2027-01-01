@@ -38,7 +38,7 @@ int kiosqueDe(const std::string& zone, const NpcDef& n); // style du kiosque d'u
 struct ChestDef { std::string what; int n = 1; };
 struct TrigDef { std::string at, script, cond; float r = 4; };
 struct ZoneDef {
-    std::string id, name, biome, music, region, type = "donjon", prev, next, nextCond, prevCond, boss, bossScript; int level = 1, seed = 1, nodes = 8, branches = 3, groups = 8; float size = 24; std::vector<std::string> foes; std::vector<ChestDef> chests; std::vector<NpcDef> npcs; std::vector<TrigDef> trigs; bool save = true; std::string enter, sortie; struct Maison { float x, y; int style; }; std::vector<Maison> maisons; /* maisons posées à la main */
+    std::string id, name, biome, music, region, clos, type = "donjon", prev, next, nextCond, prevCond, boss, bossScript; int level = 1, seed = 1, nodes = 8, branches = 3, groups = 8; float size = 24; std::vector<std::string> foes; std::vector<ChestDef> chests; std::vector<NpcDef> npcs; std::vector<TrigDef> trigs; bool save = true; std::string enter, sortie; struct Maison { float x, y; int style; }; std::vector<Maison> maisons; /* maisons posées à la main */
 };
 struct ShopDef { std::string id, name; std::vector<std::string> goods; };
 struct Line { int type; std::string a, b; int jump = -1; }; // 0 réplique (a = qui, b = texte), 1 commande (a = nom, b = suite)
