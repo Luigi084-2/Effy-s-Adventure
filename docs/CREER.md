@@ -63,6 +63,7 @@ wen|Voix lointaine: Le nom affiché peut être changé après la barre.
 | `tourne qui vers`, `pose qui assis` | Oriente quelqu'un ; poses : `assis`, `debout`, `ko`, `danse` |
 | `suit id` | Un personnage accompagne l'équipe sans se battre, jusqu'à `rejoint` |
 | `eclat lieu couleur n`, `rayon a b couleur` | Gerbe d'étincelles ; rayon de lumière |
+| `image nom`, `image non` | Ouvre une bulle avec `textures/objets/nom.jpg` (512 × 512) ; la referme. Les objets reçus avec `donne` s'illustrent tout seuls |
 | `ombre`, `feux s`, `etoiles s`, `nuit`, `jour`, `ciel 0.5` | Ombre qui passe, feu d'artifice, étoiles, ambiance |
 
 Un *lieu* s'écrit `x,z`, `p:0.5`, `devant:2:30` (distance et angle devant Effy) ou `id:1.5:60` (autour de quelqu'un). Celui qui parle et ceux qui l'écoutent se tournent d'eux-mêmes. `--automate` signale les répliques dites par quelqu'un qu'on ne voit pas.
@@ -70,7 +71,7 @@ Un *lieu* s'écrit `x,z`, `p:0.5`, `devant:2:30` (distance et angle devant Effy)
 
 Scènes appelées toutes seules : `feu:01_nom` au repos près d'un cristal, et `apres_combat:mars` (ou une autre région) après certains combats. Leur première ligne peut être `> quand condition`.
 
-Conditions : `equipe:timeo`, `drapeau`, `!drapeau`, `tue:zonzonne>=10`, `objet:the>=3`, `niveau>=20`, `sous>=500`, `tour>=50`. Plusieurs conditions sur la même ligne doivent toutes être vraies.
+Conditions : `equipe:timeo`, `drapeau`, `!drapeau`, `tue:zonzonne>=10`, `objet:the>=3` (ou `objet:pelote` : au moins un), `niveau>=20`, `sous>=500`, `tour>=50`. Plusieurs conditions sur la même ligne doivent toutes être vraies.
 
 ## `data/zones.txt` : lieux
 
@@ -117,7 +118,7 @@ Chaque fiche commence par `[identifiant] Titre`, suivie de ses lignes de texte. 
 
 Le logo d'ouverture vient de `tools/fabrique/logo/RezoPC_Logo.stl` : `fabrique logo data` refait le modèle après une modification.
 
-Les armes, objets, sphères et ennemis sont dans `src/data.cpp`.
+Les armes, objets, sphères et ennemis sont dans `src/data.cpp`, avec le suivi des quêtes (`suivi`). Les images des bulles viennent de `tools/fabrique/images_objets.py`.
 
 ## Vérifier
 

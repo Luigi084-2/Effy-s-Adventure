@@ -128,6 +128,11 @@ effy: D'accord. Je t'aime, maman.
 > si retour_terre
 maman: Sur Mars ! Ma fille est allée sur Mars, et elle n'a même pas pris d'écharpe !
 > soin
+> va maman effy:1:0
+> attendre .9
+> anim effy magie
+> eclat effy ffb0c8 24
+> image soupe
 *: Un câlin, un bol de soupe, et toute l'équipe est en pleine forme.
 > sinon
 maman: Tu as encore de la confiture sur la joue. Viens là, que je te requinque.
@@ -244,13 +249,20 @@ effy: Mamou, j'ai déjà mangé deux tartines.
 gina: Deux ! Pauvre petite, tu ne tiens plus debout. Tiens, mets ça dans ton sac. Et partage avec le chat.
 belle: Cette femme est la seule personne raisonnable de ce village.
 > donne sante 2
+> image champignon
 gina: Si tu trouves des champignons bleus en chemin, rapporte-m'en trois. J'ai une recette qui remettrait un mort sur ses jambes.
+> image non
 > quete champignons Les recettes de Mamou Gina : trois champignons bleus
 > sinon
 > si objet:champignon>=3 !champignons_ok
 > drapeau champignons_ok
 > retire champignon 3
+> image champignon
 gina(joie): Trois beaux bleus ! Donne-moi cinq minutes. Et une cuillère en bois. Et éloigne ton grand-père.
+> anim gina donne
+> eclat gina 7aa8ff 50
+> regarde gina 2.6
+> image recette
 *: Une odeur de pluie et de beurre chaud envahit le village.
 > donne sante2 5
 > donne pouvoir 4
@@ -259,6 +271,7 @@ gina(joie): Trois beaux bleus ! Donne-moi cinq minutes. Et une cuillère en bois
 > sinon
 gina: Tu as bonne mine, mon trésor. Un peu maigre. Reviens dîner quand tu auras sauvé tout le monde.
 > soin
+> image recette
 *: Rien que l'odeur du gratin vous remet sur pied !
 > fin
 > fin
@@ -313,8 +326,10 @@ gerald: Et si jamais tu tombes sur un petit coffret, là-bas… Il est à moi. J
 > si objet:coffret !coffret_ok
 > retire coffret 1
 > drapeau coffret_ok
+> image coffret
 gerald(joie): Mon coffret ! Soixante ans ! Tu ne l'as pas ouvert, au moins ?
 effy: Non ! Qu'est-ce qu'il y a dedans ?
+> image non
 gerald: Des billes. Les plus belles du canton. Et l'une d'elles n'est pas vraiment une bille. Tiens, elle fait bzzz.
 > donne foudre
 > donne sous 500
@@ -343,9 +358,11 @@ odette: Bonjour ma puce ! Des fioles, des plumes, des griffes… Une épicerie, 
 @ronron
 > si !ronron_vu
 > drapeau ronron_vu
+> image pelote
 ronron: Ma pelote. Ma pelote ROUGE. Elle est partie. Elle a roulé, elle a roulé, et elle ne s'est pas retournée.
 belle: Il en fait des tonnes. C'est une pelote.
 ronron: Tu dis ça parce que tu n'as jamais aimé.
+> image non
 effy: On va te la retrouver, Ronron. Elle a roulé vers où ?
 ronron: Vers les collines. Là où descend tout ce qui est rond.
 > quete pelote Le chat qui a perdu sa pelote : la retrouver dans les collines
@@ -353,6 +370,7 @@ ronron: Vers les collines. Là où descend tout ce qui est rond.
 > si objet:pelote !pelote_ok
 > drapeau pelote_ok
 > retire pelote 1
+> image pelote
 ronron(joie): ROSALIE ! C'est toi ! Tu as maigri !
 belle: Il lui a donné un prénom.
 > donne hate
@@ -525,13 +543,22 @@ belle: Et je comprends pourquoi. Il fait sombre, c'est humide, et quelque chose 
 
 @inscription
 > drapeau inscription
+> va effy devant:1.2
+> attendre .7
+> anim effy attaque
+> eclat devant:1.4 5ab84a 60
 *: Sous le lierre et la mousse, un mur. Un mur en métal. Effy arrache quelques feuilles, et des lettres apparaissent.
+> son pc
+> eclat devant:2 5affb0 50
+> regarde devant:2 3.6
+> image mur
 *: PROJET STELLAIRE — TECHNOLOGIE EXTRATERRESTRE.
 effy: Belle… C'est l'étoile de Mamie Jeannine. Celle qui avait un volant.
 belle: Donc, pendant que tout le village jouait à la pétanque, il y avait un truc de l'espace sous la forêt. Depuis cent ans.
 effy: Et les cristaux noirs viennent de là-dedans.
 > son pc
 *: Quelque part, derrière la porte, une petite lumière verte vient de s'allumer.
+> image non
 > objectif Entre dans l'installation oubliée.
 
 @bloque:vieilleforet
@@ -550,13 +577,17 @@ effy: Il y a quelque chose, là, sous la végétation. Regardons de plus près.
 timeo: Effy ! Attends ! C'est moi ! Ne me donne pas de coup d'épée !
 effy: Timéo ?! Tu m'as suivie !
 timeo: Oui. Bon. Depuis le début. J'ai marché dans tout ce dans quoi vous avez marché, mais en moins bien.
+> image plaque
 timeo: Et je ne suis pas venu les mains vides. Regarde ce que j'ai trouvé près du ruisseau. Une plaque de métal. Avec le même dessin que sur ce mur !
 effy(joie): Le même symbole ! Timéo, c'est peut-être la clé !
 > son pc
 > tremble
 > anim timeo donne
+> eclat timeo:1:0 5affb0 60
+> rayon timeo devant:3 5affb0
 *: Timéo pose la plaque contre la porte. Un grondement. Des lumières s'allument l'une après l'autre, au fond d'un long couloir.
 timeo: J'ai ouvert une base extraterrestre. Avec une plaque. MOI.
+> image non
 effy: Il faut que je te dise un truc. Belle parle. Un gorille veut éteindre les étoiles. Et je pars sur Mars.
 timeo: … D'accord.
 effy: D'accord ?
@@ -579,6 +610,9 @@ vicky: J'étais chez moi, dans mon bois. Des bêtes que je connais depuis tout p
 effy: On va te sortir de là. Timéo, aide-moi !
 > combat arachnobot dronette
 > son coffre
+> anim effy attaque
+> eclat cage ffe07a 60
+> attendre .4
 > cache cage
 vicky(joie): LIBRE ! Merci ! Merci merci ! Je m'appelle Vicky. Yack-terrier. Ne riez pas, c'est une race très noble.
 belle: … Un chien.
@@ -650,6 +684,9 @@ lucette: Le secret de la pêche, c'est d'attendre. Le secret de l'attente, c'est
 > si !chateau_vu
 > drapeau chateau_vu
 effy: Il y a quelqu'un ?
+> son porte
+> tremble
+> anim timeo coup
 *: CLAC. Une porte se ferme. CLAC. Une autre. Et une troisième, plus loin, avec un petit retard.
 belle: Elle prend son temps pour la troisième. C'est une artiste.
 > fin
@@ -657,6 +694,7 @@ belle: Elle prend son temps pour la troisième. C'est une artiste.
 @piece_boussole
 > apparait boule objet:pelote devant:1.8 bleu haut .3 ech 1.3
 > regarde boule
+> image boussole
 *: Au bout du ponton, coincée entre deux roseaux, une petite boule de verre tourne toute seule.
 effy: La boussole stellaire ! Elle pointe… vers le ciel.
 timeo: Logique. C'est là qu'on va.
@@ -668,6 +706,8 @@ timeo: Logique. C'est là qu'on va.
 > si !grotte_vue
 > drapeau grotte_vue
 effy: Hé ho !
+> eclat devant:3 9ad0ff 30
+> regarde devant:3 5
 *: Hé ho… hé ho… hé ho… Et ta sœur ?
 timeo(peur): Les échos ne répondent pas, normalement !
 belle: Normalement, les chats non plus. Avance.
@@ -862,6 +902,9 @@ effy: Le réacteur ronronne. Belle est jalouse.
 @nef_navigation
 > si trajet_mars !dunes_vues
 > si !rep_navigation
+> eclat navigation 5affb0 30
+> regarde navigation 2.6
+> image ecran
 *: L'écran affiche : « Où voulez-vous aller ? » La planète Mars est… la petite rouge.
 > choix La petite rouge | La grosse avec des anneaux | La grosse boule jaune
 > si choix=1
@@ -884,9 +927,16 @@ belle: La boule jaune, c'est le Soleil. Je dis ça pour ceux qui tiennent à leu
 timeo: Un bouclier ? Ça, je connais ! Laisse-moi faire !
 > son garde
 > drapeau rep_bouclier
+> va timeo bouclier:1
+> attendre .8
+> anim timeo attaque
+> eclat bouclier 4ab8ff 90
+> regarde bouclier 3
+> image bouclier
 *: Timéo appuie sur tous les boutons à la fois. Par miracle, une bulle bleue enveloppe le vaisseau.
 timeo(joie): Voilà ! Exactement comme je l'avais prévu !
 > sinon
+> image bouclier
 *: La bulle bleue tient bon.
 > fin
 > sinon
@@ -1220,9 +1270,16 @@ timeo: Hé ! Je me demandais où elles étaient !
 @arrivee_usine
 > si !usine_vue
 > drapeau usine_vue
+> apparait c1 objet:caisse_marquee devant:3:-22
+> apparait c2 objet:caisse_marquee devant:3.4:0
+> apparait c3 objet:caisse_marquee devant:3:22
+> eclat c2 ffd08a 40
+> regarde c2 4.5
+> image usine
 *: Toc. Toc. Toc. Des milliers de boulons tombent dans des milliers de caisses, exactement en même temps.
 timeo: Trois milliards de boulons. Mais qu'est-ce qu'on peut bien construire, avec trois milliards de boulons ?
 belle: Quelque chose de trop gros. C'est toujours quelque chose de trop gros.
+> image non
 > fin
 
 @boss_contremaitre
@@ -1252,15 +1309,23 @@ timeo: Il recommence. Il a dit « oh » bizarrement.
 > fin
 
 @carnet1
+> anim effy donne
+> eclat devant:1 f2e2b8 20
+> image document
 *: Par terre, une page arrachée. L'écriture est petite, serrée, et chaque phrase est soulignée trois fois.
 *: « Jour 12. Les cristaux répondent. Avec assez de lumière, on peut les faire pousser. Les autres disent que c'est dangereux. Les autres ont toujours peur. »
 effy: Un scientifique a travaillé ici.
+> image non
 > donne document 1
 
 @carnet2
+> anim timeo donne
+> eclat devant:1 f2e2b8 20
+> image document
 *: Une deuxième page, coincée sous une foreuse encore tiède.
 *: « Jour 40. Ils ont refusé mon projet. Ils ont ri. Un jour, ils lèveront la tête, et il n'y aura plus rien à voir. Signé : C… »
 timeo: C… comme Camille ? Comme Christophe ?
+> image non
 effy: Comme Crados.
 belle: Un méchant qui tient un journal intime. C'est toujours comme ça qu'on les attrape.
 > donne document 1
@@ -1281,6 +1346,9 @@ gardien|Gardien des Anciens: LE GRAND SINGE N'AVAIT PAS DIT BONJOUR. IL A PRIS U
 belle: Enfin un ennemi bien élevé.
 > combat gardien
 gardien|Gardien des Anciens: C'ÉTAIT TRÈS AGRÉABLE. TENEZ : LE SINGE AVAIT OUBLIÉ CECI.
+> anim gardien donne
+> eclat effy:1:0 ffd08a 30
+> image plan_olympe
 *: C'est un plan. Un plan du Mont Olympe, avec une croix au milieu et un mot : « LABO ».
 > donne document 1
 > donne pouvoir2 1
@@ -1874,8 +1942,12 @@ maurice: Vous avez construit un mur de vingt mille kilomètres ? À la MAIN ? Et
 > fin
 
 @muraille_vue
+> eclat devant:5 ffd86a 90
+> regarde devant:5 7 2.4
+> image toit_dore
 *: Le vent écarte un instant la brume. Au loin, un toit doré brille, posé sur la montagne comme une couronne.
 aurora: C'est là. Je le sens d'ici. Quelque chose m'appelle. Tout doucement.
+> image non
 effy: Ça te fait peur ?
 aurora: Non. On dirait une berceuse.
 
@@ -1928,12 +2000,15 @@ maurice: Un des morceaux que Crados veut réunir.
 > fin
 
 @stele
+> image stele
 *: « D'abord se lève celui qui chauffe les pierres.
 *: Ensuite vient celle qui suit la marée.
 *: Et la toute petite passe en dernier, car elle vient de plus loin. »
 timeo: Celui qui chauffe les pierres… Un grille-pain ?
 
 @levier_soleil
+> regarde levier_soleil 2.4
+> image levier_soleil
 *: Un levier de bronze, avec un grand soleil gravé dessus.
 > choix Tirer le levier | Ne pas toucher
 > si choix=1
@@ -1944,6 +2019,7 @@ timeo: Celui qui chauffe les pierres… Un grille-pain ?
 > fin
 
 @levier_lune
+> image levier_lune
 *: Un levier d'argent, avec un croissant de lune.
 > choix Tirer le levier | Ne pas toucher
 > si choix=1
@@ -1960,6 +2036,7 @@ timeo(peur): Ce n'était pas le bon ! Ce n'était PAS le bon !
 > fin
 
 @levier_etoile
+> image levier_etoile
 *: Un tout petit levier de fer, avec une étoile minuscule.
 > choix Tirer le levier | Ne pas toucher
 > si choix=1
@@ -2104,6 +2181,9 @@ daisy: Les courgettes repoussent. C'est têtu, une courgette. Prends exemple.
 @arrivee_sel
 > si !sel_vu
 > drapeau sel_vu
+> va effy devant:2.4
+> attendre .9
+> regarde devant:6 8 1.6
 *: Du blanc. Du blanc jusqu'à l'horizon, et un soleil gros comme une assiette.
 vicky: Quelqu'un a renversé tout le sel du monde.
 effy: Restez groupés. Il y a des coyotes, là-bas. Et ils n'ont pas l'air d'aller bien.
@@ -2238,8 +2318,13 @@ coyotaupe|Vieux Poussierate: Ouf… Ça m'a débouché les oreilles. La grande p
 @arrivee_reseau
 > si !reseau_vu
 > drapeau reseau_vu
+> va effy devant:1.6
+> regarde devant:4 7 1.8
+> image affiche
 *: Un couloir immense. Des lampes blanches. Des portes blindées. Et partout, sur les murs, le même portrait : Crados, de profil, l'air très content de lui.
 timeo: Il y en a un tous les trois mètres.
+> image non
+> image porte3
 maurice: Une porte à trois serrures. Il nous faut trois cartes d'accès. Elles doivent être dans les bureaux, au bout des couloirs.
 > objectif Trouve les trois cartes d'accès du réseau souterrain.
 > fin
@@ -2251,10 +2336,15 @@ maurice: La porte demande trois cartes. On n'a pas encore les trois.
 > si !carte1_ok
 > drapeau carte1_ok
 > donne carte 1
+> anim effy donne
+> regarde carte1 2.6
+> image tasse
 *: Sous une tasse « Meilleur patron de l'univers », une carte d'accès.
 effy: Il s'est offert la tasse lui-même, tu crois ?
+> image non
 > scene cartes
 > sinon
+> image tasse
 *: Le bureau est vide. La tasse vous regarde.
 > fin
 
@@ -2262,9 +2352,17 @@ effy: Il s'est offert la tasse lui-même, tu crois ?
 > si !carte2_ok
 > drapeau carte2_ok
 > donne carte 1
+> apparait dormeur robot/7a8a92/ffc84a/100 devant:1.9:35 assis ech .8
+> regarde dormeur 2.8
 *: Un robot dort, une carte d'accès posée sur les genoux. Il ronfle : « bzzz-clic, bzzz-clic ».
 belle: Laissez faire une professionnelle.
+> va belle dormeur:.9
+> regarde belle 2.8
 *: Belle avance une patte. Puis l'autre. Puis elle repart avec la carte entre les dents.
+> anim belle donne
+> va belle effy:1.1:-40
+> attendre .8
+> disparait dormeur
 > scene cartes
 > sinon
 *: Bzzz-clic. Bzzz-clic.
@@ -2274,10 +2372,15 @@ belle: Laissez faire une professionnelle.
 > si !carte3_ok
 > drapeau carte3_ok
 > donne carte 1
+> regarde carte3 2.6
+> anim effy donne
+> image dossier_animaux
 *: Des étagères, à perte de vue. Un dossier dépasse : « ANIMAUX CAPTURÉS — LOT 12 ». Une carte d'accès sert de marque-page.
 vicky: Capturés ? Il y a des animaux ici ?
+> image non
 > scene cartes
 > sinon
+> image dossier_animaux
 *: Le dossier est toujours ouvert à la même page. Vicky grogne en passant devant.
 > fin
 
@@ -2286,6 +2389,10 @@ vicky: Capturés ? Il y a des animaux ici ?
 > drapeau trois_cartes
 > retire carte 3
 > son pc
+> anim effy magie
+> eclat effy 5affb0 50
+> tremble
+> image porte3
 *: Les trois cartes sont réunies. Au loin, une porte énorme se déverrouille en soupirant.
 > objectif Passe la porte aux trois serrures, au bout du réseau.
 > fin
@@ -2299,12 +2406,19 @@ maurice: Des robots savants. Ils mélangent des cristaux noirs avec… Oh non. A
 > fin
 
 @dossier1
+> anim fox donne
+> eclat devant:1 f2e2b8 20
+> image dossier_armee
 *: Un dossier ouvert sur une paillasse. « PROJET ARMÉE. Transformer des créatures ordinaires en soldats capables de supporter les cristaux noirs. But : protéger la forteresse. »
 fox: Il a une forteresse. Évidemment qu'il a une forteresse.
 
 @dossier2
+> anim maurice donne
+> eclat devant:1 f2e2b8 20
+> image dossier_eteigneur
 *: Un autre dossier, taché de banane. « ÉTEIGNEUR STELLAIRE. État : prêt à 96 %. Il manque UN fragment. Celui de Chine a disparu. Se rabattre sur l'autre : centrale de Luméria, Mars. »
 maurice(peur): Luméria ! L'endroit inconnu, sur le disque… c'était chez MOI ! C'est ce fragment qui alimente la centrale !
+> image non
 effy: Alors il va attaquer Mars.
 maurice: Il faut que je les prévienne. Il faut… Il faut qu'on sorte d'ici.
 
@@ -2335,6 +2449,9 @@ sujetzero|Gaston: Il y en a d'autres. Derrière cette porte. Beaucoup d'autres. 
 > si !detention_vue
 > drapeau detention_vue
 > chapitre 28 Les prisonniers du désert
+> apparait z1 bete:lapin cage1:1.9:-25 ech .9
+> apparait z2 bete:lapin cage1:2:25 ech .8
+> regarde cage1 6
 *: Des cages. Des rangées de cages. Des lapins de la campagne, des coyotes du désert, des oiseaux de Chine.
 vicky: Moi aussi, j'ai été dans une cage. On les ouvre. TOUTES. Maintenant.
 > objectif Ouvre les trois blocs de cellules.
@@ -2461,7 +2578,13 @@ effy: On retourne sur Mars. Tout de suite. Avant lui.
 > si !lumeria2_vue
 > drapeau lumeria2_vue
 > chapitre 32 La planète plongée dans le chaos
+> apparait r1 robot/3a2e44/ff4a6a/112 devant:5:-25
+> apparait r2 robot/3a2e44/ff4a6a/112 devant:5.5:25
+> va r1 devant:5:25
+> va r2 devant:5.5:-25
+> regarde devant:5 7 1.4
 *: Il n'y a plus de lumière sous les dômes. Des robots patrouillent dans les rues. Des yeux rouges, partout, qui tournent lentement.
+> disparait r1 r2
 maurice: Luméria… Je ne la reconnais pas.
 effy: Où sont les habitants ?
 ziloune|Doyenne Ziloune: Ici, petite. Dans les caves, et derrière les volets. Vite, entrez dans le cercle de la fontaine, les robots n'y viennent pas.
@@ -2556,6 +2679,10 @@ belle: Il ne tremble plus des genoux. Quelqu'un d'autre l'a remarqué ?
 > combat soldaton mastoquard
 > drapeau generateur1
 > son elan
+> eclat gen1 fff2a0 120
+> rayon gen1 devant:4 fff2a0
+> etoiles 6
+> regarde gen1 4.5
 *: Vrooouum. Une rue s'allume. Puis une autre. Une fenêtre s'ouvre, et une voix crie : « OHÉ ! IL Y A QUELQU'UN ? »
 effy(joie): OHÉ ! ON EST LÀ !
 > objectif Rallume le générateur du Grand Marché.
@@ -2569,6 +2696,9 @@ effy: Il faut d'abord rallumer le générateur du quartier.
 @arrivee_quartier2
 > si !quartier2_vu
 > drapeau quartier2_vu
+> regarde devant:4 6 1.5
+> anim vicky attaque
+> image affiche
 *: Des étals renversés. Des affiches, partout : « CRADOS LE GRAND », « CRADOS LE BEAU », « CRADOS LE TRÈS INTELLIGENT ». Quelqu'un a dessiné des moustaches sur toutes.
 vicky: J'aime bien les gens de ce quartier.
 > fin
@@ -2578,6 +2708,15 @@ vicky: J'aime bien les gens de ce quartier.
 > combat dronoir mastoquard dronoir
 > drapeau generateur2
 > son elan
+> eclat gen2 fff2a0 120
+> feux 7
+> apparait m1 alien:1 effy:2.6:-35
+> apparait m2 alien:3 effy:3:0
+> apparait m3 alien:2 effy:2.6:35
+> regarde m2 5
+> anim m1 victoire
+> anim m2 victoire
+> anim m3 victoire
 *: Le marché s'illumine. De vieux haut-parleurs grésillent, puis se mettent à jouer une valse. Des volets s'ouvrent. Des gens sortent, d'abord un, puis dix, puis cent.
 belle: Ils nous applaudissent ?
 effy: Ils t'applaudissent, toi. Regarde, ils crient ton nom.
@@ -2604,6 +2743,11 @@ maurice: Quand elles seront rallumées. Il y a beaucoup de couplets.
 > combat soldaton cristalin soldaton
 > drapeau generateur3 trois_generateurs
 > son elan
+> eclat gen3 fff2a0 120
+> feux 8
+> etoiles 8
+> anim tous victoire
+> regarde gen3 5
 *: Les trois quartiers sont rallumés. D'un bout à l'autre de la ville, les gens s'appellent, se répondent, se retrouvent.
 ziloune|Voix de Ziloune: Je t'entends, petite ! On t'entend TOUS ! La route de la centrale est ouverte !
 > objectif Entre dans la centrale de lumière et protège le dernier fragment.
@@ -2699,9 +2843,14 @@ effy: Alors on y va. Tous les sept.
 @arrivee_rivage
 > si !rivage_vu
 > drapeau rivage_vu
+> ciel .2
+> va effy devant:1.8
+> regarde devant:6 9 2.6
+> image astre_mort
 *: Plus un bruit. Des rochers flottent dans le noir. Au milieu du ciel, un grand rond éteint, plus noir que le noir.
 effy: C'était une étoile, ça ?
 maurice: La première. Celle sur laquelle il a fait ses essais.
+> image non
 > objectif Traverse les débris de l'étoile morte jusqu'à la forteresse.
 > fin
 
@@ -2737,6 +2886,9 @@ maurice: Ses laboratoires. Regardez comme c'est bien rangé. Il classait ses cra
 > fin
 
 @journal_crados
+> anim effy donne
+> eclat devant:1 f2e2b8 20
+> image cahier
 *: Un cahier, posé bien droit sur un bureau immense. La dernière page est toute froissée.
 *: « Jour 900. Tout est prêt. Personne n'est venu voir. J'ai invité Bananard à visiter. Il a dit : “C'est grand.” C'est tout. “C'est grand.” »
 *: Et en dessous, écrit plus petit : « Maurice aurait compris, lui. »
@@ -2782,16 +2934,23 @@ crados|Haut-parleur: Vous arrivez trop tard ! La machine chauffe ! Dans une heur
 
 @panneau_controle
 > si !panneau_coupe
+> regarde panneau1 2.6
+> image cables
 *: Trois câbles. Un bleu, un rouge, et un jaune avec une étiquette : « LE BON ». C'est sûrement un piège.
 > choix Le bleu | Le rouge | Le jaune
 > si choix=3
 > son elan
+> image non
 > drapeau panneau_coupe
+> eclat panneau1 ffe07a 90
 *: Ce n'était pas un piège. Toutes les défenses s'éteignent.
 crados|Haut-parleur: C'ÉTAIT POUR NE PAS ME TROMPER, MOI !
 > sinon
 > combat soldaton dronoir savantin
 > drapeau panneau_coupe
+> anim vicky attaque
+> eclat panneau1 5ab8ff 120
+> tremble
 *: Mauvais câble ! Mais dans la bagarre, Vicky a mâché les deux autres. Toutes les défenses s'éteignent.
 vicky: Goût cuivre. Notes de poussière.
 > fin
@@ -3103,10 +3262,16 @@ maurice(joie): Trois bibelots ! Oh ! Le presse-agrumes à deux vitesses ! La clo
 
 @feu:14_friandises
 > quand objet:friandise>=4
+> image friandise
 belle: … Quatre. Tu en as trouvé quatre.
 effy: Elles sont toutes pour toi.
+> pose belle assis
+> regarde belle 2.2
 *: Belle mange très lentement, les yeux fermés. Puis elle en pousse une, du bout de la patte, vers Effy.
 belle: Une pour toi. Ne dis rien. Mange.
+> anim belle donne
+> eclat effy ffe27a 30
+> pose belle debout
 > retire friandise 4
 > donne vitesse
 > donne force
