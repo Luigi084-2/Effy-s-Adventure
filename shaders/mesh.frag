@@ -30,7 +30,8 @@ float shadow(){
   vec2 e=smoothstep(vec2(0.5),vec2(0.42),abs(s.xy-0.5)); return mix(1.0,r,e.x*e.y*sunDir.w);
 }
 void main(){
-  vec3 N=normalize(vN), V=normalize(cam.xyz-vW); if(!gl_FrontFacing) N=-N;
+  vec3 N=normalize(vN), V=normalize(cam.xyz-vW); if(EXTRA.y>8.5&&dot(vN,cam.xyz-vW)<0.0) discard; // murs et plafonds : invisibles de dos
+  if(!gl_FrontFacing) N=-N;
   if(EXTRA.w<0.0&&fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(0.06711056,0.00583715))))>-EXTRA.w) discard; // disparition en trame : jamais de transparence qui montre l'intérieur
   vec3 alb=pow(vC.rgb,vec3(2.2)); float em=vC.a; float spec=0.0; int m=int(vM+0.5); bool uvd=vT.x>=0.0;
   if(uvd){ alb*=pow(texture(texAlb,vT).rgb,vec3(2.2)); if(misc.w>0.5){ vec3 p1=dFdx(vW),p2=dFdy(vW); vec2 u1=dFdx(vT),u2=dFdy(vT); float r=sign(u1.x*u2.y-u2.x*u1.y); vec3 T=(p1*u2.y-p2*u1.y)*r,B=(p2*u1.x-p1*u2.x)*r; T-=N*dot(T,N); B-=N*dot(B,N); float lt=dot(T,T),lb=dot(B,B); if(lt>1e-16&&lb>1e-16){ vec3 q=texture(texNrm,vT).xyz*2.0-1.0; N=normalize(T*q.x/sqrt(lt)-B*q.y/sqrt(lb)+N*q.z); } } }
