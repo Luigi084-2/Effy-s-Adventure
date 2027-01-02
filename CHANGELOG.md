@@ -1,5 +1,12 @@
 # Journal des versions
 
+## 0.6.7
+- Le retour sur Terre et la Chine : onze passages qui étaient seulement racontés se voient maintenant à l'écran
+- Nouveaux décors dans les Lanternes, sous les racines et au Temple des Étoiles
+- Le gardien de la lisière n'est plus visible avant son arrivée
+- La caméra coupe franchement quand elle doit revenir de très loin, au lieu de traverser le décor
+- Six scènes refaites et cinq de plus dans Menu > Revoir
+
 ## 0.6.6
 - Carte ronde : une flèche dorée suit le vrai chemin vers la suite, même en revenant d'un détour
 - Supprimer une partie sauvegardée, avec confirmation

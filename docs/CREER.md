@@ -55,7 +55,7 @@ wen|Voix lointaine: Le nom affiché peut être changé après la barre.
 | `acte Acte I \| Titre`, `chapitre 3 Titre` | Affiche un grand carton de titre |
 | `evolue` | Fait passer l'épée d'Effy à sa forme suivante |
 | `quitte personnage` | Retire un héros de l'équipe |
-| `cache id` | Fait disparaître un personnage ou un objet |
+| `cache id` | Fait disparaître un personnage, un objet ou le gardien du lieu |
 | `apparait id modèle lieu …` | Fait entrer un figurant pour la scène. Options : `holo`, `rouge`, `bleu` (hologramme), `ech 0.6`, `haut 0.9`, `cap 90`, `assis`, `ko` |
 | `disparait id`, `devient id modèle éch` | Le fait partir en fondu ; le transforme |
 | `va qui lieu`, `place qui lieu`, `accourt a b c` | Marche jusqu'au lieu ; s'y trouve d'un coup ; plusieurs habitants viennent autour d'Effy |
@@ -70,6 +70,8 @@ wen|Voix lointaine: Le nom affiché peut être changé après la barre.
 | `porte ferme`, `porte ouvre` | Tient les portes fermées pendant la scène |
 | `ouvre n`, `claque n force` | Tient ouverte, puis claque la porte n du lieu (`-1` : la sortie) |
 | `onde lieu hauteur couleur taille n` | Des ronds qui s'élargissent, comme un son |
+| `vague lieu couleur rayon durée [hauteur]` | Une grande onde de lumière qui court au ras du sol |
+| `essaim lieu objet n rayon durée` | Des objets qui volent de partout pour s'assembler en un point (`disparait essaim` pour finir) |
 | `vole id lieu durée hauteur` | Déplace un figurant en ligne droite, sans marcher |
 | `enfouit id profondeur`, `surgit id` | Le gardien disparaît sous le sol, puis en sort |
 | `eteint id` | Éteint une lueur |

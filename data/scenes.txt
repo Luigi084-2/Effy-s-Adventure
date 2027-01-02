@@ -309,7 +309,7 @@ scene boss_gardeprofond
 
 [aurora] Aurora et la lumière dorée
 quand aurora_vue
-version 505
+version 607
 zone valclair
 place aurora:1.8:0
 equipe effy belle timeo vicky maurice
@@ -318,12 +318,21 @@ scene aurora
 
 [vague] La Vague noire
 quand boss:lisiere
-version 505
+version 607
 zone lisiere
 place boss
 equipe effy belle timeo vicky maurice aurora
 drapeaux epee timeo_la vicky_la maurice_vu aurora_vue lisiere_vue
 scene boss_vaguenoire
+
+[yeux] Des yeux dans les bambous
+quand bambous_vus
+version 607
+zone bambous
+place p:0.005
+equipe effy belle timeo vicky maurice aurora
+drapeaux epee timeo_la vicky_la decollage retour_terre longyun_vue
+scene arrivee_bambous
 
 [fox] Fox, le renard solitaire
 quand fox_la
@@ -336,7 +345,7 @@ scene fox_rencontre
 
 [heron] Le héron numéro vingt-sept
 quand vu:territoire_nids
-version 505
+version 607
 zone rizieres
 place b:1
 equipe effy belle timeo vicky maurice aurora fox
@@ -345,16 +354,43 @@ scene territoire_nids
 
 [terriers] Le petit blaireau
 quand vu:territoire_terriers
-version 505
+version 607
 zone fleuve
 place p:0.73
 equipe effy belle timeo vicky maurice aurora fox
 drapeaux epee fox_la fleuve_vu
 scene territoire_terriers
 
+[lanternes] Mille lanternes
+quand lanternes_vues
+version 607
+zone lanternes
+place p:0.01
+equipe effy belle timeo vicky maurice aurora fox
+drapeaux epee timeo_la vicky_la decollage retour_terre fox_la
+scene arrivee_lanternes
+
+[voeu] Un vœu pour deux
+quand boss:lanternes
+version 607
+zone lanternes
+place boss
+equipe effy belle timeo vicky maurice aurora fox
+drapeaux epee timeo_la vicky_la decollage retour_terre fox_la lanternes_vues
+scene boss_merelanterne
+
+[chaine] Des machines sous les racines
+quand racines_vues
+version 607
+zone racines
+place p:0.01
+equipe effy belle timeo vicky maurice aurora fox
+drapeaux epee timeo_la vicky_la decollage retour_terre fox_la
+scene arrivee_racines
+
 [fabricateur] Les animaux rentrent chez eux
 quand boss:racines
-version 505
+version 607
 zone racines
 place boss
 equipe effy belle timeo vicky maurice aurora fox
@@ -370,9 +406,18 @@ equipe effy belle timeo vicky maurice aurora fox
 drapeaux epee fox_la neige_vue
 scene bonhomme
 
+[leviers] La dernière pierre
+quand temple_ouvert
+version 607
+zone temple
+place p:0.655
+equipe effy belle timeo vicky maurice aurora fox
+drapeaux epee timeo_la vicky_la decollage retour_terre fox_la temple_vu lev_soleil lev_lune
+scene levier_etoile
+
 [ancestral] Le Gardien ancestral
 quand boss:temple
-version 505
+version 607
 zone temple
 place boss
 equipe effy belle timeo vicky maurice aurora fox

@@ -2129,7 +2129,28 @@ maurice: Je ne me trompe presque j—
 > son foudre
 > tremble
 > clair
-*: Une vague d'énergie violette traverse le village. Les volets claquent. Au loin, vers la lisière, quelque chose hurle.
+> filme aurora .6 0,27 8 coupe
+> vague aurora 5a10e0 34 2.2
+> vague aurora 7a20ff 24 2.5
+> lueur vio aurora 1.2 a04aff 2.2
+> son terre
+> attendre .9
+> son porte
+> tremble
+> son porte
+*: Une vague d'énergie violette traverse le village. Les volets claquent.
+> lueur non
+> sombre .6 .4
+> filme 0,-30 2.4 0,-14 2.6 coupe
+> lueur o1 -3,-31 2.2 a04aff .7 clignote
+> lueur o2 2,-33 2.6 a04aff .7 clignote
+> lueur o3 5,-31 1.8 a04aff .7 clignote
+> son rugir
+> attendre .6
+*: Et au loin, vers la lisière, quelque chose hurle.
+> lueur non
+> sombre 0 .6
+> filme non
 aurora(peur): Pardon ! Pardon, je n'ai pas fait exprès !
 effy: Ce n'est pas ta faute. Il y a des créatures, là-bas ! Il faut protéger le village !
 aurora: Je viens avec toi. C'est moi qui les ai réveillées. Et je veux comprendre ce que j'ai dans les mains.
@@ -2157,8 +2178,24 @@ belle: Une magicienne qui soigne. Enfin quelqu'un d'utile.
 > fin
 
 @boss_vaguenoire
-> regarde vaguenoire 5
-*: Entre les sapins, des centaines d'éclats noirs s'assemblent. Une jambe. Deux bras. Et deux yeux violets.
+> filme vaguenoire 1.2 vaguenoire:7.5:22 2.4 coupe
+> sombre .35 .5
+> essaim vaguenoire eclat_noir 34 7 1.9
+> son glace
+> attendre 1.5
+*: Entre les sapins, des centaines d'éclats noirs s'assemblent.
+> son rugir
+> surgit
+> lueur vn vaguenoire 1.3 a04aff 2.4
+> tremble
+> attendre 1.6
+> disparait essaim
+> eclat vaguenoire a04aff 90
+> eteint vn
+> attendre .4
+*: Une jambe. Deux bras. Et deux yeux violets.
+> sombre 0 1
+> filme non
 vaguenoire|Vague noire: … LUMIÈRE … DONNEZ …
 maurice: C'est le cristal d'Aurora ! Il a attiré tous les autres !
 aurora: Il a faim. Je le sens. Il n'est même pas méchant. Il a juste… tellement faim.
@@ -2292,7 +2329,25 @@ huo: Zzzz… Hein ? Je ne dormais pas.
 > drapeau bambous_vus
 aurora: Écoutez… Rien. Même pas un oiseau.
 effy: Hé ho ! Il y a quelqu'un ? N'ayez pas peur, je parle votre langue !
+> apparait y0 objet:yeux p:0.03:2.6 haut 0.8 ech 1.3 cap 262 clignote
+> apparait y1 objet:yeux p:0.034:3.3 haut 1.5 ech 1.4 cap 262
+> apparait y2 objet:yeux p:0.036:-2.7 haut 0.7 ech 1.5 cap 292
+> apparait y3 objet:yeux p:0.042:3.0 haut 0.6 ech 1.6 cap 262 clignote
+> apparait y4 objet:yeux p:0.044:-3.4 haut 1.6 ech 1.3 cap 292
+> apparait y5 objet:yeux p:0.05:-2.9 haut 1.0 ech 1.4 cap 292
+> apparait y6 objet:yeux p:0.055:3.6 haut 1.8 ech 1.5 cap 262 clignote
+> apparait y7 objet:yeux p:0.06:2.9 haut 0.9 ech 1.6 cap 262
+> apparait y8 objet:yeux p:0.066:-3.5 haut 0.7 ech 1.3 cap 292
+> apparait y9 objet:yeux p:0.072:-3.0 haut 1.5 ech 1.4 cap 292 clignote
+> apparait y10 objet:yeux p:0.075:3.4 haut 1.2 ech 1.5 cap 262
+> sombre .8 .4
+> filme p:0.06 1.1 p:0.008 1.7 coupe
+> attendre 1
 belle: Ils ont peur, justement. Je les sens. Des dizaines de paires d'yeux.
+> disparait tous
+> attendre .7
+> sombre 0 .8
+> filme non
 > objectif Cherche un animal qui accepte de parler, dans la forêt de bambous.
 > fin
 
@@ -2378,16 +2433,28 @@ fox: Maintenant, je dors mal.
 > fin
 
 @territoire_nids
-> apparait heron objet:heron devant:2.2
-> regarde heron
-*: Des nids renversés, dans les roseaux. Dans l'un d'eux, une plume blanche, et un héron tout maigre qui n'ose pas bouger.
+> apparait ni1 objet:nid_renverse devant:2.9:-62
+> apparait ni2 objet:nid_renverse devant:3.6:-98 ech .9 cap 70
+> apparait ni3 objet:nid_renverse devant:4.4:-80 ech 1.1 cap 200
+> filme devant:3.3:-80 .5 effy:1.5:60 2
+> attendre 1.1
+*: Des nids renversés, dans les roseaux. Des plumes blanches. Et plus personne.
+> apparait heron objet:heron devant:2.5:-80
+> filme heron .9 effy:1.6:-20 1.5
+*: Si : un héron tout maigre, qui n'ose pas bouger.
+> filme non
 effy: N'aie pas peur. Fox est revenu. On va chasser les machines.
 fox: … Bonsoir, numéro vingt-sept.
 > va fox heron:.8
 > regarde heron
+> filme heron .9 effy:1.6:-20 1.5
 *: Le héron pose son bec sur la tête du renard, une seconde. Puis il s'envole prévenir les autres.
 > eclat heron ffffff 60
 > son vent
+> vole heron devant:16:-80 2.6 7
+> filme heron 2 effy:2:95 1.6
+> attendre 1.6
+> filme non
 > disparait heron
 > var animaux 1
 > donne plume 2
@@ -2436,9 +2503,18 @@ passeur: Le fleuve coule toujours du même côté. C'est reposant.
 > fin
 
 @territoire_terriers
-> apparait petitblaireau bete:blaireau devant:2.2 ech .6 assis
+> apparait te1 objet:terrier devant:4:-34 ech 1.2
+> apparait te2 objet:terrier devant:3.8:-9 ech 1.3
+> apparait te3 objet:terrier devant:3.9:17 ech 1.2
+> apparait te4 objet:terrier devant:4.3:40 ech 1.3
+> apparait balu objet:baluchon devant:2.35:-2 ech 1.3
+> apparait petitblaireau bete:blaireau balu ech .6 haut .42 assis
+> filme devant:3.9:4 .6 effy:1.7:160 1.9
+> attendre 1.2
+*: Une rangée de terriers, sous la berge. Vides.
+> filme non
 > regarde petitblaireau
-*: Une rangée de terriers, sous la berge. Vides. Devant l'un d'eux, un tout petit blaireau attend, assis sur un baluchon.
+*: Devant l'un d'eux, un tout petit blaireau attend, assis sur un baluchon.
 effy: Tu attends quelqu'un ?
 petitblaireau|Petit blaireau: Ma maman a dit : « Reste là, je reviens. » Mais les cliquetants font du bruit, là-haut, sous le grand arbre.
 fox: Sous le grand arbre… L'arbre millénaire. Alors c'est là qu'ils se cachent.
@@ -2450,7 +2526,10 @@ effy: On va te la ramener, ta maman. C'est promis.
 @arrivee_lanternes
 > si !lanternes_vues
 > drapeau lanternes_vues
+> filme deco_lv3 .1 p:0.003:-.6 2.1 coupe
+> attendre 1
 effy: Mille lanternes… Et chacune a un petit papier.
+> filme non
 belle: Ne souffle sur rien. Ne touche à rien. Ne cours pas. Je parle au chien.
 vicky: Je n'ai RIEN fait !
 > fin
@@ -2462,8 +2541,18 @@ merelanterne|Mère Lanterne: Un gorille est venu. Il a lu la sienne à voix haut
 merelanterne|Mère Lanterne: Je dois savoir si tes yeux sont ceux de quelqu'un qui souffle, ou de quelqu'un qui allume. EN GARDE !
 > combat merelanterne
 merelanterne|Mère Lanterne: Tu allumes. Accroche donc la tienne, à côté des autres.
+> apparait mienne objet:lanterne_voeu effy:.8 haut 1
+> lueur mienne effy:.8 1 ff9a4a .8 doux pc
 effy: Je peux mettre un vœu pour deux ?
 merelanterne|Mère Lanterne: Ce sont les meilleurs.
+> filme effy:1.6 2 effy:3.4:55 1.3
+> eteint mienne
+> vole mienne effy:1.8 2.2 2.7
+> attendre 1.9
+> lueur mien2 effy:1.8 2.7 ff9a4a 1.3 doux niveau
+> attendre .8
+*: La lanterne d'Effy monte doucement, et va se mêler aux autres.
+> filme non
 > donne sous 4500
 > objectif Monte vers les Monts de Jade.
 
@@ -2491,29 +2580,68 @@ bananard|Général Bananard: C'est ce que me dit ma mère. … L'entrée est ent
 > si !racines_vues
 > drapeau racines_vues
 fox: J'ai dormi au-dessus de cet endroit pendant six ans. Six ans, et je n'ai rien entendu.
+> filme deco_conv .8 p:0.066:.4 1.8 coupe
+> apparait e1 objet:eclat_noir deco_conv+-.9+.4 haut .95 tourne 1 ech 1.2
+> apparait e2 objet:eclat_noir deco_conv+-.1+.05 haut .95 tourne 1 ech 1.2
+> apparait e3 objet:eclat_noir deco_conv+.7+-.3 haut .95 tourne 1 ech 1.2
+> apparait e4 objet:eclat_noir deco_conv+1.5+-.65 haut .95 tourne 1 ech 1.2
+> lueur chaine deco_conv 1 a04aff 1.4 clignote
+> son pc
+> attendre .9
+> son pc
 effy: Regardez… Des machines. Elles fabriquent des cristaux noirs. À la chaîne !
+> filme deco_cuve2 1.1 deco_cuve2+-2.2+-2.7 1.6 coupe
+> attendre .8
 maurice: Et des créatures. Il les fait POUSSER, comme des radis.
+> disparait tous
+> lueur non
+> filme non
 fox: Alors ce n'était pas une maladie. Ni la malchance. Quelqu'un les a fabriquées. Exprès.
 > objectif Détruis la machine qui fabrique les cristaux noirs.
 > fin
 
 @boss_fabricateur
+> apparait ca1 objet:cage fabricateur:5:148
+> apparait ca2 objet:cage fabricateur:5.2:178
+> apparait ca3 objet:cage fabricateur:5:-150
+> apparait l1 bete:oiseau fabricateur:5:148 haut .35
+> apparait l2 bete:oiseau fabricateur:5.2:172 haut .35
+> apparait l3 bete:ecureuil fabricateur:5.2:183
+> apparait l4 bete:ecureuil fabricateur:5:144
+> apparait l5 bete:blaireau fabricateur:5:-150 ech 1.1
 fabricateur|Fabricateur: OBJECTIF DU JOUR : NEUF MILLE CRÉATURES. RETARD : CINQ. MOTIF DU RETARD : RENARD.
 fox(joie): Il parle de moi.
+> filme ca2 .8 fabricateur:1.9:120 2.2 coupe
+> attendre .8
 effy: Et ces cages, au fond… Le panda avait raison. Ils sont tous là !
+> filme non
 vicky: Je prends la patte gauche !
 fox: Je prends tout le reste.
 > combat fabricateur
 > pose fabricateur ko
+> filme ca2 .8 fabricateur:1.9:120 2.2 coupe
+> attendre .5
+*: La machine s'effondre.
 > son coffre
+> eclat ca1 ffe07a 40
+> disparait ca1
+> attendre .4
+> son coffre
+> eclat ca2 ffe07a 40
+> disparait ca2
+> attendre .4
+> son coffre
+> eclat ca3 ffe07a 40
+> disparait ca3
 > son soin
-> apparait l1 bete:oiseau effy:4:35
-> apparait l2 bete:oiseau effy:5:10 haut .6
-> apparait l3 bete:ecureuil effy:3.6:-15
-> apparait l4 bete:ecureuil effy:4.4:-40
-> apparait l5 bete:blaireau effy:3.2:-60 ech 1.1
-> regarde l3 5
-*: La machine s'effondre. Les cages s'ouvrent. Des merles, des hérons, des écureuils, et une grosse maman blaireau qui part en courant vers le fleuve.
+> vole l1 effy:3:35 1.8 .9
+> vole l2 effy:3.6:10 2 1.3
+> va l3 effy:2.6:-15
+> va l4 effy:3.1:-40
+> va l5 effy:2.2:-60
+> attendre .9
+*: Les cages s'ouvrent. Des merles, des hérons, des écureuils, et une grosse maman blaireau qui part en courant vers le fleuve.
+> filme non
 > var animaux 1
 > quete_finie territoire
 > donne hate
@@ -2526,7 +2654,15 @@ fox: Trente-deux terriers. Quatorze nids. Ils rentrent à la maison.
 belle: C'était… correct. Pour un renard.
 fox: Venant de vous, chère boule de poils, c'est une déclaration.
 > chapitre 21 Le temple des Étoiles
+> disparait tous
+> apparait tabl objet:terminal maurice:1.5:60
+> apparait plan objet:carte_relief maurice:1.5:60 holo haut 1.35 ech .55 tourne .4
+> tourne maurice tabl
+> filme maurice:1.5:60 1.3 maurice:2.6:-10 1.9
+> son pc
+> attendre .7
 maurice: Il y a une carte, sur le tableau de commande. Les cristaux partaient tous vers le même endroit : un temple, derrière la grande muraille.
+> filme non
 aurora: Le morceau d'étoile dont parlait Maître Wen.
 > donne sous 5000
 > objectif Passe le Col des Neiges et la Muraille des Brumes, jusqu'au Temple des Étoiles.
@@ -2632,8 +2768,21 @@ timeo: Celui qui chauffe les pierres… Un grille-pain ?
 > si choix=1
 > efface lev_lune
 > drapeau lev_soleil
+> anim effy donne
+> son coffre
+> attendre .5
+> cache ancestral
+> filme deco_bloc1 1.3 90.6,-197.9 2 coupe
+> apparait pierre objet:bloc_soleil deco_bloc1 cap 302
+> cache deco_bloc1
+> attendre .7
 > son terre
-*: Clac. Quelque part, une lourde pierre se met à bouger.
+> tremble
+> vole pierre 93.47,-201.97 1.7 -2.75
+> attendre 1.6
+*: Clac. Tout au fond du temple, une lourde pierre s'enfonce dans le sol.
+> montre ancestral
+> filme non
 > fin
 
 @levier_lune
@@ -2643,12 +2792,37 @@ timeo: Celui qui chauffe les pierres… Un grille-pain ?
 > si choix=1
 > si lev_soleil
 > drapeau lev_lune
+> anim effy donne
+> son coffre
+> attendre .5
+> cache ancestral
+> filme deco_bloc2 1.3 90.6,-197.9 2 coupe
+> apparait pierre objet:bloc_lune deco_bloc2 cap 302
+> cache deco_bloc2
+> attendre .7
 > son terre
-*: Clac. La pierre avance encore.
+> tremble
+> vole pierre 94.6,-200.2 1.7 -2.75
+> attendre 1.6
+*: Clac. Une deuxième pierre s'enfonce. Il n'en reste qu'une.
+> montre ancestral
+> filme non
 > sinon
 > son non
 > tremble
-*: Clong. Tout s'arrête. Une petite trappe s'ouvre sous Timéo, puis se referme.
+*: Clong. Tout s'arrête.
+> filme timeo .7 timeo:2.3:-40 2.6
+> attendre .7
+> apparait trap objet:trappe_bois timeo
+> cache timeo
+> son porte
+> attendre .9
+> montre timeo
+> disparait trap
+> son porte
+> eclat timeo d8c8a8 20
+*: Une petite trappe s'ouvre sous Timéo, puis se referme.
+> filme non
 timeo(peur): Ce n'était pas le bon ! Ce n'était PAS le bon !
 > fin
 > fin
@@ -2660,9 +2834,29 @@ timeo(peur): Ce n'était pas le bon ! Ce n'était PAS le bon !
 > si choix=1
 > si lev_soleil lev_lune
 > drapeau temple_ouvert
-> son sauvegarde
+> anim effy donne
+> son coffre
+> sombre .7 .5
+> attendre .6
+> cache ancestral
+> filme 95.73,-198.43 1.3 90.6,-197.9 2 coupe
+> apparait pierre objet:bloc_etoile 95.73,-198.43 cap 302
+> cache deco_bloc3
+> attendre .6
+> son terre
 > tremble
+> vole pierre 95.73,-198.43 1.7 -2.75
+> attendre 1.5
+> son sauvegarde
+> lueur t1 95.73,-198.43 1.2 ffe08a 2.6 doux
+> lueur t2 93.47,-201.97 2.6 ffc86a 1.6 delai .2
+> lueur t3 94.6,-200.2 2.6 ffc86a 1.6 delai .4
+> sombre 0 1.2
+> attendre .9
 *: Clac. La dernière pierre glisse. Un souffle tiède traverse le temple, et toutes les lampes s'allument à la fois.
+> montre ancestral
+> filme non
+> lueur non
 aurora(joie): Le Soleil, la Lune, et l'Étoile ! Effy, tu es géniale !
 > objectif Avance jusqu'au fragment d'étoile, au fond du temple.
 > sinon
@@ -2675,14 +2869,27 @@ aurora(joie): Le Soleil, la Lune, et l'Étoile ! Effy, tu es géniale !
 
 @boss_ancestral
 > si !temple_ouvert
+> filme ancestral 1.6 ancestral:7:30 2.3
+> attendre .6
 *: La grande statue ne bouge pas. Devant elle, trois rainures de pierre sont encore fermées.
+> filme non
 effy: Il faut d'abord trouver le bon ordre des leviers.
 > stop
 > fin
 > chapitre 22 Le gardien ancestral
 > apparait fragment objet:fragment effy:1.4:180
 > regarde fragment
-*: Le fragment flotte au-dessus de son socle. Effy tend la main. Alors, derrière elle, la statue ouvre les yeux.
+> anim effy donne
+*: Le fragment flotte au-dessus de son socle. Effy tend la main.
+> sombre .75 .6
+> filme ancestral 1.9 ancestral:5.2:16 1.9
+> attendre 1.3
+> lueur yeux ancestral 1.9 ffd84a 1.5 doux elan
+> tremble
+*: Alors, derrière elle, la grande statue ouvre les yeux.
+> sombre 0 .8
+> lueur non
+> filme non
 ancestral|Gardien ancestral: MILLE ANS. MILLE ANS QUE J'ATTENDS CELUI QUI VIENDRA LE PRENDRE. MILLE ANS QUE J'ESPÈRE QU'IL NE VIENDRA PAS.
 effy: Ce n'est pas pour nous ! C'est pour empêcher Crados de l'avoir !
 ancestral|Gardien ancestral: ALORS MONTRE-MOI CE QUE TU PROTÈGES, ENFANT. ET COMMENT.
@@ -2707,7 +2914,16 @@ belle: Je suis entourée d'enthousiastes. C'est épuisant.
 > disparait fragment
 > regarde ancestral 5
 > rayon ancestral effy ffd860
-*: Le gardien ancestral pose un doigt de pierre sur l'épée d'Effy. Une écaille d'or, chaude comme un pain, se fond dans la lame.
+*: Le gardien ancestral pose un doigt de pierre sur l'épée d'Effy.
+> apparait ecaille objet:ecaille_or ancestral:1.2 haut 1.9 tourne 3
+> filme effy 1.2 effy:3:45 1.7
+> vole ecaille effy 1.7 1.15
+> attendre 1.6
+> disparait ecaille
+> son niveau
+> eclat effy ffd060 80
+*: Une écaille d'or, chaude comme un pain, se fond dans la lame.
+> filme non
 > evolue effy3
 > donne sous 9000
 > drapeau partir trajet_nevada
