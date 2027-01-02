@@ -1,5 +1,10 @@
 # Journal des versions
 
+## 0.6.3
+- Menu > Revoir : les grandes scènes déjà vécues se rejouent dans leur dernière version, sans rien changer à la partie
+- Une étoile « Nouveau » signale les scènes refaites depuis qu'on les a vues ; celles pas encore vécues restent cachées
+- Trente-sept scènes, du réveil d'Effy jusqu'à Crados ; les combats y sont passés
+
 ## 0.6.2
 - Barnabé, le marchand ambulant : sa charrette vous attend dans huit lieux, de la vieille forêt jusqu'à la forteresse de Crados
 - Au début de chaque combat, Belle donne son avis sur la créature

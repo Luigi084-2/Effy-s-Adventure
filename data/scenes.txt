@@ -1,0 +1,335 @@
+# Menu > Revoir : les grandes scènes, rejouables sans rien changer à la partie.
+# [identifiant] Titre
+# quand <condition>     la scène a été vécue dans la partie
+# version 602           version du jeu (0.6.2) où elle a été refaite pour la dernière fois ; l'étoile « Nouveau » en dépend
+# zone <zone>           où elle se joue ; place <lieu> [cap] : où se tient Effy (« boss » : devant le gardien)
+# equipe <personnages>  drapeaux <repères déjà acquis>  scene <nom dans histoire.txt>
+
+[reveil] Le réveil d'Effy
+quand reveil
+version 508
+zone chambre
+place 0,.6 180
+equipe effy
+scene reveil
+
+[message] Le message de Maurice
+quand cadeau
+version 505
+zone chambre
+place 2.1,-1.1 180
+equipe effy
+drapeaux reveil
+scene ordinateur
+
+[epee] L'épée de la famille
+quand epee
+version 601
+zone valclair
+place -11.7,10.2 320
+equipe effy belle
+drapeaux reveil cadeau valclair_vu
+scene papa_dehors
+
+[mur] L'épée décrochée du mur
+quand epee
+version 601
+zone maisonluigi
+place .6,-2 180
+equipe effy belle
+drapeaux reveil cadeau valclair_vu atelier_vu luigi_vu
+scene epee_mur
+
+[legende] La légende de Mamie Jeannine
+quand jeannine_vue
+version 602
+zone maisonjeannine
+place -.6,.95 215
+equipe effy belle
+drapeaux epee jeannine_conte jeannine_vue
+scene legende
+
+[ecureuils] Des écureuils très bizarres
+quand tuto_combat_vu
+version 602
+zone bois
+equipe effy belle
+drapeaux epee valclair_vu
+scene tuto_combat
+
+[lapin] Le Grand Lapin
+quand boss:bois
+version 505
+zone bois
+place boss
+equipe effy belle
+drapeaux epee tuto_combat_vu
+scene boss_grandlapin
+
+[cristaux] Les cristaux noirs
+quand cristaux_vus
+version 602
+zone collines
+place p:0.6
+equipe effy belle
+drapeaux epee noisette_vu
+scene cristaux_noirs
+
+[blaireau] Le blaireau et le mur de ronces
+quand blaireau_vu
+version 602
+zone collines
+place blaireau:1.8:10
+equipe effy belle
+drapeaux epee cristaux_vus
+scene blaireau
+
+[queue] Quelque chose dans la vieille forêt
+quand vieilleforet_vue
+version 602
+zone vieilleforet
+equipe effy belle
+drapeaux epee blaireau_vu
+scene arrivee_vieilleforet
+
+[inscription] Le mur sous le lierre
+quand inscription
+version 505
+zone vieilleforet
+place p:0.88
+equipe effy belle
+drapeaux epee blaireau_vu vieilleforet_vue
+scene inscription
+
+[timeo] Timéo entre dans l'aventure
+quand timeo_la
+version 505
+zone installation
+place p:0.03
+equipe effy belle
+drapeaux epee blaireau_vu vieilleforet_vue inscription installation_vue
+scene timeo_foret
+
+[vicky] La cage de Vicky
+quand vicky_la
+version 505
+zone installation
+place p:0.455
+equipe effy belle timeo
+drapeaux epee inscription installation_vue timeo_la installation_ouverte
+scene vicky_cage
+
+[sentinelle] La Sentinelle oubliée
+quand boss:installation
+version 505
+zone installation
+place boss
+equipe effy belle timeo vicky
+drapeaux epee timeo_la vicky_la installation_vue installation_ouverte
+scene boss_sentinelle
+
+[boussole] La boussole stellaire
+quand vu:piece_boussole
+version 505
+zone marais
+place p:0.9
+equipe effy belle timeo vicky
+drapeaux epee timeo_la vicky_la marais_vu
+scene piece_boussole
+
+[danse] Dame Courant-d'Air
+quand boss:chateau
+version 505
+zone chateau
+place boss
+equipe effy belle timeo vicky
+drapeaux epee timeo_la vicky_la chateau_vu
+scene boss_courantdair
+
+[echo] Le Grand Écho
+quand boss:grotte
+version 505
+zone grotte
+place boss
+equipe effy belle timeo vicky
+drapeaux epee timeo_la vicky_la grotte_vue
+scene boss_echo
+
+[rapace] Le Rapace de Crados
+quand boss:clairiere
+version 505
+zone clairiere
+place boss
+equipe effy belle timeo vicky
+drapeaux epee timeo_la vicky_la clairiere_vue
+scene boss_rapace
+
+[meteorites] Premier vol, première pluie de météorites
+quand nef1_vu
+version 508
+zone nef
+equipe effy belle timeo vicky
+drapeaux epee timeo_la vicky_la decollage trajet_mars dest:clairiere
+scene arrivee_nef
+
+[maurice] La rencontre avec Maurice
+quand maurice_vu
+version 508
+zone lumeria
+place maurice:2.2:0
+equipe effy belle timeo vicky
+drapeaux epee timeo_la vicky_la dunes_vues lumeria_vue dest:lumeria
+scene maurice_accueil
+
+[photo] La photo du laboratoire
+quand vu:labo_photo
+version 505
+zone labo
+place p:0.27
+equipe effy belle timeo vicky maurice
+drapeaux epee timeo_la vicky_la maurice_vu labo_vu
+scene labo_photo
+
+[boulon] Le secret de Maurice
+quand boss:labo
+version 505
+zone labo
+place boss
+equipe effy belle timeo vicky maurice
+drapeaux epee timeo_la vicky_la maurice_vu labo_vu
+scene boss_gardeprofond
+
+[aurora] Aurora et la lumière dorée
+quand aurora_vue
+version 505
+zone valclair
+place aurora:1.8:0
+equipe effy belle timeo vicky maurice
+drapeaux epee timeo_la vicky_la maurice_vu valclair_vu retour_terre retour_vu timeo_revenu inscription
+scene aurora
+
+[vague] La Vague noire
+quand boss:lisiere
+version 505
+zone lisiere
+place boss
+equipe effy belle timeo vicky maurice aurora
+drapeaux epee timeo_la vicky_la maurice_vu aurora_vue lisiere_vue
+scene boss_vaguenoire
+
+[fox] Fox, le renard solitaire
+quand fox_la
+version 508
+zone bambous
+place p:0.9
+equipe effy belle timeo vicky maurice aurora
+drapeaux epee timeo_la vicky_la maurice_vu aurora_vue bambous_vus panda_vu
+scene fox_rencontre
+
+[heron] Le héron numéro vingt-sept
+quand vu:territoire_nids
+version 505
+zone rizieres
+place b:1
+equipe effy belle timeo vicky maurice aurora fox
+drapeaux epee fox_la rizieres_vues
+scene territoire_nids
+
+[terriers] Le petit blaireau
+quand vu:territoire_terriers
+version 505
+zone fleuve
+place p:0.73
+equipe effy belle timeo vicky maurice aurora fox
+drapeaux epee fox_la fleuve_vu
+scene territoire_terriers
+
+[fabricateur] Les animaux rentrent chez eux
+quand boss:racines
+version 505
+zone racines
+place boss
+equipe effy belle timeo vicky maurice aurora fox
+drapeaux epee fox_la racines_vues
+scene boss_fabricateur
+
+[bonhomme] Le bonhomme de neige
+quand vu:bonhomme
+version 505
+zone neige
+place p:0.47
+equipe effy belle timeo vicky maurice aurora fox
+drapeaux epee fox_la neige_vue
+scene bonhomme
+
+[ancestral] Le Gardien ancestral
+quand boss:temple
+version 505
+zone temple
+place boss
+equipe effy belle timeo vicky maurice aurora fox
+drapeaux epee fox_la temple_vu temple_ouvert
+scene boss_ancestral
+
+[gaston] Gaston retrouve son nom
+quand boss:experiences
+version 505
+zone experiences
+place boss
+equipe effy belle timeo vicky maurice aurora fox
+drapeaux epee fox_la experiences_vues
+scene boss_sujetzero
+
+[cellule] Vingt lapins en file indienne
+quand cage1_ok
+version 505
+zone detention
+place p:0.27
+equipe effy belle timeo vicky maurice aurora fox
+drapeaux epee fox_la detention_vue
+scene cage1
+
+[commandant] Le message de Crados
+quand boss:commande
+version 505
+zone commande
+place boss
+equipe effy belle timeo vicky maurice aurora fox
+drapeaux epee fox_la commande_vue
+scene boss_commandant
+
+[valse] La valse du Grand Marché
+quand generateur2
+version 505
+zone quartier2
+place p:0.87
+equipe effy belle timeo vicky maurice aurora fox
+drapeaux epee fox_la quartier2_vu lumeria2_vue generateur1
+scene generateur2
+
+[fragment] Le dernier fragment
+quand boss:centrale
+version 505
+zone centrale
+place boss
+equipe effy belle timeo vicky maurice aurora fox
+drapeaux epee fox_la centrale_vue
+scene boss_elite
+
+[univers] Aurora dessine l'univers
+quand carte_aurora
+version 505
+zone lumeria2
+place 0,4 180
+equipe effy belle timeo vicky maurice aurora fox
+drapeaux epee fox_la lumeria2_vue ziloune2_vue boss:centrale
+scene pouvoir_aurora
+
+[crados] Crados, le maître des étoiles
+quand crados_vaincu
+version 505
+zone eteigneur
+place boss
+equipe effy belle timeo vicky maurice aurora fox
+drapeaux epee fox_la eteigneur_vu
+scene boss_crados

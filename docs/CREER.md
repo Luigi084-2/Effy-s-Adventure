@@ -71,6 +71,8 @@ wen|Voix lointaine: Le nom affiché peut être changé après la barre.
 Un *lieu* s'écrit `x,z`, `p:0.5`, `p:0.5:3` (trois mètres sur le côté), `sortie:2:1` (avant la sortie, et de côté), `devant:2:30` (distance et angle devant Effy) ou `id:1.5:60` (autour de quelqu'un). Celui qui parle et ceux qui l'écoutent se tournent d'eux-mêmes. `--automate` signale les répliques dites par quelqu'un qu'on ne voit pas.
 | `stop` | Termine la scène |
 
+Menu > Revoir : `data/scenes.txt`, une fiche par scène. Quand une scène est refaite, changer son numéro de `version` (0.6.3 s'écrit `603`) : l'étoile « Nouveau » revient. Essai : `--automate --revoir`.
+
 Résumés « Précédemment… » : `data/resumes.txt`, une ligne par chapitre (`numéro texte`). Souvenirs de la chambre : la scène `@etagere`, et les objets `deco_s_…` de la zone `chambre`.
 
 Avis de Belle sur les créatures : `data/bestiaire.txt` (`identifiant texte`). Commandes `ecran analyse`, `ecran avis`, `ecran peche` et `the 1` (force, 2 défense, 3 vitesse).
