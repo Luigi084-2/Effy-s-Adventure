@@ -1,5 +1,9 @@
 # Journal des versions
 
+## 0.6.9
+- Fabrication plus légère : plus aucun fichier temporaire gardé dans le stockage du compte GitHub
+- Aucun changement dans l'aventure
+
 ## 0.6.8
 - Le désert et le retour dans l'espace : les dix-huit derniers passages qui étaient seulement racontés se voient maintenant à l'écran
 - De nouveaux décors dans dix lieux, dont certains changent pour de bon selon ce qu'on y fait
