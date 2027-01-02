@@ -1004,22 +1004,40 @@ lucette: Le secret de la pêche, c'est d'attendre. Le secret de l'attente, c'est
 @arrivee_chateau
 > si !chateau_vu
 > drapeau chateau_vu
+> ouvre 0
+> ouvre 2
+> ouvre 3
 effy: Il y a quelqu'un ?
-> son porte
-> tremble
+> filme porte0:0 1.5 porte0:5:1.2 1.7 coupe
+> attendre .9
+> claque 0 1
+> attendre .7
+*: CLAC. Derrière eux, la grande porte se ferme toute seule.
+> filme porte2:0 1.5 porte2:5:-1 1.7 coupe
+> attendre .8
+> claque 2 .9
 > anim timeo coup
-*: CLAC. Une porte se ferme. CLAC. Une autre. Et une troisième, plus loin, avec un petit retard.
+> attendre .7
+*: CLAC. Et une autre, juste devant.
+> filme porte3:0 1.5 porte3:8:.8 2 coupe
+> attendre 2.2
+> claque 3 .5
+> attendre .9
+*: … Clac. Et une troisième, tout au fond du château, avec un petit retard.
+> filme non
 belle: Elle prend son temps pour la troisième. C'est une artiste.
 > fin
 
 @piece_boussole
-> apparait boule objet:pelote devant:1.8 bleu haut .3 ech 1.3
+> apparait boule objet:boussole_stellaire devant:1.8 haut .55 tourne 1.6
+> lueur boule boule .55 9ad8ff 1 doux
 > regarde boule
 > image boussole
 *: Au bout du ponton, coincée entre deux roseaux, une petite boule de verre tourne toute seule.
 effy: La boussole stellaire ! Elle pointe… vers le ciel.
 timeo: Logique. C'est là qu'on va.
 > disparait boule
+> lueur non
 > donne boussole 1
 effy: Et d'une ! Ensuite, le vieux château : le condensateur doit y être.
 
@@ -1027,16 +1045,32 @@ effy: Et d'une ! Ensuite, le vieux château : le condensateur doit y être.
 > si !grotte_vue
 > drapeau grotte_vue
 effy: Hé ho !
-> eclat devant:3 9ad0ff 30
-> regarde devant:3 5
-*: Hé ho… hé ho… hé ho… Et ta sœur ?
+> filme devant:9 1.5 effy:2.6:165 2
+> onde devant:2 1.4 bfe8ff 1 3
+> attendre .6
+> onde devant:4 1.5 9ad0ff 1.6 3
+> attendre .6
+> onde devant:8 1.6 7ab8ff 1.8 3
+> attendre .7
+*: Hé ho… hé ho… hé ho…
+> onde devant:8 1.6 ffb0e0 1.8 4
+> attendre .5
+> onde devant:4 1.5 ffb0e0 1.6 4
+*: … Et ta sœur ?
+> filme non
 timeo(peur): Les échos ne répondent pas, normalement !
 belle: Normalement, les chats non plus. Avance.
 > fin
 
 @boss_echo
+> apparait coeur objet:coeur_moteur grandecho:1.9:170 haut 1.1 tourne .7
+> lueur coeur grandecho:1.9:170 1.1 ff5a6a 1 clignote
 grandecho|Le Grand Écho: Qui vient ?… vient ?… vient ?
 effy: On cherche le cœur d'un moteur ! Celui qui bat, là, derrière toi !
+> filme grandecho:1.9:170 1.15 grandecho:3.3:122 1.7
+> attendre .5
+*: Boum-boum. Boum-boum. Dans l'ombre du géant, un cœur de métal bat tout doucement.
+> filme non
 grandecho|Le Grand Écho: Pas à toi… à toi… à MOI ! Il me tient compagnie. Ici, personne ne me répond jamais. Que moi-même.
 belle: Il est tout seul depuis des siècles. Ça ne rend pas aimable.
 > combat grandecho
@@ -1044,6 +1078,12 @@ grandecho|Le Grand Écho: Vous… vous m'avez répondu. Coup pour coup. C'était
 effy: Si tu nous donnes le cœur, je reviendrai te raconter mes aventures. Promis.
 > anim grandecho magie
 grandecho|Le Grand Écho: Promis ?… Promis. Tenez.
+> lueur non
+> filme effy:.6 1.2 effy:3.2:40 1.7
+> vole coeur effy:.75 1.6 1.15
+> attendre 1.9
+> disparait coeur
+> filme non
 > donne moteur
 > objectif Rejoins la clairière du vaisseau.
 
@@ -1051,7 +1091,11 @@ grandecho|Le Grand Écho: Promis ?… Promis. Tenez.
 > si !clairiere_vue
 > drapeau clairiere_vue
 effy(joie): Le voilà ! Un vrai vaisseau spatial !
+> filme p:1.0 1.8 p:1.0+5.5+7 3.6 coupe
+> attendre 1.4
+> filme p:1.0+1.3+1.4 2.3 p:1.0+4.2+5 3.9
 timeo: Il a des herbes sur le toit. Et un nid. Et… c'est normal, le trou ?
+> filme non
 > son pc
 maurice|Voix de Maurice: Kssshhh… Effy ? Effy, tu m'entends ? J'ai capté la boussole ! Tu l'as retrouvée !
 effy: Maurice ! On a les trois pièces ! On arrive !
@@ -1085,7 +1129,31 @@ rapace|Petit vautour: Il y en aura d'autres, sur votre route. Beaucoup d'autres.
 > retire boussole 1
 > retire condensateur 1
 > son pc
-*: Effy pose le cœur du moteur à sa place. Boum-boum. Boum-boum. Timéo branche le condensateur. La boussole se met à chanter, tout bas.
+> filme p:1.0 1.7 p:1.0+5.5+8 3
+> apparait v1 objet:coeur_moteur effy:.5 haut 1.2 tourne 2
+> attendre .5
+> vole v1 p:1.0 1.3 2
+> attendre 1.3
+> disparait v1
+> lueur v1 p:1.0+1.5+2.2 .75 ff5a6a 2.2 clignote elan
+*: Effy pose le cœur du moteur à sa place. Boum-boum. Boum-boum.
+> apparait v2 objet:condensateur timeo:.5 haut 1.2 tourne 2
+> attendre .5
+> vole v2 p:1.0 1.3 2
+> attendre 1.3
+> disparait v2
+> lueur v2 p:1.0+2.6+1 .8 ffe8a0 1.5 pc
+> lueur v4 p:1.0+.2+2.9 .8 ffe8a0 1.5 delai .3 pc
+> lueur v5 p:1.0+-1.8+2.2 .8 ffe8a0 1.5 delai .6 pc
+*: Timéo branche le condensateur. Une à une, les lampes se rallument sous la coque.
+> apparait v3 objet:boussole_stellaire effy:.5 haut 1.2 tourne 3
+> attendre .5
+> vole v3 p:1.0 1.3 2.6
+> attendre 1.3
+> disparait v3
+> lueur v3 p:1.0+.9+1.3 3.2 9ad8ff 2.4 niveau
+*: Et la boussole se met à chanter, tout bas.
+> filme non
 timeo: On laisse un mot à nos parents ?
 effy: Je leur ai dit que je partais sauver l'univers. Papa a demandé à quelle heure je rentrais.
 belle: Et mes croquettes ?
@@ -1109,13 +1177,52 @@ belle: … Alors décollez. Qu'est-ce que vous attendez ?
 > fin
 
 @boss_courantdair
+> ouvre -1
+> apparait ride1 objet:rideau facade:.5:-1 haut 3 flotte cap 13
+> apparait ride2 objet:rideau facade:.5:1 haut 3 flotte cap 13
+> apparait condo objet:condensateur facade:1.72:-5.3 haut 1.69 cap 13
+> lueur condo facade:1.8:-5.3 2.15 7ad0ff .5 clignote
+> filme facade:0 1.7 facade:6.3:1.4 2.2 coupe
+> son vent
+> attendre .9
+*: Au fond de la salle, la porte est grande ouverte. Le vent s'engouffre, et les rideaux s'envolent.
+> filme non
 courantdair|Dame Courant-d'Air: Fermez cette porte ! On n'est pas dans une grange !
+> filme facade:0 1.3 facade:6:2.4 2 coupe
+> place timeo facade:4.6:1.8
+> va timeo facade:1.3:.9
+> attendre 1.5
+> anim timeo donne
+> attendre .3
+> claque -1 .9
+> pose ride1 calme
+> pose ride2 calme
+> attendre .6
+*: Timéo court la refermer, tout rouge. Les rideaux retombent.
+> filme non
 effy: Pardon, madame ! On cherche un condensateur. Une petite boîte qui grésille.
+> filme facade:1.7:-5.3 1.5 facade:5.2:-3.6 1.9
+> eclat condo 7ad0ff 20
+> attendre .4
+> son foudre
+> eclat ride1 7ad0ff 24
 courantdair|Dame Courant-d'Air: Cette horreur ? Une chose à pattes l'a posée sur ma cheminée, sans dire bonjour. Depuis, mes rideaux me donnent des coups de jus.
+> filme non
+> va timeo effy:1.1:-60
 timeo: On peut vous en débarrasser !
 courantdair|Dame Courant-d'Air: On ne quitte pas un château sans danser. J'attends des invités depuis quatre cents ans. Vous ferez l'affaire. EN PISTE !
 > combat courantdair
 courantdair|Dame Courant-d'Air: Quelle danse ! Vous avez un pas de travers, mais beaucoup d'énergie.
+> place effy facade:4.6:-4.6
+> filme facade:2.4:-5 1.4 facade:6.2:-2.4 2 coupe
+> va effy facade:2.75:-5.1
+> attendre .8
+> anim effy donne
+> lueur non
+> vole condo effy:.4 1 1.1
+> attendre 1.2
+> disparait condo
+> filme non
 > donne condensateur 1
 > donne sous 350
 > donne pouvoir 2
@@ -1340,7 +1447,22 @@ effy: Pas encore ! Il faut d'abord réparer le réacteur, la navigation et les b
 > chapitre 9 Une planète pas si déserte
 effy: Waouh… Tout est rouge. Même le ciel !
 belle: Du sable. Du sable partout, à perte de vue. C'est la plus grande litière de l'univers. J'approuve.
+> apparait d1 objet:@dome_1 p:0.12+-60+-60 ech 5 haut 4
+> apparait d2 objet:@dome_2 p:0.12+-72+-42 ech 5 haut 4
+> apparait d3 objet:@dome_3 p:0.12+-50+-76 ech 5 haut 4
+> apparait d4 objet:@dome_1 p:0.12+-84+-62 ech 6 haut 4
+> apparait w1 objet:voiture_volante p:0.10+4+-3 haut 12 ech 1.3 cap 225
+> apparait w2 objet:voiture_volante p:0.10+-16+2 haut 14 ech 1.3 cap 225
+> apparait w3 objet:voiture_volante p:0.10+-2+-22 haut 15 ech 1.3 cap 225
+> filme p:0.12+-60+-60 6 p:0.10+6+4 13 coupe
+> vole w1 p:0.12+-60+-64 9 10
+> vole w2 p:0.12+-74+-44 9 11
+> vole w3 p:0.12+-52+-78 9 12
+> attendre .5
 timeo: Là-bas ! Des voitures qui volent ! Et une ville sous des bulles !
+> attendre 1.6
+> disparait tous
+> filme non
 vicky: Et là, juste devant, un serpent avec une casquette.
 > objectif Traverse les dunes jusqu'à Luméria, la capitale de Mars.
 > fin
@@ -1363,7 +1485,26 @@ geolier|Douanier Cobrouille: Burp… Tout est en règle. Bienvenue sur Mars. Le 
 > si !lumeria_vue
 > drapeau lumeria_vue dest:lumeria
 effy(joie): Une ville sous des dômes ! Et tout le monde ressemble à ma peluche !
+> filme 0,-3 2 0,21 8 coupe
+> sombre .5 .4
+> lueur l1 -10,2 4 ffe0a0 3.2
+> lueur l2 11,-3 4 ffe0a0 3.2
+> lueur l3 9,8 4 ffe0a0 3.2
+> lueur l4 -7,-11 4 ffe0a0 3.2
+> lueur l5 14,-12 4 ffe0a0 3.2
+> lueur l6 -13,-10 4 ffe0a0 3.2
+> attendre .9
+> eteint l3
+> son retour
+> attendre .5
+> eteint l4
+> son retour
+> attendre .5
+> eteint l6
+> son retour
 timeo: Ils ont l'air inquiets, non ? Et la moitié des lampes sont éteintes.
+> filme non
+> sombre 0 .8
 > objectif Va à la rencontre de Maurice, à l'entrée de Luméria.
 > sinon
 > si boss:labo !depart_terre
@@ -1582,11 +1723,17 @@ vicky: Je sens des caisses. Et des voleurs. Les voleurs sentent le métal et la 
 > fin
 
 @boss_pincefer
+> apparait k1 objet:caisse_marquee pincefer:2.3:150 ech 1.2
+> apparait k2 objet:caisse_marquee pincefer:2.7:178 ech 1.2
+> apparait k3 objet:caisse_marquee pincefer:2.5:-155 ech 1.2
+> apparait k4 objet:caisse_marquee pincefer:2.5:166 haut .78 ech 1.1
+> apparait bain objet:baignoire pincefer:2.9:-112
 pincefer|Pincefer le rouillé: À MOI ! Caisses à MOI ! Tout ce qui brille est à MOI !
 effy: Ces caisses appartiennent à Bloup ! Rends-les !
 pincefer|Pincefer le rouillé: Le caillou violet dit : « Prends. » Alors je prends ! J'ai une foreuse au bout de la queue et je sais m'en servir !
 timeo: Moi j'ai un bouclier au bout du bras et je sais à peu près m'en servir !
 > combat pincefer
+> filme k2 .7 pincefer:3.4:60 2.2
 pincefer|Pincefer le rouillé: Oh… Ma tête… Qu'est-ce que je fais avec quarante caisses et une baignoire ? Prends-en une. Prends la baignoire, si tu veux.
 > donne marchandise
 > donne sous 900
@@ -1629,16 +1776,31 @@ timeo: Hé ! Je me demandais où elles étaient !
 > apparait c1 objet:caisse_marquee devant:3:-22
 > apparait c2 objet:caisse_marquee devant:3.4:0
 > apparait c3 objet:caisse_marquee devant:3:22
-> eclat c2 ffd08a 40
-> regarde c2 4.5
+> filme c2 1.3 effy:1.2:150 1.9
+> feuilles c1 3 16 boulon_mars
+> feuilles c2 3 16 boulon_mars
+> feuilles c3 3 16 boulon_mars
+> son piece
+> attendre .5
+> son piece
+> attendre .5
+> son piece
+> attendre .5
 > image usine
 *: Toc. Toc. Toc. Des milliers de boulons tombent dans des milliers de caisses, exactement en même temps.
+> filme non
 timeo: Trois milliards de boulons. Mais qu'est-ce qu'on peut bien construire, avec trois milliards de boulons ?
 belle: Quelque chose de trop gros. C'est toujours quelque chose de trop gros.
 > image non
 > fin
 
 @boss_contremaitre
+> apparait ro1 robot/7a8a92/ffc84a/100 contremaitre:2.4:130 ech .8
+> apparait ro2 robot/7a8a92/ffc84a/100 contremaitre:2.9:172 ech .8
+> apparait ro3 robot/7a8a92/ffc84a/100 contremaitre:2.4:-142 ech .8
+> lueur vi1 ro1 1.25 b04aff .5
+> lueur vi2 ro2 1.25 b04aff .5
+> lueur vi3 ro3 1.25 b04aff .5
 contremaitre|Contremaître Écrou: Hep ! Vous êtes en retard ! Où sont vos casques ? Où sont vos boulons ?
 effy: On ne travaille pas ici, monsieur ! Krik est inquiet pour ses robots !
 contremaitre|Contremaître Écrou: Le grand Crados a commandé TROIS MILLIARDS de boulons ! Pour l'Éteigneur ! On ne rentre pas à la maison avant !
@@ -1646,8 +1808,17 @@ effy: L'Éteigneur ? C'est ça, le nom de sa machine ?
 contremaitre|Contremaître Écrou: J'en ai trop dit. AU TRAVAIL !
 > combat contremaitre
 contremaitre|Contremaître Écrou: Pouce… C'est la pause. Ma première depuis 1987. C'est… c'est agréable, dites donc.
-> eclat contremaitre 6aff8a 60
-> regarde contremaitre
+> filme ro2 1 contremaitre:2.6:20 2
+> attendre .7
+> eteint vi1
+> lueur ve1 ro1 1.25 3aff6a .5 pc
+> attendre .6
+> eteint vi2
+> lueur ve2 ro2 1.25 3aff6a .5 pc
+> attendre .6
+> eteint vi3
+> lueur ve3 ro3 1.25 3aff6a .5 pc
+> attendre .5
 *: Un par un, les voyants violets des robots redeviennent verts.
 > donne boulon
 > donne sous 1200
@@ -1658,7 +1829,11 @@ contremaitre|Contremaître Écrou: Pouce… C'est la pause. Ma première depuis 
 > drapeau cristal_vu
 > chapitre 11 Les mines oubliées
 maurice|Voix de Maurice: Vous y êtes. Personne n'est entré là depuis des années. Officiellement.
+> disparait maurice
+> filme p:0.045 .3 p:0.005:.9 1.9
+> attendre 1.2
 effy: Il y a des lampes allumées, Maurice. Et des traces de pas. Des ÉNORMES traces de pas.
+> filme non
 maurice|Voix de Maurice: … Oh.
 timeo: Il recommence. Il a dit « oh » bizarrement.
 > objectif Explore les mines et cherche des traces de l'ancienne expédition.
@@ -1691,14 +1866,20 @@ belle: Un méchant qui tient un journal intime. C'est toujours comme ça qu'on l
 > si !ruines_vues
 > drapeau ruines_vues
 maurice|Voix de Maurice: Les Anciens ont bâti ces murs avant l'invention des Martiens. L'expédition campait là.
+> filme deco_porte 1.9 deco_porte:5.4:14 1.9 coupe
+> attendre .8
 timeo: « Que nul n'entre ici s'il n'est poli. » C'est écrit sur la porte.
+> filme non
 effy: Bonjour, les ruines ! On ne fait que passer !
 > fin
 
 @boss_gardien
+> apparait mure objet:mur_etoile gardien:3.4:158
 gardien|Gardien des Anciens: BONJOUR. MERCI D'AVOIR DIT BONJOUR. CELA FAIT QUATRE MILLE ANS.
 effy: Oh ! De rien ! On cherche ce que l'expédition a laissé. On peut passer ?
+> filme mure 1.6 gardien:2.4:60 2.1
 gardien|Gardien des Anciens: LE GRAND SINGE N'AVAIT PAS DIT BONJOUR. IL A PRIS UNE ÉTOILE DANS LE MUR. DÉSOLÉ, LE RÈGLEMENT EXIGE UN COMBAT.
+> filme non
 belle: Enfin un ennemi bien élevé.
 > combat gardien
 gardien|Gardien des Anciens: C'ÉTAIT TRÈS AGRÉABLE. TENEZ : LE SINGE AVAIT OUBLIÉ CECI.
@@ -1743,11 +1924,15 @@ vicky: Le sol me brûle les coussinets. Je propose qu'on coure.
 @boss_magmator
 magmator|Magmator: GROUUUUM ! QUI MARCHE SUR MON VENTRE ?
 timeo: Il est… plus gros que sur les cartes postales.
+> filme facade:0 1.6 facade:5.5:2.6 2.2
 magmator|Magmator: UN SINGE A CREUSÉ UNE PORTE DANS MON DOS. JE DORMAIS DEPUIS DEUX MILLIONS D'ANNÉES. JE FAISAIS UN SI JOLI RÊVE.
+> filme non
 effy: Vous pourriez vous rendormir ? On ferait très doucement !
 magmator|Magmator: TROP TARD. JE SUIS RONCHON.
 > combat magmator
+> filme facade:0 1.6 facade:5.5:2.6 2.2
 magmator|Magmator: Ouah… Ça m'a fatigué. La porte est là. Fermez bien derrière vous. Bonne… nuit…
+> filme non
 > pose magmator ko
 > regarde magmator
 > attendre 1.4
@@ -1793,18 +1978,48 @@ belle: Et il s'est servi.
 @boss_gardeprofond
 > suit maurice
 > chapitre 13 Le gardien des profondeurs
-> regarde gardeprofond 5
-*: Le sol s'ouvre. Une main de métal, grande comme une voiture, se pose sur le bord.
+> filme gardeprofond .4 gardeprofond:6.2:24 2.7 coupe
+> attendre .5
+> apparait trappe objet:trappe_sol gardeprofond cap 0
+> son porte
+> tremble
+*: Le sol s'ouvre.
+> apparait main objet:main_geante gardeprofond:1.9:0 haut -1.3 ech 1.5
+> vole main gardeprofond:1.95:0 .9 .12
+> attendre .9
+> tremble
+*: Une main de métal, grande comme une voiture, se pose sur le bord.
+> disparait main
+> son rugir
+> surgit
+> filme gardeprofond 1.6 gardeprofond:7:24 2.4
+> tremble
+> attendre 1.4
+> filme non
 gardeprofond|Gardien des Profondeurs: SÉCURITÉ. LABORATOIRE FERMÉ. EMPLOYÉ MAURICE : LICENCIÉ. VISITEURS : À ÉCRASER.
 maurice: C'est Boulon ! Notre robot de sécurité ! Il arrosait les plantes ! Qu'est-ce que Crados t'a fait, Boulon ?
 effy: Il a des boucliers d'énergie ! Tapez quand ils tombent !
 > combat gardeprofond
+> disparait trappe
 > pose gardeprofond ko
 > son pc
-> regarde gardeprofond 4
-*: Le géant se fige. Une petite trappe s'ouvre dans sa poitrine. Dedans : un disque de données, et un arrosoir minuscule.
+> filme gardeprofond .7 gardeprofond:4.2:24 2 coupe
+> attendre 1.1
+*: Le géant se fige. Une petite trappe s'ouvre dans sa poitrine.
+> son coffre
+> apparait disque objet:disque_donnees gardeprofond:.9:0 haut .7 tourne 1.6
+> apparait arro objet:arrosoir gardeprofond:1.15:38 haut .5 tourne .8
+> lueur disque gardeprofond:.9:0 1.2 8ab4ff .8 doux
+> vole disque gardeprofond:1.3:-8 .8 1.2
+> vole arro gardeprofond:1.5:30 .8 1
+> filme gardeprofond:1.4:10 1.1 gardeprofond:3.6:24 1.6
+> attendre .9
+*: Dedans : un disque de données, et un arrosoir minuscule.
+> filme non
+> lueur non
 > donne disque 1
 > chapitre 14 Le secret de Maurice
+> disparait disque
 maurice: Le disque contient trois coordonnées. Une forêt, en Chine. Une installation secrète, dans le désert du Nevada. Et un endroit inconnu, ici, sur Mars.
 effy: Maurice. Tu devais nous expliquer.
 maurice: Je travaillais avec Crados, sur le Cœur des Étoiles. J'étais son ami. Enfin, je crois. Je l'ai vu voler les premiers plans de la machine. Je l'ai vu, et je n'ai rien dit.
@@ -1818,7 +2033,20 @@ belle: Il me croit chef de la Terre. Je vote oui.
 > rejoint maurice
 maurice(joie): J'ai mon pistolet énergétique ! Je n'ai jamais tiré sur quelqu'un. Une fois, sur un grille-pain. Il l'avait cherché !
 > attendre 0.4
-*: Effy ramasse un éclat bleu, au pied du robot. Un cristal pur, sans une goutte de noir. Il se glisse tout seul dans la garde de l'épée.
+> apparait bleu objet:eclat_bleu effy:1.2:22 haut .25 tourne 1.5
+> lueur bleu effy:1.2:22 .3 5ab8ff .9 doux
+> filme effy:1.2:22 .4 effy:3:50 1.3
+> attendre .6
+*: Au pied du robot, un éclat bleu. Un cristal pur, sans une goutte de noir.
+> lueur non
+> filme effy 1.1 effy:3:40 1.6
+> vole bleu effy 1.1 1.15
+> attendre 1.1
+> disparait bleu
+> son glace
+> eclat effy 5ab8ff 70
+*: Il se glisse tout seul dans la garde de l'épée.
+> filme non
 > evolue effy2
 effy: Elle est… plus légère. Et elle brille !
 > drapeau partir trajet_terre labo_fini
@@ -1833,9 +2061,19 @@ effy: Tu dois rentrer ?
 timeo: Krik me ramène avec sa navette. Mais je reste sur le coup ! Je surveille le village ! Et dès que tu repasses, je remonte à bord !
 > va timeo effy:7:150
 > va krik effy:7:165
-> regarde timeo 4
+> apparait nav objet:navette effy:9.5:157 cap 150
+> filme nav 1.2 effy:3:165 2
 > attendre 2.4
+> cache timeo krik
+> lueur nav nav .8 ffb04a 2 doux vaisseau
+> attendre .5
+> lueur non
+> vole nav effy:30:140 4 16
+> filme nav 6 effy:3:165 2
+> attendre 2.6
 > quitte timeo
+> disparait nav
+> filme non
 belle: Il va me manquer. Ne le répétez pas. Je nierai.
 maurice: Une dernière chose. Ma collection ! Des bibelots martiens. J'en ai laissé un peu partout, pendant mes voyages. Si vous en voyez trois qui clignotent…
 > quete bibelots La collection de Maurice : retrouver trois bibelots martiens

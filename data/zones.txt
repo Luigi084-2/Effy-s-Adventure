@@ -240,6 +240,7 @@ avant marais
 apres grotte
 arrivee arrivee_chateau
 boss courantdair boss_courantdair
+pnj deco_cheminee objet:cheminee 88.77,-183.05 13 rien La cheminée
 
 zone grotte
 nom Grotte aux Échos
@@ -271,6 +272,10 @@ coffres pouvoir*2 vitalite
 avant grotte
 arrivee arrivee_clairiere
 boss rapace boss_rapace
+pnj deco_nid objet:nid^2.62 66.5,-33.0 0 rien Un nid si !decollage
+pnj deco_herbes objet:@herbe_2^2.5 67.3,-33.9 0 rien Des herbes si !decollage
+pnj deco_herbes2 objet:@herbe_3^2.5 65.0,-32.1 40 rien Des herbes si !decollage
+pnj deco_trou objet:trou_coque^2.5 67.85,-31.25 40 rien Un trou si !decollage
 
 zone nef
 nom À bord du vaisseau
@@ -387,6 +392,10 @@ coffres esprit belle4 pouvoir*3 sante2*3 friandise marchandise
 avant usine
 apres ruines
 arrivee arrivee_cristal
+traces 0.012 0.33 empreinte_gorille
+pnj deco_lampe1 objet:lampe_mine p:0.03:2.3 0 rien Une lampe
+pnj deco_lampe2 objet:lampe_mine p:0.075:-2.3 90 rien Une lampe
+pnj deco_lampe3 objet:lampe_mine p:0.13:2.3 200 rien Une lampe
 declencheur p:0.35 5 carnet1
 declencheur p:0.80 5 carnet2
 
@@ -403,6 +412,7 @@ coffres vicky4 reveil pouvoir2 sante2*4 bibelot
 avant cristal
 apres glace
 arrivee arrivee_ruines
+pnj deco_porte objet:porte_polie p:0.045:3.4 114 rien Une vieille porte
 boss gardien boss_gardien
 pnj barnabe pnj:q p:0.35:-2.9 90 boutique_amb4 Barnabé, le marchand ambulant
 pnj deco_charrette objet:charrette p:0.35:-4.6 90 rien La charrette de Barnabé

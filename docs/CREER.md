@@ -68,7 +68,12 @@ wen|Voix lointaine: Le nom affiché peut être changé après la barre.
 | `sombre 0.8 durée` | Plonge le lieu dans la pénombre ; `sombre 0` rallume |
 | `filme lieu hauteur lieu hauteur [coupe]`, `filme non` | Pose la caméra : ce qu'elle regarde, puis où elle se tient. `coupe` : sans glisser |
 | `porte ferme`, `porte ouvre` | Tient les portes fermées pendant la scène |
-| `mur 1`, `mur 2`, `mur lettres`, `feuilles lieu hauteur n` | Le mur de la vieille forêt : lierre arraché par moitié, lettres ; feuilles qui tombent |
+| `ouvre n`, `claque n force` | Tient ouverte, puis claque la porte n du lieu (`-1` : la sortie) |
+| `onde lieu hauteur couleur taille n` | Des ronds qui s'élargissent, comme un son |
+| `vole id lieu durée hauteur` | Déplace un figurant en ligne droite, sans marcher |
+| `enfouit id profondeur`, `surgit id` | Le gardien disparaît sous le sol, puis en sort |
+| `eteint id` | Éteint une lueur |
+| `mur 1`, `mur 2`, `mur lettres`, `feuilles lieu hauteur n [objet]` | Le mur de la vieille forêt : lierre arraché par moitié, lettres ; feuilles qui tombent |
 | `image nom`, `image non` | Ouvre une bulle avec `textures/objets/nom.jpg` (512 × 512) ; la referme. Les objets reçus avec `donne` s'illustrent tout seuls |
 | `ombre`, `feux s`, `etoiles s`, `nuit`, `jour`, `ciel 0.5` | Ombre qui passe, feu d'artifice, étoiles, ambiance |
 | `meteores s`, `alerte`, `alerte non` | Météorites derrière le hublot du vaisseau ; lumière rouge qui clignote |
@@ -121,7 +126,9 @@ L'outil trace les chemins, les escaliers, les échelles et les ponts, puis véri
 - `pnj id modele endroit angle scene Nom affiché si condition`
 - Modèles des personnages : `pnj:a` à `pnj:o`, `alien:1`, un héros, `bete:chat` (panda, coyote, blaireau, écureuil sans accent), ou un décor à examiner comme `objet:levier`.
 - `declencheur endroit rayon scene si condition`
-- `traces 0.02 0.14` : traces de pattes en métal le long du chemin
+- `traces 0.02 0.14 [objet]` : traces de pattes en métal le long du chemin, ou une autre empreinte
+- Un objet posé comme un personnage peut être en hauteur : `objet:nid^2.6`. Les modèles de `modeles/decor` s'écrivent `objet:@dome_1`
+- `--automate --chemin` vérifie que la flèche de la carte mène partout à la sortie
 - `maison x,z style` : place une maison à un endroit précis (style 1 à 4). `sortie x,z;angle` : où l'on arrive dans la zone suivante.
 - `endroit` : `x,z`, `p:0.5` (au milieu du chemin), `b:0` (bout d'une branche) ou `fin`.
 

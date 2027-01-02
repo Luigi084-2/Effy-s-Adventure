@@ -18,6 +18,10 @@ void enseigne(Geo& q, const char* txt, vec3 c, float yaw, float h, u32 col, floa
         case 'L': trait({{-.75f, 1}, {-.75f, -1}, {.8f, -1}}, o); break;
         case 'A': trait({{-.9f, -1}, {0, 1}, {.9f, -1}}, o); trait({{-.5f, -.25f}, {.5f, -.25f}}, o); break;
         case 'I': trait({{0, 1}, {0, -1}}, o); break;
+        case 'Q': trait(arc(0, 0, 1, 1, 0, 360, 22), o); trait({{.35f, -.45f}, {1, -1.1f}}, o); break;
+        case 'B': { trait({{-.85f, 1}, {-.85f, -1}}, o); for (float c : {.48f, -.48f}) { auto a = arc(.2f, c, .75f, .52f, 90, -90); a.insert(a.begin(), {-.85f, c + .52f}); a.push_back({-.85f, c - .52f}); trait(a, o); } break; }
+        case 'V': trait({{-.9f, 1}, {0, -1}, {.9f, 1}}, o); break;
+        case '\'': trait({{0, 1.05f}, {-.15f, .65f}}, o); break;
         case 'U': { auto a = arc(0, -.3f, .9f, .7f, 180, 360, 12); a.insert(a.begin(), {-.9f, 1}); a.push_back({.9f, 1}); trait(a, o); break; } } }
     q.T = T;
 }

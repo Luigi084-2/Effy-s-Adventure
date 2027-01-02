@@ -139,30 +139,57 @@ scene arrivee_marais
 
 [boussole] La boussole stellaire
 quand vu:piece_boussole
-version 505
+version 606
 zone marais
 place p:0.9
 equipe effy belle timeo vicky
 drapeaux epee timeo_la vicky_la marais_vu
 scene piece_boussole
 
+[portes] Trois portes qui claquent
+quand chateau_vu
+version 606
+zone chateau
+place p:0.005
+equipe effy belle timeo vicky
+drapeaux epee timeo_la vicky_la 
+scene arrivee_chateau
+
 [danse] Dame Courant-d'Air
 quand boss:chateau
-version 505
+version 606
 zone chateau
 place boss
 equipe effy belle timeo vicky
 drapeaux epee timeo_la vicky_la chateau_vu
 scene boss_courantdair
 
+[grotte] Hé ho !
+quand grotte_vue
+version 606
+zone grotte
+place p:0.01
+equipe effy belle timeo vicky
+drapeaux epee timeo_la vicky_la 
+scene arrivee_grotte
+
 [echo] Le Grand Écho
 quand boss:grotte
-version 505
+version 606
 zone grotte
 place boss
 equipe effy belle timeo vicky
 drapeaux epee timeo_la vicky_la grotte_vue
 scene boss_echo
+
+[clairiere] Un vaisseau dans la clairière
+quand clairiere_vue
+version 606
+zone clairiere
+place p:0.02
+equipe effy belle timeo vicky
+drapeaux epee timeo_la vicky_la 
+scene arrivee_clairiere
 
 [rapace] Le Rapace de Crados
 quand boss:clairiere
@@ -173,6 +200,15 @@ equipe effy belle timeo vicky
 drapeaux epee timeo_la vicky_la clairiere_vue
 scene boss_rapace
 
+[decollage] Trois pièces pour un vaisseau
+quand decollage
+version 606
+zone clairiere
+place p:0.86
+equipe effy belle timeo vicky
+drapeaux epee timeo_la vicky_la clairiere_vue boss:clairiere
+scene vaisseau
+
 [meteorites] Premier vol, première pluie de météorites
 quand nef1_vu
 version 508
@@ -180,6 +216,15 @@ zone nef
 equipe effy belle timeo vicky
 drapeaux epee timeo_la vicky_la decollage trajet_mars dest:clairiere
 scene arrivee_nef
+
+[dunes] Une ville sous des bulles
+quand dunes_vues
+version 606
+zone dunes
+place p:0.03
+equipe effy belle timeo vicky
+drapeaux epee timeo_la vicky_la decollage
+scene arrivee_mars
 
 [maurice] La rencontre avec Maurice
 quand maurice_vu
@@ -189,6 +234,60 @@ place maurice:2.2:0
 equipe effy belle timeo vicky
 drapeaux epee timeo_la vicky_la dunes_vues lumeria_vue dest:lumeria
 scene maurice_accueil
+
+[lampes] Les lampes de Luméria
+quand lumeria_vue
+version 606
+zone lumeria
+place 0,27 180
+equipe effy belle timeo vicky
+drapeaux epee timeo_la vicky_la decollage dunes_vues
+scene arrivee_lumeria
+
+[caisses] Quarante caisses et une baignoire
+quand boss:rouille
+version 606
+zone rouille
+place boss
+equipe effy belle timeo vicky
+drapeaux epee timeo_la vicky_la decollage rouille_vue
+scene boss_pincefer
+
+[boulons] Des milliers de boulons
+quand usine_vue
+version 606
+zone usine
+place p:0.01
+equipe effy belle timeo vicky
+drapeaux epee timeo_la vicky_la decollage
+scene arrivee_usine
+
+[voyants] Les robots de Krik
+quand boss:usine
+version 606
+zone usine
+place boss
+equipe effy belle timeo vicky
+drapeaux epee timeo_la vicky_la decollage usine_vue
+scene boss_contremaitre
+
+[empreintes] Des traces énormes
+quand cristal_vu
+version 606
+zone cristal
+place p:0.005
+equipe effy belle timeo vicky
+drapeaux epee timeo_la vicky_la decollage
+scene arrivee_cristal
+
+[politesse] Le Gardien des Anciens
+quand boss:ruines
+version 606
+zone ruines
+place boss
+equipe effy belle timeo vicky
+drapeaux epee timeo_la vicky_la decollage ruines_vues
+scene boss_gardien
 
 [photo] La photo du laboratoire
 quand vu:labo_photo
@@ -201,7 +300,7 @@ scene labo_photo
 
 [boulon] Le secret de Maurice
 quand boss:labo
-version 505
+version 606
 zone labo
 place boss
 equipe effy belle timeo vicky maurice

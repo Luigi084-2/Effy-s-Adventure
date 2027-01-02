@@ -1,5 +1,14 @@
 # Journal des versions
 
+## 0.6.6
+- Carte ronde : une flèche dorée suit le vrai chemin vers la suite, même en revenant d'un détour
+- Supprimer une partie sauvegardée, avec confirmation
+- « Mises à jour » dès l'écran-titre ; la partie en cours est enregistrée avant l'installation
+- Château : trois portes qui claquent l'une après l'autre, un vrai courant d'air, et une cheminée où grésille le condensateur
+- Grotte, clairière et décollage : l'écho, le cœur du moteur, le vaisseau et ses trois pièces se voient à l'écran
+- Mars : la ville sous ses bulles et ses voitures volantes, les caisses volées, la pluie de boulons, les voyants des robots, les traces géantes, la porte polie, le gardien qui sort du sol et la navette de Krik
+- Onze scènes de plus dans Menu > Revoir
+
 ## 0.6.5
 - Le mur sous le lierre : Effy arrache les feuilles, « PROJET STELLAIRE » s'allume lettre par lettre, l'étoile de Mamie Jeannine s'illumine, et une lumière verte apparaît derrière la vitre
 - Timéo pose sa plaque près de la porte, et les lumières du couloir s'allument l'une après l'autre

@@ -4,7 +4,7 @@
 [carte] Se repérer
 page carte
 La carte ronde, en haut à droite, tourne avec toi : le haut, c'est toujours devant.
-Flèche verte : la suite du chemin. Bleu : un point de repos. Jaune : quelqu'un à qui parler. Rouge : une bestiole.
+Flèche dorée, au bord : le chemin à suivre, détours compris. Bleu : un point de repos. Jaune : quelqu'un à qui parler. Rouge : une bestiole.
 Appuie sur {carte} pour voir tout le niveau, et encore une fois pour voir le monde entier.
 [coffres] Un coffre !
 Approche-toi et appuie sur {ok}. Dedans, il y a des sous, des fioles, des armes ou des sphères.

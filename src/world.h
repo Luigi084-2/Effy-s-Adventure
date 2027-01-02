@@ -24,7 +24,7 @@ struct World : ZoneFile {
     float dist(float x, float z) const; // <0 : à l'intérieur de la zone praticable
     float ground0(float x, float z) const; float height(float x, float z) const; vec3 ground(float x, float z) const { return {x, height(x, z), z}; }
     void collide(vec3& p, float rad) const; float slope(float x, float z) const; bool canStep(vec3 a, vec3 b) const; void carte(int S, std::vector<u8>& px, vec2& org, float& ech) const; float walk(vec3& p, vec3 d, float rad) const; // déplacement au sol : pentes raides et vides infranchissables
-    vec2 locate(const std::string& at) const; std::vector<u8> flood(vec3 from, int& nx, int& nz, float& x0, float& z0) const; bool reach(const std::vector<u8>& f, int nx, int nz, float x0, float z0, vec3 p, float r = 1.3f) const;
+    vec2 locate(const std::string& at) const; struct Guide { int nx = 0, nz = 0; float x0 = 0, z0 = 0; std::vector<int> suite; /* case suivante vers le but, -1 : hors d'atteinte */ bool vers(vec3 p, float loin, vec2& r) const; }; Guide guide(vec3 but) const; std::vector<u8> flood(vec3 from, int& nx, int& nz, float& x0, float& z0) const; bool reach(const std::vector<u8>& f, int nx, int nz, float x0, float z0, vec3 p, float r = 1.3f) const;
 };
 std::string zoneFile(const ZoneDef& z, int floor, bool arena); const Prop& decor(Renderer* r, const std::string& data, const std::string& name); void decorClear(Renderer* r);
 Sky skyOf(int k); void fermerLieu(World& w, std::vector<MeshData>& murs); // lieux fermés (interieur.cpp)
