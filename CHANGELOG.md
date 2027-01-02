@@ -1,5 +1,15 @@
 # Journal des versions
 
+## 0.7.1
+- Combat : les PV de chaque ennemi et de chaque gardien sont toujours affichés
+- Les faiblesses connues s'affichent avec les PV ; toucher un ennemi avec le bon élément suffit pour la retenir
+- Dans la liste de magie, une petite flèche verte montre les sorts efficaces
+- Une vraie deuxième musique de victoire, et les deux jouent chacune leur tour
+- Les compagnons contournent les maisons, les dômes et les stands, et gardent leurs distances entre eux
+- Luméria : on voit le cristal noir avaler la lumière, et Maurice rejoint Effy près de Pim
+- La caméra ne se place plus dans les stands des marchands
+- Chaque habitant de Mars a son propre portrait
+
 ## 0.7.0
 - Carte : les coffres déjà ouverts restent affichés, en gris avec une coche
 - La flèche jaune marche aussi dans les lieux qui finissent un chemin : elle mène au gardien, puis au vaisseau

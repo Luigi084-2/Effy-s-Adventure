@@ -74,7 +74,7 @@ wen|Voix lointaine: Le nom affiché peut être changé après la barre.
 | `grandit id taille durée` | Un objet de la scène grandit ou rapetisse peu à peu |
 | `leve id degrés` | Un personnage lève la tête (0 pour la baisser) |
 | `vague lieu couleur rayon durée [hauteur]` | Une grande onde de lumière qui court au ras du sol |
-| `essaim lieu objet n rayon durée` | Des objets qui volent de partout pour s'assembler en un point (`disparait essaim` pour finir) |
+| `essaim lieu objet n rayon durée [hauteur]` | Des objets qui volent de partout pour s'assembler en un point (`disparait essaim` pour finir) |
 | `vole id lieu durée hauteur` | Déplace un figurant en ligne droite, sans marcher |
 | `enfouit id profondeur`, `surgit id` | Le gardien disparaît sous le sol, puis en sort |
 | `eteint id` | Éteint une lueur |

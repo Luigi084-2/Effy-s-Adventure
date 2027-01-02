@@ -1679,7 +1679,28 @@ bloup: Tout est neuf ! Sauf ce qui est ancien ! Et tout est ancien !
 vesta: Vous venez de la Terre ? Vous avez vu des cristaux noirs, là-bas aussi ?
 effy: J'en ai même un morceau. Bien emballé.
 > retire cristalnoir 1
-vesta: Merveilleux ! Enfin, horrible. Regardez : il ne brille pas, il AVALE la lumière. Et il chante. Une seule note, toujours la même. Ça rend les animaux fous.
+> apparait crn objet:cristal_noir effy:.55 haut 1 ech .42 tourne .7
+> anim effy donne
+> attendre .5
+> vole crn vesta:.75 1.1 1.15
+> attendre 1.1
+vesta: Merveilleux ! Enfin, horrible. Regardez :
+> filme crn 1.35 vesta:3.3:38 1.7 coupe
+> essaim crn grain_lumiere 40 3.4 2.6 1.35
+> sombre .78 2.2
+> lueur avale crn 1.35 5a1aa0 1.2 doux delai 1.2
+> attendre 2.1
+> disparait essaim
+vesta: Il ne brille pas, il AVALE la lumière.
+> essaim crn grain_lumiere 30 3 3 1.35
+> son note_noire
+> onde crn 1.4 8a4ae0 1.4 4
+> attendre 1.6
+vesta: Et il chante. Une seule note, toujours la même. Ça rend les animaux fous.
+> disparait essaim crn
+> lueur non
+> sombre 0 1
+> filme non
 vesta: Il me faut un deuxième échantillon pour comparer. Il y en a dans les Serres Suspendues.
 > quete echantillon Vesta : rapporter un cristal noir des Serres Suspendues
 > si parle_bloup parle_vesta parle_krik parle_pim !rouille_vue
@@ -1730,8 +1751,13 @@ krik: Si quelqu'un vous demande, l'ascenseur est en maintenance. Depuis 2019.
 pim: Je l'ai vu ! Personne ne me croit, mais je l'ai vu ! Dans les conduits, sous la ville ! Un gorille GÉANT !
 effy: Un gorille ? Il était comment ?
 pim: Grand comme trois papas. Il parlait tout seul. Il disait : « Bientôt, bientôt, ils verront. » Et il portait une caisse de cailloux noirs. Il allait vers les vieilles mines.
-> son pc
-maurice|Voix de Maurice: Un gorille… vers les mines oubliées. Effy, ça m'inquiète. Ces mines sont fermées depuis l'époque où… enfin. Depuis longtemps.
+> si !equipe:maurice
+> place maurice effy:6.5:165
+> va maurice effy:1.35:75
+> attendre 1.7
+> fin
+> tourne maurice effy
+maurice: Un gorille… vers les mines oubliées. Effy, ça m'inquiète. Ces mines sont fermées depuis l'époque où… enfin. Depuis longtemps.
 timeo: Il a hésité, là. Vous avez entendu ? Il a hésité.
 > donne pouvoir 2
 > si parle_bloup parle_vesta parle_krik parle_pim !rouille_vue
@@ -4447,7 +4473,7 @@ maurice(joie): J'ai quelque chose pour toi ! Et cette fois, je te dis ce que c'e
 > donne medaille 1
 > apparait med objet:medaille effy:1 haut 1.35 tourne 1.4
 > lueur ml med 1.35 ffd060 1 doux
-> filme med 1.25 med:1.7:172 1.5
+> filme med 1.25 med:1.7:172 1.5 coupe
 > attendre 1
 *: GARDIENNE OFFICIELLE DES ÉTOILES DE L'UNIVERS.
 > disparait med

@@ -261,6 +261,24 @@ equipe effy belle timeo vicky
 drapeaux epee timeo_la vicky_la decollage dunes_vues
 scene arrivee_lumeria
 
+[avale] Le cristal qui avale la lumière
+quand parle_vesta
+version 701
+zone lumeria
+place 8.9,-2.2 110
+equipe effy belle timeo vicky
+drapeaux epee timeo_la vicky_la dunes_vues lumeria_vue maurice_vu
+scene vesta
+
+[pim] Le petit Pim a vu quelque chose
+quand parle_pim
+version 701
+zone lumeria
+place -5.4,-9.6 230
+equipe effy belle timeo vicky
+drapeaux epee timeo_la vicky_la dunes_vues lumeria_vue maurice_vu
+scene pim
+
 [caisses] Quarante caisses et une baignoire
 quand boss:rouille
 version 606
