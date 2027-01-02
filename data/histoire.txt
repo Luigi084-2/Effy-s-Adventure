@@ -1845,7 +1845,9 @@ wen: La forêt des Murmures. Autrefois, les animaux y parlaient. Pas comme toi e
 wen: On raconte qu'au-delà des montagnes, un temple garde un morceau d'étoile. Marche lentement, petite. Le bambou aussi pousse lentement, et regarde-le.
 > donne hate
 > quete bavards La forêt des animaux bavards : découvrir pourquoi les animaux ne parlent plus
+> si !bambous_vus
 > objectif Explore la forêt de bambous, au nord de Longyun.
+> fin
 > sinon
 > si boss:temple
 wen: Le temple a chanté, cette nuit. Tout Longyun l'a entendu. Merci, petite flamme.
@@ -1929,7 +1931,9 @@ effy: Les cliquetants ? Des machines à pattes ?
 panda: Elles sont venues avec les cristaux. Elles emportent ceux qui font du bruit. Alors les bavards se sont tus. Moi, je mâche. C'est discret, mâcher.
 panda: Tu devrais voir le renard. Près de l'ancien temple de pierre, au bout du chemin. Il se bat tout seul contre eux, depuis des semaines. Il est très doué. Et très désagréable.
 > donne sante2 4
+> si !fox_la
 > objectif Trouve le renard, au bout de la forêt de bambous.
+> fin
 > sinon
 > si boss:racines !bavards_ok
 > drapeau bavards_ok
@@ -2356,7 +2360,9 @@ rosa: Officiellement, c'est un dépôt de chaises. Personne n'a jamais vu autant
 rosa: Il n'y a plus de route. Le seul moyen de la trouver, c'est de réparer le vieux relais radar, de l'autre côté du canyon. Il capte tout. Même Radio Mexico.
 > donne reveil
 rosa: Et bois de l'eau, petite. C'est un ordre.
+> si !sel_vu
 > objectif Traverse le Désert de Sel et le Canyon des Coyotes jusqu'au relais radar.
+> fin
 > sinon
 > si boss:commande
 rosa: Les camions sont partis. Les bêtes reviennent. Et mon étoile de shérif brille moins que la tienne.

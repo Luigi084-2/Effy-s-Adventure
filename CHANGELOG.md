@@ -4,6 +4,7 @@
 - La chambre d'Effy se remplit : une étagère aux souvenirs, où huit objets viennent se poser au fil de l'aventure, avec un mot d'Effy ou de Belle sur chacun
 - « Précédemment… » : en reprenant une partie, l'histoire est résumée en deux ou trois phrases, avec l'objectif en cours
 - Menu > Voyager : le nombre de coffres ouverts dans chaque lieu déjà visité, en vert quand tout est trouvé
+- Corrigé : parler au panda, à Maître Wen ou à la shérif Rosa après coup ne fait plus reculer l'objectif
 - Les parties en cours restent valables : les souvenirs déjà mérités attendent sur l'étagère
 
 ## 0.5.9
