@@ -64,11 +64,16 @@ wen|Voix lointaine: Le nom affiché peut être changé après la barre.
 | `glisse id mètres secondes` | Un objet posé comme un personnage s'écarte de côté |
 | `suit id` | Un personnage accompagne l'équipe sans se battre, jusqu'à `rejoint` |
 | `eclat lieu couleur n`, `rayon a b couleur` | Gerbe d'étincelles ; rayon de lumière |
+| `lueur id lieu hauteur couleur taille …`, `lueur non` | Allume une lumière. Options : `delai 1.5`, `clignote`, `doux`, `plein`, et un nom de son |
+| `sombre 0.8 durée` | Plonge le lieu dans la pénombre ; `sombre 0` rallume |
+| `filme lieu hauteur lieu hauteur [coupe]`, `filme non` | Pose la caméra : ce qu'elle regarde, puis où elle se tient. `coupe` : sans glisser |
+| `porte ferme`, `porte ouvre` | Tient les portes fermées pendant la scène |
+| `mur 1`, `mur 2`, `mur lettres`, `feuilles lieu hauteur n` | Le mur de la vieille forêt : lierre arraché par moitié, lettres ; feuilles qui tombent |
 | `image nom`, `image non` | Ouvre une bulle avec `textures/objets/nom.jpg` (512 × 512) ; la referme. Les objets reçus avec `donne` s'illustrent tout seuls |
 | `ombre`, `feux s`, `etoiles s`, `nuit`, `jour`, `ciel 0.5` | Ombre qui passe, feu d'artifice, étoiles, ambiance |
 | `meteores s`, `alerte`, `alerte non` | Météorites derrière le hublot du vaisseau ; lumière rouge qui clignote |
 
-Un *lieu* s'écrit `x,z`, `p:0.5`, `p:0.5:3` (trois mètres sur le côté), `sortie:2:1` (avant la sortie, et de côté), `devant:2:30` (distance et angle devant Effy) ou `id:1.5:60` (autour de quelqu'un). Celui qui parle et ceux qui l'écoutent se tournent d'eux-mêmes. `--automate` signale les répliques dites par quelqu'un qu'on ne voit pas.
+Un *lieu* s'écrit `x,z`, `facade:2:1` (devant la porte de sortie : distance, côté), `cloison:2:1` (devant la première porte intérieure), `carte+1+2` (décalé de x et z), `p:0.5`, `p:0.5:3` (trois mètres sur le côté), `sortie:2:1` (avant la sortie, et de côté), `devant:2:30` (distance et angle devant Effy) ou `id:1.5:60` (autour de quelqu'un). Celui qui parle et ceux qui l'écoutent se tournent d'eux-mêmes. `--automate` signale les répliques dites par quelqu'un qu'on ne voit pas.
 | `stop` | Termine la scène |
 
 Menu > Revoir : `data/scenes.txt`, une fiche par scène. Quand une scène est refaite, changer son numéro de `version` (0.6.3 s'écrit `603`) : l'étoile « Nouveau » revient. Essai : `--automate --revoir`.
@@ -116,6 +121,7 @@ L'outil trace les chemins, les escaliers, les échelles et les ponts, puis véri
 - `pnj id modele endroit angle scene Nom affiché si condition`
 - Modèles des personnages : `pnj:a` à `pnj:o`, `alien:1`, un héros, `bete:chat` (panda, coyote, blaireau, écureuil sans accent), ou un décor à examiner comme `objet:levier`.
 - `declencheur endroit rayon scene si condition`
+- `traces 0.02 0.14` : traces de pattes en métal le long du chemin
 - `maison x,z style` : place une maison à un endroit précis (style 1 à 4). `sortie x,z;angle` : où l'on arrive dans la zone suivante.
 - `endroit` : `x,z`, `p:0.5` (au milieu du chemin), `b:0` (bout d'une branche) ou `fin`.
 

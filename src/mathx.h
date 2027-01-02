@@ -17,6 +17,7 @@ struct vec3 {
     vec3& operator+=(vec3 b) { x += b.x; y += b.y; z += b.z; return *this; }
 };
 struct vec4 { float x = 0, y = 0, z = 0, w = 0; vec4() = default; vec4(float a, float b, float c, float d) : x(a), y(b), z(c), w(d) {} vec4(vec3 v, float d) : x(v.x), y(v.y), z(v.z), w(d) {} };
+inline vec4 operator*(vec4 a, float k) { return {a.x * k, a.y * k, a.z * k, a.w * k}; }
 inline float dot(vec3 a, vec3 b) { return a.x * b.x + a.y * b.y + a.z * b.z; }
 inline vec3 cross(vec3 a, vec3 b) { return {a.y * b.z - a.z * b.y, a.z * b.x - a.x * b.z, a.x * b.y - a.y * b.x}; }
 inline float len(vec3 a) { return std::sqrt(dot(a, a)); }

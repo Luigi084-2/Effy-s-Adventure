@@ -66,6 +66,9 @@ ORCH = {
  'victoire': (-2, [p((0,0), ('trompettes','mel:-12',0), ('cors','mel:sous',-3), ('violons1','mel',-4), ('trombones','tapis:01',-6), ('tuba','basse:1.......1.......',-7), ('cuivres','tapis:123',-9), ('basses','basse:1...1...1.1.5.5.',-6), ('timbales','basse:1...1...1.1.5.5.',-6), ('percu','perc:C...S.S.K.S.SSSS',-13), ('harpe','gliss',-9)),
    p((-4,-3), ('flute','mel',0), ('clarinette','mel:sous',-6), ('pizz','puls:..x...x...x...x.:123',-8), ('cors','contre',-9), ('violons2','tapis:23',-11), ('celli','tapis:0',-10), ('basses','basse:1...5...1...5...',-7), ('percu','perc:....A.......A...',-19), ('harpe','arp:harpe',-12)),
    p((-2,-2), ('violons1','mel',0), ('cors','mel:-12',-5), ('violons2','mel:sous',-7), ('altos','puls:..x...x...x...x.:12',-9), ('celli','contre',-6), ('trombones','tapis:01',-12), ('basses','basse:1...5...1...5...',-6), ('timbales','basse:1.......5.......',-11), ('glock','mel:+12',-21), ('percu','perc:K...A...K...A...',-17), *TRANSITIONS)]),
+ 'victoire2': (-2, [p((0,0), ('trompettes','mel:-12',0), ('violons1','mel',-3), ('cors','mel:sous',-4), ('trombones','puls:x..x..x.x..x..x.:01',-7), ('tuba','basse:1..1..1.1..1..1.',-7), ('altos','puls:x.xxx.xxx.xxx.xx:12',-9), ('timbales','basse:1..1..1.1..1..5.',-7), ('percu','perc:C.SSK.SSC.SSKSSS',-12), ('harpe','gliss',-9)),
+   p((-3,-2), ('accordeon','mel',0), ('clarinette','mel:sous',-6), ('marimba','arp:ostinato',-8), ('acier','puls:..x...x...x...x.:123',-8), ('pizz','puls:..x..xx...x..xx.:12',-9), ('basses','basse:1..1..5.1..1..5.',-6), ('celli','puls:x..x..x.x..x..x.:0',-9), ('percu','perc:K.A.L.AAK.AKL.A.',-13), ('tuba','basse:1.......5.......',-11)),
+   p((-1,-1), ('violons1','mel',0), ('trompettes','mel:-12',-4), ('flute','mel',-8), ('violons2','puls:x.xxx.xxx.xxx.xx:23',-9), ('altos','puls:..x..xx...x..xx.:12',-8), ('acier','puls:..x...x...x...x.:123',-10), ('trombones','puls:x..x..x.x..x..x.:01',-9), ('basses','basse:1..1..5.1..1..5.',-5), ('timbales','basse:1.....1.5.......',-10), ('glock','mel:+12',-21), ('percu','perc:K.A.S.AAK.AKS.AA',-12), *TRANSITIONS)]),
  'fin': (0, [p((-8,-6), ('piano','mel',0), ('violons2','tapis:23',-12,4), ('altos','tapis:1',-12,4), ('celli','tapis:0',-11,8), ('harpe','arp:harpe',-11,8), ('clarinette','contre',-10,16)),
    p((-4,-2), ('violoncelle','mel:-12',0,0,8), ('violons1','mel',0,8), ('piano','arp:harpe',-11), ('violons2','tapis:23',-9), ('altos','tapis:1',-9), ('cors','contre',-7), ('celli','tapis:0',-8,8), ('basses','basse:1.......5.......',-7), ('hautbois','mel:sous',-9,8), *TRANSITIONS),
    p((-1,0), ('violons1','mel',0), ('cors','mel:-12',-4), ('violons2','mel:sous',-6), ('voix','mel',-9), ('altos','arp:vague',-9), ('celli','contre',-5), ('choeur','tapis:123',-10), ('trombones','tapis:01',-10), ('harpe','arp:harpe',-10), ('basses','basse:1.......5.......',-6), ('tuba','basse:1...............',-11), ('timbales','basse:1.......5.......',-10), ('percu','perc:C...............',-17), *TRANSITIONS)]),
@@ -268,7 +271,9 @@ def fabrique(nom, S):
     eq = []
     for T0, k, b0, b1 in secs[1:] if not ni else secs: # équilibre mesuré, passage par passage
         i0, i1 = int(T0 * beat * SR), int((T0 + (b1 - b0) * beats) * beat * SR); eq.append('%+.0f' % (niveau(part[0][i0:i1]) - niveau(part[1][i0:i1])))
-    if ni: open(os.path.join(sortie, 'boucles.txt'), 'w').write(f'# morceau : seconde où reprendre la boucle\n{nom} {len(ch) * beats * beat:.4f}\n')
+    if ni: # une ligne par morceau ; les autres restent
+        bf = os.path.join(sortie, 'boucles.txt'); av = [l for l in (open(bf, encoding='utf8').read().splitlines() if os.path.exists(bf) else []) if l and l[0] != '#' and l.split()[0] != nom]
+        open(bf, 'w', encoding='utf8').write('\n'.join(['# morceau : seconde où reprendre la boucle'] + sorted(av + [f'{nom} {len(ch) * beats * beat:.4f}'])) + '\n')
     print(f'{nom:10s} {(z - a) / SR:6.1f} s  {len(pistes)} pistes  nuance {lra:.1f} LU  mélodie {" ".join(eq)} dB  {os.path.getsize(f) / 1e6:.2f} Mo', flush=True)
 if __name__ == '__main__':
     S = json.load(open(os.path.join(R, 'tools/fabrique/partitions.json'), encoding='utf8'))

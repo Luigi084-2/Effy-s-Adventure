@@ -1,5 +1,15 @@
 # Journal des versions
 
+## 0.6.5
+- Le mur sous le lierre : Effy arrache les feuilles, « PROJET STELLAIRE » s'allume lettre par lettre, l'étoile de Mamie Jeannine s'illumine, et une lumière verte apparaît derrière la vitre
+- Timéo pose sa plaque près de la porte, et les lumières du couloir s'allument l'une après l'autre
+- La Sentinelle s'éteint à l'écran ; la carte s'ouvre à côté d'elle, avec un point rouge qui clignote
+- De vraies traces de pattes en métal au Marais des Chandelles
+- L'avis de Belle au combat n'apparaît qu'à la première rencontre d'une créature, en bas au milieu de l'écran
+- Équipement : l'attaque est détaillée (personnage + arme), avec les chiffres de l'arme portée
+- Une deuxième musique de victoire, plus rythmée, en alternance avec la première
+- Pêche : une fête et une récompense pour les sept prises, aussi pour celles et ceux qui les ont déjà
+
 ## 0.6.4
 - Carte > Voir le monde : les cinq mondes de l'aventure, les lieux découverts et leurs coffres ; les autres restent en « ??? »
 - Carte > Les chapitres : les quarante chapitres, celui où l'on en est, et des « ??? » pour la suite

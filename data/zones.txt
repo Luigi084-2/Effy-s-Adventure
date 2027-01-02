@@ -219,6 +219,7 @@ coffres sante*3 champignon pouvoir*2 plume*2
 avant installation
 apres chateau
 arrivee arrivee_marais
+traces 0.02 0.14
 pnj lucette pnj:b p:0.5 90 lucette Lucette, la pêcheuse
 declencheur p:0.93 5 piece_boussole
 pnj barnabe pnj:q p:0.155:-2.9 90 boutique_amb2 Barnabé, le marchand ambulant

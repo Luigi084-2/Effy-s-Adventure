@@ -13,6 +13,11 @@ void enseigne(Geo& q, const char* txt, vec3 c, float yaw, float h, u32 col, floa
         case 'G': { auto a = arc(0, 0, 1, 1, 45, 335, 16); a.push_back({.95f, 0}); a.push_back({.25f, 0}); trait(a, o); break; }
         case 'M': trait({{-.95f, -1}, {-.95f, 1}, {0, -.1f}, {.95f, 1}, {.95f, -1}}, o); break;
         case 'N': trait({{-.85f, -1}, {-.85f, 1}, {.85f, -1}, {.85f, 1}}, o); break;
+        case 'J': { auto a = arc(-.1f, -.3f, .8f, .7f, 200, 360, 11); a.push_back({.7f, 1}); trait(a, o); break; }
+        case 'T': trait({{-.9f, 1}, {.9f, 1}}, o); trait({{0, 1}, {0, -1}}, o); break;
+        case 'L': trait({{-.75f, 1}, {-.75f, -1}, {.8f, -1}}, o); break;
+        case 'A': trait({{-.9f, -1}, {0, 1}, {.9f, -1}}, o); trait({{-.5f, -.25f}, {.5f, -.25f}}, o); break;
+        case 'I': trait({{0, 1}, {0, -1}}, o); break;
         case 'U': { auto a = arc(0, -.3f, .9f, .7f, 180, 360, 12); a.insert(a.begin(), {-.9f, 1}); a.push_back({.9f, 1}); trait(a, o); break; } } }
     q.T = T;
 }

@@ -94,7 +94,7 @@ scene arrivee_vieilleforet
 
 [inscription] Le mur sous le lierre
 quand inscription
-version 505
+version 605
 zone vieilleforet
 place p:0.88
 equipe effy belle
@@ -103,7 +103,7 @@ scene inscription
 
 [timeo] Timéo entre dans l'aventure
 quand timeo_la
-version 505
+version 605
 zone installation
 place p:0.03
 equipe effy belle
@@ -121,12 +121,21 @@ scene vicky_cage
 
 [sentinelle] La Sentinelle oubliée
 quand boss:installation
-version 505
+version 605
 zone installation
 place boss
 equipe effy belle timeo vicky
 drapeaux epee timeo_la vicky_la installation_vue installation_ouverte
 scene boss_sentinelle
+
+[marais] Des traces dans le marais
+quand marais_vu
+version 605
+zone marais
+place p:0.01
+equipe effy belle timeo vicky
+drapeaux epee timeo_la vicky_la installation_vue installation_ouverte boss:installation carte_vaisseau
+scene arrivee_marais
 
 [boussole] La boussole stellaire
 quand vu:piece_boussole
