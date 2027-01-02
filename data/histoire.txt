@@ -280,6 +280,9 @@ belle: J'aime beaucoup cette histoire. Elle manque un peu de croquettes, mais je
 > anim jeannine donne
 > donne plume 1
 jeannine: Prends cette plume. Quand un ami tombe, elle le relève. À mon âge, on tombe souvent.
+> si jeannine_vue gina_vue gerald_vu !tuto_combat_vu
+> objectif Traverse le Bois des Noisettes, au nord du village.
+> fin
 
 @jeannine_assise
 jeannine: Regarde autour de toi, ma petite. Ces murs ont plus de souvenirs que moi.
@@ -432,6 +435,9 @@ belle: Cette femme est la seule personne raisonnable de ce village.
 gina: Si tu trouves des champignons bleus en chemin, rapporte-m'en trois. J'ai une recette qui remettrait un mort sur ses jambes.
 > image non
 > quete champignons Les recettes de Mamou Gina : trois champignons bleus
+> si jeannine_vue gina_vue gerald_vu !tuto_combat_vu
+> objectif Traverse le Bois des Noisettes, au nord du village.
+> fin
 > sinon
 > si objet:champignon>=3 !champignons_ok
 > drapeau champignons_ok
@@ -497,7 +503,9 @@ gerald: Il y a un ancien chemin forestier, après le bois et les collines. Plus 
 > donne sous 60
 gerald: Et si jamais tu tombes sur un petit coffret, là-bas… Il est à moi. Je l'ai enterré en 1962. Je ne sais plus où. Ne l'ouvre pas !
 > quete coffret Le trésor de Papou Gérald : retrouver son coffret dans la vieille forêt
+> si jeannine_vue gina_vue gerald_vu !tuto_combat_vu
 > objectif Traverse le Bois des Noisettes, au nord du village.
+> fin
 > sinon
 > si objet:coffret !coffret_ok
 > retire coffret 1
@@ -876,7 +884,7 @@ effy: La boussole stellaire ! Elle pointe… vers le ciel.
 timeo: Logique. C'est là qu'on va.
 > disparait boule
 > donne boussole 1
-> objectif Continue vers le vieux château : le condensateur doit y être.
+effy: Et d'une ! Ensuite, le vieux château : le condensateur doit y être.
 
 @arrivee_grotte
 > si !grotte_vue
@@ -974,7 +982,7 @@ courantdair|Dame Courant-d'Air: Quelle danse ! Vous avez un pas de travers, mais
 > donne condensateur 1
 > donne sous 350
 > donne pouvoir 2
-> objectif Entre dans la Grotte aux Échos et retrouve ce qui bat comme un cœur.
+timeo: Et de deux ! Il reste la Grotte aux Échos, et ce truc qui bat comme un cœur.
 
 # ============================== À BORD DU VAISSEAU ==============================
 @arrivee_nef
@@ -1292,6 +1300,9 @@ bloup: Bloup ! Catastrophe ! On m'a volé mes marchandises ! Cinq caisses ! Des 
 effy: Elles sont parties où ?
 bloup: Partout ! Le canyon, les mines, la glace… Et même plus loin, si ça se trouve ! Rapporte-m'en au moins trois, et je te ferai un prix d'ami. Un vrai.
 > quete marchandises Le marchand extraterrestre : retrouver trois marchandises volées
+> si parle_bloup parle_vesta parle_krik parle_pim !rouille_vue
+> objectif Franchis le Canyon de Rouille, au nord de Luméria, en direction des mines oubliées.
+> fin
 > fin
 > si objet:marchandise>=3 !marchandises_ok
 > drapeau marchandises_ok
@@ -1318,6 +1329,9 @@ effy: J'en ai même un morceau. Bien emballé.
 vesta: Merveilleux ! Enfin, horrible. Regardez : il ne brille pas, il AVALE la lumière. Et il chante. Une seule note, toujours la même. Ça rend les animaux fous.
 vesta: Il me faut un deuxième échantillon pour comparer. Il y en a dans les Serres Suspendues.
 > quete echantillon Vesta : rapporter un cristal noir des Serres Suspendues
+> si parle_bloup parle_vesta parle_krik parle_pim !rouille_vue
+> objectif Franchis le Canyon de Rouille, au nord de Luméria, en direction des mines oubliées.
+> fin
 > sinon
 > si echantillon_pris !echantillon_ok
 > drapeau echantillon_ok
@@ -1341,6 +1355,9 @@ effy: Ils sont devenus méchants ?
 krik: Ils ont les voyants violets. Le contremaître leur fait fabriquer des tonnes de boulons, jour et nuit, pour on ne sait quoi. Allez voir l'usine, je vous en prie !
 krik: Et si vous croisez trois boulons martiens, ramenez-les-moi. J'ai démonté l'ascenseur pour voir comment il marchait. Il marchait très bien.
 > quete boulons Krik : trois boulons martiens pour l'ascenseur
+> si parle_bloup parle_vesta parle_krik parle_pim !rouille_vue
+> objectif Franchis le Canyon de Rouille, au nord de Luméria, en direction des mines oubliées.
+> fin
 > sinon
 > si objet:boulon>=3 !boulons_ok
 > drapeau boulons_ok
@@ -1364,7 +1381,9 @@ pim: Grand comme trois papas. Il parlait tout seul. Il disait : « Bientôt, bie
 maurice|Voix de Maurice: Un gorille… vers les mines oubliées. Effy, ça m'inquiète. Ces mines sont fermées depuis l'époque où… enfin. Depuis longtemps.
 timeo: Il a hésité, là. Vous avez entendu ? Il a hésité.
 > donne pouvoir 2
+> si parle_bloup parle_vesta parle_krik parle_pim !rouille_vue
 > objectif Franchis le Canyon de Rouille, au nord de Luméria, en direction des mines oubliées.
+> fin
 > sinon
 pim: C'est vrai que sur la Terre, l'eau tombe du ciel ? Et que vous RENTREZ vous abriter ?
 effy(joie): C'est vrai. Mais des fois, on saute dans les flaques.
@@ -2219,6 +2238,7 @@ maurice: Un des morceaux que Crados veut réunir.
 > fin
 
 @stele
+> drapeau stele_lue
 > image stele
 *: « D'abord se lève celui qui chauffe les pierres.
 *: Ensuite vient celle qui suit la marée.
@@ -2904,7 +2924,6 @@ belle: Il ne tremble plus des genoux. Quelqu'un d'autre l'a remarqué ?
 > regarde gen1 4.5
 *: Vrooouum. Une rue s'allume. Puis une autre. Une fenêtre s'ouvre, et une voix crie : « OHÉ ! IL Y A QUELQU'UN ? »
 effy(joie): OHÉ ! ON EST LÀ !
-> objectif Rallume le générateur du Grand Marché.
 > sinon
 *: Le générateur ronronne. Quelqu'un a posé des fleurs dessus.
 > fin
@@ -2941,7 +2960,6 @@ belle: Ils nous applaudissent ?
 effy: Ils t'applaudissent, toi. Regarde, ils crient ton nom.
 belle: Bon, je suppose qu'il va falloir prévoir une statue pour moi aussi. Après tout, je suis présente depuis le début.
 effy: Une statue ? Promis, je leur demanderai.
-> objectif Rallume le générateur des Observatoires.
 > sinon
 *: La valse continue. Deux Martiens dansent. Assez mal.
 > fin

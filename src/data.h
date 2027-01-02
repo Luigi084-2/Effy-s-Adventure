@@ -44,7 +44,8 @@ struct ShopDef { std::string id, name; std::vector<std::string> goods; };
 struct Line { int type; std::string a, b; int jump = -1; }; // 0 réplique (a = qui, b = texte), 1 commande (a = nom, b = suite)
 using Script = std::vector<Line>;
 struct Didac { std::string id, title, page; std::vector<std::string> lines; };
-struct GameData { std::vector<Didac> didac; std::map<std::string, ZoneDef> zones; std::vector<std::string> zoneOrder; std::map<std::string, ShopDef> shops; std::map<std::string, Script> scripts; bool load(const std::string& dir, std::string& err); };
+struct Case { std::string cond, txt, zone; }; struct Fiche { std::string titre, lieu, fait; std::vector<Case> etapes; }; // fiche d'un objectif (objectifs.txt)
+struct GameData { std::vector<Fiche> fiches; std::map<std::string, size_t> objectifs; const Fiche* fiche(const std::string& o) const { auto i = objectifs.find(o); return i == objectifs.end() ? nullptr : &fiches[i->second]; } std::vector<Didac> didac; std::map<std::string, ZoneDef> zones; std::vector<std::string> zoneOrder; std::map<std::string, ShopDef> shops; std::map<std::string, Script> scripts; bool load(const std::string& dir, std::string& err); };
 extern GameData GD;
 struct Suivi { const char *quete, *cle; int n; const char *qui, *pnj; }; const Suivi* suivi(const std::string& quete); int avance(const Save& s, const Suivi& q); /* où en est une quête */ bool prete(const Save& s, const Quest& q);
 struct Etape { std::string zone, nom, detail; bool gardien; }; std::vector<Etape> voyages(const Save& s, std::string& refus); // accès rapides permis depuis le lieu actuel

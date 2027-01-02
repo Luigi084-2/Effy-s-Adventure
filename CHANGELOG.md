@@ -1,5 +1,13 @@
 # Journal des versions
 
+## 0.5.9
+- Objectifs en plusieurs parties : une liste à cocher s'affiche en haut à gauche, avec le compte et le lieu (les trois pièces du vaisseau, les réparations, les habitants de Luméria, les cartes d'accès, les générateurs…)
+- Tous les autres objectifs indiquent le lieu où aller et la dernière étape réussie
+- La même fiche, en plus grand, dans Menu > Quêtes
+- L'objectif des trois pièces, celui de la famille et celui de Luméria restent affichés jusqu'à ce que tout soit fait
+- Bestiaire : le nombre de créatures découvertes est écrit en grand, au-dessus du titre
+- Les parties en cours restent valables : ce qui est déjà trouvé est coché
+
 ## 0.5.8
 - Trois maisons de la famille où l'on entre, à Valclair, chacune avec son panneau devant la porte
 - Chez Élodie : le salon et la cuisine, avant la chambre d'Effy, avec un cristal pour se reposer et sauvegarder

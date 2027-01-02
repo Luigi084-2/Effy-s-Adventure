@@ -44,7 +44,7 @@ wen|Voix lointaine: Le nom affiché peut être changé après la barre.
 | `combat ennemi1 ennemi2` | Lance un combat ; la scène continue après la victoire |
 | `boutique nom`, `voyage` | Ouvre une boutique, ou la carte du vaisseau |
 | `quete id Titre`, `quete_finie id` | Quêtes |
-| `objectif texte` | Texte affiché en haut de l'écran |
+| `objectif texte` | Texte affiché en haut de l'écran. Sa fiche (lieu, étapes à cocher) est dans `data/objectifs.txt` |
 | `soin` | Rend les PV et les PM |
 | `aller zone x,z;angle` | Change de zone |
 | `choix Oui \| Non` | Pose une question (`si choix=1`, `si choix=2`) |

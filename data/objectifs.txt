@@ -1,0 +1,365 @@
+# Fiche de chaque objectif de l'histoire, affichée en haut à gauche et dans Menu > Quêtes.
+# [texte exact de l'objectif]   plusieurs lignes [..] à la suite partagent la même fiche
+# lieu <zone>                   où aller
+# fait <texte>                  la dernière étape réussie
+# etape <condition> | <texte> | <zone>     une case à cocher (zone facultative)
+
+[Regarde le message sur l'ordinateur, sur le bureau.]
+lieu chambre
+fait Effy est réveillée
+
+[Sors, et va demander l'épée de la famille à ton papa. Sa maison est juste à côté de celle de maman.]
+[Demande l'épée de la famille à Luigi, ton papa. Il est devant sa maison, juste à côté.]
+lieu valclair
+fait Message de Maurice reçu
+
+[Approche-toi de l'épée accrochée au mur.]
+lieu maisonluigi
+fait Luigi veut bien prêter l'épée
+
+[Va voir Mamie Jeannine, Mamou Gina et Papou Gérald, puis explore les environs.]
+lieu valclair
+fait Épée de la famille reçue
+etape jeannine_vue | Mamie Jeannine
+etape gina_vue | Mamou Gina
+etape gerald_vu | Papou Gérald
+
+[Traverse le Bois des Noisettes, au nord du village.]
+lieu bois
+fait Toute la famille est prévenue
+
+[Traverse le Bois des Noisettes et découvre ce qu'ont les animaux.]
+lieu bois
+fait Première rencontre avec les animaux du bois
+
+[Trouve le vieux blaireau, au bout des Collines du Vieux Moulin.]
+lieu collines
+fait Le grand lapin est calmé
+
+[Entre dans la vieille forêt par le passage du blaireau.]
+lieu vieilleforet
+fait Le blaireau a ouvert le passage
+
+[Explore la vieille forêt jusqu'au bout du chemin.]
+lieu vieilleforet
+fait Passage du blaireau franchi
+
+[Entre dans l'installation oubliée.]
+lieu installation
+fait Inscription trouvée sous le lierre
+
+[Explore l'installation oubliée.]
+lieu installation
+fait Timéo a rejoint l'équipe
+etape vicky_la | Le prisonnier de la cage
+etape boss:installation | La machine qui garde la grande salle
+
+[Retrouve les trois pièces du vaisseau : dans le marais, au château et dans la grotte.]
+[Continue vers le vieux château : le condensateur doit y être.]
+[Entre dans la Grotte aux Échos et retrouve ce qui bat comme un cœur.]
+titre Retrouve les trois pièces du vaisseau.
+fait Carte du vaisseau trouvée
+etape objet:boussole | La boussole stellaire | marais
+etape objet:condensateur | Le condensateur | chateau
+etape objet:moteur | Le cœur du moteur | grotte
+
+[Rejoins la clairière du vaisseau.]
+lieu clairiere
+fait Les trois pièces du vaisseau sont réunies
+
+[Chasse la créature de Crados pour libérer l'accès au vaisseau.]
+lieu clairiere
+fait Vaisseau retrouvé
+
+[Monte dans le vaisseau, au bout de la clairière.]
+lieu clairiere
+fait La créature de Crados est chassée
+
+[Répare le vaisseau : réacteur, navigation et boucliers. Puis reprends les commandes.]
+lieu nef
+fait Premier décollage
+etape rep_reacteur | Le réacteur
+etape rep_navigation | La navigation
+etape rep_bouclier | Les boucliers
+etape dunes_vues | Reprendre les commandes
+
+[Pose le vaisseau près du village, au poste de pilotage.]
+lieu nef
+fait Départ de Mars
+
+[Pose le vaisseau en Chine, au poste de pilotage.]
+lieu nef
+fait Départ du village
+
+[Pose le vaisseau à Dusty Creek, au poste de pilotage.]
+lieu nef
+fait Départ de la Chine
+
+[Fonce vers Mars, au poste de pilotage !]
+lieu nef
+fait Départ du Nevada
+
+[Suis la trace d'Aurora jusqu'à l'étoile morte, au poste de pilotage.]
+lieu nef
+fait Départ de Luméria
+
+[Traverse les dunes jusqu'à Luméria, la capitale de Mars.]
+lieu dunes
+fait Vaisseau posé sur Mars
+
+[Entre dans Luméria et trouve Maurice.]
+lieu lumeria
+fait Dunes traversées, gardien vaincu
+
+[Va à la rencontre de Maurice, à l'entrée de Luméria.]
+lieu lumeria
+fait Arrivée à Luméria
+
+[Aide les habitants de Luméria : Bloup, Vesta, Krik et Pim.]
+titre Va parler aux habitants de Luméria.
+lieu lumeria
+fait Maurice a rejoint l'équipe
+etape parle_bloup | Bloup, le marchand
+etape parle_vesta | Vesta, la scientifique
+etape parle_krik | Krik, le mécanicien
+etape parle_pim | Le petit Pim
+
+[Franchis le Canyon de Rouille, au nord de Luméria, en direction des mines oubliées.]
+lieu rouille
+fait Les habitants de Luméria ont raconté ce qu'ils savent
+
+[Traverse les Serres Suspendues, puis l'Usine à Boulons.]
+fait Canyon de Rouille franchi
+etape usine_vue | Les Serres Suspendues
+etape boss:usine | L'Usine à Boulons
+
+[Entre dans les mines oubliées.]
+lieu cristal
+fait L'usine est arrêtée
+
+[Explore les mines et cherche des traces de l'ancienne expédition.]
+lieu cristal
+fait Entrée des mines trouvée
+etape vu:carnet1 | Une première trace
+etape vu:carnet2 | Une deuxième trace
+
+[Suis la piste de l'expédition jusqu'aux vestiges, plus loin.]
+lieu ruines
+fait Traces de l'expédition trouvées dans les mines
+
+[Traverse la Mer de Glace, puis le Mont Olympe, jusqu'au laboratoire secret.]
+fait Le gardien des vestiges est vaincu
+etape volcan_vu | La Mer de Glace
+etape boss:volcan | Le Mont Olympe
+
+[Entre dans le laboratoire interdit.]
+lieu labo
+fait Mont Olympe traversé
+
+[Explore le laboratoire de Crados.]
+lieu labo
+fait Laboratoire secret trouvé
+etape vu:labo_photo | Une vieille photo
+etape vu:labo_machine | La grande machine
+etape boss:labo | Le gardien du fond
+
+[Rentre à Luméria, puis prends le vaisseau.]
+[Prends le vaisseau, sur la place de Luméria, et mets le cap sur la Terre.]
+lieu lumeria
+fait Laboratoire de Crados exploré
+
+[Retrouve Timéo et Aurora, sur la place du village.]
+lieu valclair
+fait Retour sur Terre
+
+[Protège le village : repousse les créatures à la lisière.]
+lieu lisiere
+fait Aurora est retrouvée
+
+[Dis au revoir à la famille, puis monte dans le vaisseau, posé derrière le village.]
+lieu valclair
+fait Le village est sauvé
+
+[Parle à Maître Wen, au centre de Longyun.]
+lieu longyun
+fait Arrivée en Chine
+
+[Explore la forêt de bambous, au nord de Longyun.]
+lieu bambous
+fait Maître Wen a donné ses conseils
+
+[Cherche un animal qui accepte de parler, dans la forêt de bambous.]
+lieu bambous
+fait Forêt de bambous trouvée
+
+[Trouve le renard, au bout de la forêt de bambous.]
+lieu bambous
+fait Le panda a parlé du renard
+
+[Suis Fox à travers son territoire : les rizières, le fleuve et les montagnes.]
+[Traverse les rizières, et cherche les nids au bout des petits chemins.]
+titre Suis Fox à travers son territoire.
+fait Fox a rejoint l'équipe
+etape vu:territoire_nids | Les nids, au bout d'un petit chemin | rizieres
+etape vu:territoire_terriers | Les terriers, sous la berge | fleuve
+
+[Trouve l'arbre millénaire, au-delà de la grotte et des Monts de Jade.]
+[Monte vers les Monts de Jade.]
+titre Trouve l'arbre millénaire.
+fait Terriers de Fox retrouvés
+etape boss:lanternes | La Grotte des Mille Lanternes
+etape boss:jade | Les Monts de Jade
+
+[Entre sous l'arbre millénaire, entre les racines.]
+lieu racines
+fait Monts de Jade franchis
+
+[Détruis la machine qui fabrique les cristaux noirs.]
+lieu racines
+fait Arbre millénaire trouvé
+
+[Passe le Col des Neiges et la Muraille des Brumes, jusqu'au Temple des Étoiles.]
+fait Machine à cristaux détruite
+etape muraille_vue1 | Le Col des Neiges
+etape jardin_vu | La Muraille des Brumes
+etape boss:jardin | Les Jardins de l'Empereur
+
+[Entre dans le Temple des Étoiles et trouve comment l'ouvrir.]
+lieu temple
+fait Jardins de l'Empereur traversés
+
+[Lis la stèle, puis trouve le bon ordre des trois leviers du temple.]
+lieu temple
+fait Temple des Étoiles trouvé
+etape stele_lue | Lire la stèle
+etape lev_soleil | Le premier levier
+etape lev_lune | Le deuxième levier
+etape temple_ouvert | Le troisième levier
+
+[Avance jusqu'au fragment d'étoile, au fond du temple.]
+lieu temple
+fait Énigme des leviers résolue
+
+[Prends le vaisseau, à Longyun, et mets le cap sur le Nevada.]
+lieu longyun
+fait Temple des Étoiles terminé
+
+[Parle à la shérif Rosa, au centre de Dusty Creek.]
+lieu dusty
+fait Arrivée au Nevada
+
+[Traverse le Désert de Sel et le Canyon des Coyotes jusqu'au relais radar.]
+fait La shérif Rosa a montré le chemin
+etape canyon_vu | Le Désert de Sel
+etape radar_vu | Le Canyon des Coyotes
+
+[Atteins le relais de communication, au bout de la station.]
+lieu radar
+fait Station radar trouvée
+
+[Fouille Silver Gulch, la ville fantôme.]
+lieu fantome
+fait Relais de communication rallumé
+
+[Cherche des indices dans la ville fantôme.]
+lieu fantome
+fait Ville fantôme trouvée
+
+[Descends dans les tunnels, sous la ville fantôme.]
+lieu mine
+fait Entrée des tunnels découverte
+
+[Entre dans le réseau souterrain de Crados.]
+lieu reseau
+fait Tunnels traversés
+
+[Trouve les trois cartes d'accès du réseau souterrain.]
+lieu reseau
+fait Réseau souterrain trouvé
+etape carte1_ok | Le bureau de la sécurité
+etape carte2_ok | Le poste de garde
+etape carte3_ok | La salle des archives
+
+[Passe la porte aux trois serrures, au bout du réseau.]
+lieu experiences
+fait Les trois cartes d'accès sont réunies
+
+[Entre dans la zone de détention et libère les prisonniers.]
+lieu detention
+fait Laboratoire des expériences traversé
+
+[Ouvre les trois blocs de cellules.]
+lieu detention
+fait Prisonniers retrouvés
+etape cage1_ok | La cellule des lapins
+etape cage2_ok | La cellule des coyotes
+etape cage3_ok | La cellule des oiseaux
+
+[Atteins le centre de commandement et arrête la production.]
+lieu commande
+fait Tous les prisonniers sont libres
+
+[Prends le vaisseau, à Dusty Creek, et fonce vers Mars.]
+lieu dusty
+fait Production de Crados arrêtée
+
+[Parle à la Doyenne Ziloune.]
+lieu lumeria2
+fait Retour à Luméria
+
+[Traverse les quartiers de Luméria et rallume les trois générateurs.]
+[Rallume le générateur du Grand Marché.]
+[Rallume le générateur des Observatoires.]
+titre Rallume les trois générateurs de Luméria.
+fait La Doyenne a expliqué le plan
+etape generateur1 | Le premier générateur | quartier1
+etape generateur2 | Le deuxième générateur | quartier2
+etape generateur3 | Le troisième générateur | quartier3
+
+[Entre dans la centrale de lumière et protège le dernier fragment.]
+lieu centrale
+fait Les trois générateurs sont rallumés
+
+[Aide Aurora à suivre la trace du fragment.]
+lieu lumeria2
+fait Combat de la centrale terminé
+
+[Prépare-toi, puis prends le vaisseau vers l'étoile morte.]
+lieu lumeria2
+fait Aurora a trouvé la trace du fragment
+
+[Traverse les débris de l'étoile morte jusqu'à la forteresse.]
+lieu rivage
+fait Arrivée sur l'étoile morte
+
+[Traverse la forteresse, secteur par secteur.]
+lieu hangars
+fait Forteresse de Crados trouvée
+
+[Traverse les laboratoires de Crados.]
+lieu labocrados
+fait Hangars traversés
+
+[Traverse les quartiers des soldats.]
+lieu casernes
+fait Laboratoires traversés
+
+[Coupe le système d'alarme, dans les salles de contrôle.]
+[Trouve le panneau de contrôle général et coupe les défenses.]
+lieu controle
+fait Quartiers des soldats traversés
+
+[Atteins les générateurs de l'Éteigneur.]
+lieu generateurs
+fait Défenses de la forteresse coupées
+
+[Entre dans le cœur de l'Éteigneur Stellaire.]
+lieu eteigneur
+fait Générateurs de l'Éteigneur arrêtés
+
+[Arrête Crados.]
+lieu eteigneur
+fait Cœur de l'Éteigneur atteint
+
+[L'univers est sauvé ! Termine tes quêtes, ou grimpe la Tour des Étoiles.]
+fait Crados est vaincu, l'univers est sauvé
