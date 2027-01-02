@@ -1,5 +1,10 @@
 # Journal des versions
 
+## 0.6.4
+- Carte > Voir le monde : les cinq mondes de l'aventure, les lieux découverts et leurs coffres ; les autres restent en « ??? »
+- Carte > Les chapitres : les quarante chapitres, celui où l'on en est, et des « ??? » pour la suite
+- Barnabé a son propre repère sur la carte : une charrette violette
+
 ## 0.6.3
 - Menu > Revoir : les grandes scènes déjà vécues se rejouent dans leur dernière version, sans rien changer à la partie
 - Une étoile « Nouveau » signale les scènes refaites depuis qu'on les a vues ; celles pas encore vécues restent cachées

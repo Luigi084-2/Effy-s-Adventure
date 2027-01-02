@@ -5,7 +5,7 @@
 page carte
 La carte ronde, en haut à droite, tourne avec toi : le haut, c'est toujours devant.
 Flèche verte : la suite du chemin. Bleu : un point de repos. Jaune : quelqu'un à qui parler. Rouge : une bestiole.
-Appuie sur {carte} pour voir tout le niveau.
+Appuie sur {carte} pour voir tout le niveau, et encore une fois pour voir le monde entier.
 [coffres] Un coffre !
 Approche-toi et appuie sur {ok}. Dedans, il y a des sous, des fioles, des armes ou des sphères.
 Les plus beaux sont souvent cachés au bout d'un petit chemin, ou en haut d'une échelle.
@@ -39,7 +39,7 @@ Ici, on améliore les armes de toute l'équipe : épées, pistolet, griffes, har
 Chaque niveau augmente l'attaque et la magie. Les niveaux +2 et +4 ajoutent un emplacement de sphère.
 L'amélioration reste sur l'arme. Mieux vaut améliorer celle que tu vas garder un moment.
 [boutique] La boutique
-Cherche le kiosque avec la grande enseigne SHOP. Sur la carte, c'est la petite échoppe verte ; la forge est en orange.
+Cherche le kiosque avec la grande enseigne SHOP. Sur la carte, c'est la petite échoppe verte ; la forge est en orange, et la charrette violette, c'est Barnabé !
 « Acheter » montre ce que l'objet change pour toi. « Vendre » reprend tes vieilles affaires à moitié prix.
 « Améliorer » rend plus fortes les armes de toute l'équipe.
 [equipe] Un nouvel ami !
