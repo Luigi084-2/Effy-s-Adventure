@@ -1,5 +1,13 @@
 # Journal des versions
 
+## 0.5.8
+- Trois maisons de la famille où l'on entre, à Valclair, chacune avec son panneau devant la porte
+- Chez Élodie : le salon et la cuisine, avant la chambre d'Effy, avec un cristal pour se reposer et sauvegarder
+- Chez Mamou Gina et Papou Gérald : la grande cuisine, la marmite qui remet toute l'équipe en forme, et l'établi, où le coffret de Papou retrouve sa place
+- Chez Mamie Jeannine : son fauteuil, ses vieilles photos, la fenêtre d'où l'on voit l'étoile, et un album pour relire la légende
+- Cinq scènes mieux jouées : le réveil d'Effy, l'épée prêtée par Luigi, l'histoire de Mamie Jeannine, la pluie de météorites du premier vol, la rencontre de Fox et celle de Maurice
+- Les parties en cours restent valables ; les scènes déjà vues ne se rejouent que dans une nouvelle partie
+
 ## 0.5.7
 - Dix-sept nouveaux lieux où l'on entre vraiment : avec ceux de la 0.5.6, tous les bâtiments et souterrains de l'histoire sont maintenant fermés
 - Souterrains : les mines oubliées et leurs cristaux, la Grotte des Mille Lanternes, les racines de l'arbre millénaire, la mine étayée du Nevada

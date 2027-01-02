@@ -9,8 +9,8 @@ biome chambre
 type interieur
 musique titre
 arrivee reveil
-apres valclair cadeau
-sortie -5.4,14.2;253
+apres maisonelodie cadeau
+sortie -3.3,2.3;90
 pnj belle belle -1.2,1.4 90 belle_dort Belle
 pnj deco_coussin objet:coussin -2.55,.55 0 rien Le coussin de Belle
 declencheur 2.5,-0.9 1.7 ordinateur si reveil !fin_histoire
@@ -30,6 +30,8 @@ coffres sante*2 sous*50
 pnj maman pnj:k -4.9,17.0 159 maman Élodie, la maman d'Effy
 pnj porte_elodie objet:panneau -8.15,16.8 159 porte_elodie Maison d'Élodie
 pnj papa pnj:n -13.1,11.9 137 papa_dehors Luigi, le papa d'Effy
+pnj porte_gina objet:panneau 4.25,18.4 198 porte_gina Maison de Mamou Gina et Papou Gérald
+pnj porte_jeannine objet:panneau -17.75,6.4 115 porte_jeannine Maison de Mamie Jeannine
 pnj porte_luigi objet:panneau -11.5,14.7 137 porte_luigi Maison de Luigi
 pnj gerald pnj:o 4.2,3.5 200 gerald Papou Gérald
 pnj gina pnj:m 2.3,5.2 190 gina Mamou Gina
@@ -43,6 +45,42 @@ pnj depart objet:panneau 12.5,12 230 depart_valclair Le vaisseau, posé derrièr
 pnj nefposee objet:../decor/vaisseau_1 16.5,15 230 depart_valclair Le vaisseau si retour_terre
 pnj lison pnj:b -7,-12 40 lison Lison
 pnj ronron bete:chat 8.4,7.6 230 ronron Ronron, le chat d'Odette
+
+zone maisonelodie
+nom Maison d'Élodie
+biome sejour
+type interieur
+musique titre
+arrivee arrivee_maisonelodie
+repos -4.05,-.7
+pnj canape objet:invisible -1.7,-2.0 0 canape_elodie Le canapé
+pnj photo objet:invisible .35,-3.2 0 photo_elodie Une photo
+pnj fruits objet:invisible 1.57,-2.9 0 fruits_elodie La corbeille de fruits
+declencheur 4.4,2.9 1.0 auto_sortie_elodie
+declencheur -4.4,2.3 1.0 auto_chambre
+
+zone maisongina
+nom Maison de Mamou Gina et Papou Gérald
+biome cuisine
+type interieur
+musique titre
+arrivee arrivee_maisongina
+pnj marmite objet:invisible -2.1,-2.9 0 marmite_gina Le fourneau de Mamou
+pnj etabli objet:invisible 3.4,-2.8 0 etabli_gerald L'établi de Papou
+pnj deco_coffret objet:coffret_papou 4.15,-3.45 340 rien Le coffret de Papou si coffret_ok
+declencheur 4.4,2.9 1.0 auto_sortie_gina
+
+zone maisonjeannine
+nom Maison de Mamie Jeannine
+biome salon
+type interieur
+musique souvenir
+arrivee arrivee_maisonjeannine
+pnj jeannine pnj:l -2.42,-.45 55 jeannine_assise Mamie Jeannine si jeannine_conte
+pnj album objet:invisible -4.2,2.5 0 album_jeannine Un vieil album
+pnj fenetre objet:invisible 0,-3.2 0 fenetre_jeannine La fenêtre
+pnj photos objet:invisible 1.9,-3.2 0 photos_jeannine Les photos de famille
+declencheur 4.4,2.9 1.0 auto_sortie_jeannine
 
 zone maisonluigi
 nom Maison de Luigi

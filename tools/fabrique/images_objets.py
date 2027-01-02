@@ -286,6 +286,20 @@ def toit_dore():
     modele('decor/pagode_1.glb', 1.7, (0, .6, .15)); rnd = random.Random(1)
     for i in range(14): boule(.5, mat(0xffffff, 1, 0, .25, .55), (rnd.uniform(-1.4, 1.4), rnd.uniform(-.3, .5), rnd.uniform(-1.05, -.55)), (rnd.uniform(1, 1.7), .6, rnd.uniform(.4, .7)))
     forme([(-1.6, -1.2), (-.9, -.5), (-.35, -.72), (.3, -.55), (.95, -.35), (1.6, -1.2)], .3, mat(0x6a7a8a, .9), (0, 1., 0))
+def nuit(n, r=7, y=3.2): # un ciel étoilé derrière la scène
+    rnd = random.Random(n); [boule(rnd.uniform(.012, .03), mat(0xffffff, .2, 0, 6), (rnd.uniform(-2., 2.), 2.4, rnd.uniform(-.2, 1.9))) for _ in range(60)]
+def legende1(): # une étoile se pose doucement près de la forêt
+    nuit(4); boite((14, 12, .3), mat(0x2a4a3a, .9), (0, .3, -1.35), b=.05).name = 'sol'
+    for x, y, h in ((-1.9, 1.6, 1.5), (-1.5, 2., 1.8), (-1.1, 1.8, 1.4), (1.3, 1.9, 1.7), (1.7, 1.6, 1.5), (2., 2., 1.8), (.4, 2.1, 1.3)): cyl(.07, .3, mat(0x4a3424), (x, y, -1.1)); [cyl(.42 - k * .1, h * .38, mat(0x1e4a3e, .9), (x, y, -.85 + k * h * .24), r2=.02) for k in range(3)]
+    for x, y in ((-1.5, -.9), (1.75, -.7)): boite((.8, .6, .55), mat(0xd8c8a8, .8), (x, y, -.93)); forme([(-.52, 0), (.52, 0), (0, .45)], .72, mat(0x8a3a30, .7), (x, y, -.66)); boite((.16, .02, .18), mat(0xffd070, .3, 0, 4), (x - .18, y - .31, -.93), b=0); boite((.16, .02, .18), mat(0xffd070, .3, 0, 4), (x + .18, y - .31, -.93), b=0)
+    groupe(lambda: forme(etoile(.5, 5, .5), .22, mat(0xfff0a0, .2, 0, 3.2), b=.08), (.15, .5, .95)); boule(.75, mat(0xfff0a0, 1, 0, .7, .10), (.15, .5, .95)); cyl(.55, 1.9, mat(0xfff0a0, 1, 0, .5, .10), (.15, .5, -.2), b=0, r2=.16)
+def legende2(): # l'herbe brûlée, l'épée et le bâton
+    boite((20, 24, .3), mat(0x6aa84a, .9), (0, 0, -1.35), b=.05).name = 'sol'; cyl(1.5, .04, mat(0x2a2420, .95), (0, 0, -1.19), b=0); tore(1.5, .06, mat(0x4a3a28, .95), (0, 0, -1.19)); tore(.95, .03, mat(0xff8a3a, .6, 0, 1.5), (0, 0, -1.17)); rnd = random.Random(9)
+    for i in range(70):
+        a, d = rnd.uniform(0, 6.28), rnd.uniform(1.6, 2.); cyl(.03, rnd.uniform(.2, .4), mat([0x7ac050, 0x5a9a40][i % 2], .8), (math.cos(a) * d, math.sin(a) * d * .9, -1.08), (rnd.uniform(-15, 15), rnd.uniform(-15, 15), 0), b=0, r2=.004)
+    modele('objets/effy1.glb', 2.5, (-.1, -.1, -.15), EPEE); modele('objets/aurora1.glb', 2.6, (.75, .25, -.05), (90, 12, 0))
+    for x, z in ((-.75, .55), (.25, .75), (-.5, -.3), (.95, -.5)): forme(etoile(.10, 4, .3), .03, mat(0xfff0a0, .2, 0, 4), (x, -.5, z), b=0)
+EPEE = (-90, 0, 0)
 K = lambda f, **k: (lambda: f(**k))
 I = {} # nom : (fond, fonction, rotation (x, z))
 def add(n, fond, f, rot=(0, 18)): I[n] = (fond, f, rot)
@@ -299,6 +313,7 @@ for i in range(9):
     for w, h, r in (('maurice', 2.1, (0, 0, 0)), ('timeo', 2.5, (0, 0, 0)), ('aurora', 2.7, (0, 0, 0)), ('effy', 2.7, (0, 0, 0))):
         if w != 'effy' or i < 5: add(w + str(i + 1), 0x6a88b0 if w != 'effy' else 0x4a5aa0, K(modele, chemin='objets/%s%d.glb' % (w, i + 1), h=h), ('arme', w))
 add('soupe', 0xe8c090, soupe, (22, 0)); add('recette', 0xe0b080, marmite, (18, 0)); add('mur', 0x5a7a4a, mur, (0, 12)); add('ecran', 0x3a4460, ecran, (0, 10)); add('bouclier', 0x1a2050, bouclier, (10, 0)); add('usine', 0xb89080, usine, (16, 0)); add('plan_olympe', 0xa87a60, plan_olympe, (-6, 8)); add('stele', 0x6a8a8a, stele, (0, 16)); add('levier_soleil', 0x7a8a9a, K(levier, n='s'), (0, 10)); add('levier_lune', 0x5a6a9a, K(levier, n='l'), (0, 10)); add('levier_etoile', 0x6a6aa0, K(levier, n='e'), (0, 10)); add('tasse', 0x8a98a8, tasse, (18, 0)); add('dossier_armee', 0x7a8896, K(dossier, t='PROJET\nARMÉE'), (-8, 14)); add('dossier_eteigneur', 0x7a8896, K(dossier, t='ÉTEIGNEUR\nSTELLAIRE\n96 %', tache=True), (-8, 12)); add('dossier_animaux', 0x7a8896, K(dossier, t='ANIMAUX\nCAPTURÉS\nLOT 12'), (-8, 14)); add('affiche', 0xa87868, affiche, (0, 6)); add('cahier', 0x6a5a7a, cahier, (-6, 22)); add('cables', 0x6a7484, cables, (0, 12)); add('porte3', 0x5a6674, porte3, (0, 12)); add('astre_mort', 0x1c1c38, astre_mort, (0, 0)); add('toit_dore', 0xc8d4e0, toit_dore, (4, 0))
+add('legende1', 0x1a2454, legende1, (0, 0)); add('legende2', 0x9ac4e8, legende2, (12, 0))
 def rendre(n):
     fond, f, rot = I[n]; bpy.ops.wm.read_factory_settings(use_empty=True); _m.clear(); _f.clear(); S = bpy.context.scene; S.render.engine = 'CYCLES'; S.cycles.samples = 14; S.cycles.use_denoising = True; S.cycles.max_bounces = 6; S.cycles.transparent_max_bounces = 16; S.render.resolution_x = S.render.resolution_y = TAILLE; S.view_settings.view_transform = 'Standard'
     def tout(): f()
@@ -308,7 +323,7 @@ def rendre(n):
         if M.determinant() < 0: A[3 - ax - mi] = Vector((-1, 0, 0)); M = Matrix((A[0], A[1], A[2])).transposed()
         g.matrix_world = Matrix.Rotation(math.radians(0 if rot[1] == 'maurice' else 38), 4, 'Y') @ Matrix.Rotation(math.radians(-22), 4, 'Z') @ (Matrix.Rotation(math.radians(90), 4, 'Y') if rot[1] == 'maurice' else Matrix.Identity(4)) @ M.to_4x4()
     else: groupe(tout, (0, 0, 0), (rot[0], 0, rot[1]))
-    bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get(); P = [o.matrix_world @ Vector(b) for o in bpy.data.objects if o.type in ('MESH', 'CURVE', 'FONT') and not o.hide_render for b in o.evaluated_get(dg).bound_box]; lo = Vector([min(p[i] for p in P) for i in range(3)]); hi = Vector([max(p[i] for p in P) for i in range(3)]); c = (lo + hi) / 2; r = max(hi.x - lo.x, (hi.z - lo.z) * 1.0) / 2
+    bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get(); P = [o.matrix_world @ Vector(b) for o in bpy.data.objects if o.type in ('MESH', 'CURVE', 'FONT') and not o.hide_render and not o.name.startswith('sol') for b in o.evaluated_get(dg).bound_box]; lo = Vector([min(p[i] for p in P) for i in range(3)]); hi = Vector([max(p[i] for p in P) for i in range(3)]); c = (lo + hi) / 2; r = max(hi.x - lo.x, (hi.z - lo.z) * 1.0) / 2
     bpy.ops.mesh.primitive_plane_add(size=60); o = act(); fin(o, mat(fond, .9), (0, c.y + 4 + r, 0), (90, 0, 0), lisse=False); bpy.ops.mesh.primitive_plane_add(size=60); fin(act(), mat(fond, .8), (0, 0, lo.z - .12 * r), lisse=False)
     ca = bpy.data.cameras.new('c'); co = bpy.data.objects.new('c', ca); S.collection.objects.link(co); S.camera = co; ca.angle = math.radians(26); D = r * 1.16 / math.tan(math.radians(13)) + (hi.y - lo.y) * .35; co.location = c + Vector((0, -D, D * .10)); co.rotation_euler = (c - co.location).to_track_quat('-Z', 'Y').to_euler()
     for loc, e, s, col in (((-3, -4, 5), 520, 3, (1, .95, .86)), ((4.5, -3, 2), 190, 4, (.75, .85, 1)), ((1, 3, 4), 330, 2, (1, .9, 1))):

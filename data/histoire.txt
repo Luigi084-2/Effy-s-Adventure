@@ -11,10 +11,26 @@
 > attendre 0.6
 > acte Acte I | Les mystères du village
 > chapitre 1 Un message pas comme les autres
-*: Un matin de printemps, dans la maison d'Élodie. Effy est tranquillement dans sa chambre, avec Belle.
-effy: Encore une minute, Belle. Je finis ma partie.
+> cache effy
+> apparait dort effy -3.6,-2.45 haut .80 cap 0 ko
+> va belle -1.9,-1.6
+> regarde dort 2.6
+*: Un matin de printemps, dans la maison d'Élodie. Effy dort encore. Belle, elle, est réveillée depuis longtemps.
+> anim belle attaque
 belle: Miaou.
-effy: Oui, tes croquettes aussi. Dans une minute.
+dort|Effy: Encore une minute, Belle…
+> anim belle attaque
+> tremble
+belle(joie): MIAOU.
+dort|Effy: Oui, tes croquettes aussi. Dans une minute.
+> noir
+> disparait dort
+> montre effy
+> attendre .4
+> clair
+> va belle effy:1.2:-40
+> anim effy victoire
+effy: Voilà, voilà, je suis debout !
 > son pc
 *: Bip. Bip-bip. BIIIP.
 effy: Tiens ? Un message ?
@@ -144,10 +160,159 @@ maman: Tu as encore de la confiture sur la joue. Viens là, que je te requinque.
 
 @porte_elodie
 *: « Maison d'Élodie. Effy, ta chambre n'est toujours pas rangée. »
-> choix Rester dehors | Entrer dans ma chambre
+> choix Rester dehors | Entrer
 > si choix=2
-> aller chambre
+> aller maisonelodie 3.3,2.6;250
 > fin
+
+@auto_sortie_elodie
+> efface vu:auto_sortie_elodie
+> aller valclair -5.4,14.2;253
+
+@auto_chambre
+> efface vu:auto_chambre
+> aller chambre 3.2,2.7;250
+
+@arrivee_maisonelodie
+> si !sejour_vu
+> drapeau sejour_vu
+> si !valclair_vu
+effy: Maman est déjà dehors. Il y a encore un bol sur la table.
+belle: Et pas de croquettes dedans. Je l'ai noté.
+> sinon
+belle: Ah, la maison. Le canapé n'a pas bougé. C'est un bon canapé.
+> fin
+> fin
+
+@canape_elodie
+> va belle effy:1:-60
+> attendre .7
+> pose belle assis
+*: Le canapé d'Élodie. Il y a un creux au milieu, exactement de la taille de Belle.
+belle: C'est MON creux.
+> pose belle debout
+
+@photo_elodie
+*: Sur la photo, Effy a trois ans. Elle tient une louche comme une épée. Belle est déjà dans ses jambes.
+effy: Je faisais quoi, avec cette louche ?
+belle: Tu sauvais la purée. Déjà.
+
+@fruits_elodie
+*: Des pommes bien rouges. Un petit mot dit : « Une par jour, ma puce. Même sur une autre planète. »
+> soin
+*: Toute l'équipe croque une pomme. C'est bon, et ça remet d'aplomb !
+
+@porte_gina
+*: « Chez Gina et Gérald. Essuyez vos pieds. Et restez manger. »
+> choix Rester dehors | Entrer
+> si choix=2
+> aller maisongina 3.3,2.6;250
+> fin
+
+@auto_sortie_gina
+> efface vu:auto_sortie_gina
+> aller valclair 4.2,13.0;198
+
+@arrivee_maisongina
+> si !gina_maison
+> drapeau gina_maison
+*: Ça sent le beurre, le thym, et un tout petit peu l'huile de moteur.
+effy: Mamou laisse toujours la marmite sur le feu. « Au cas où quelqu'un aurait faim. »
+> fin
+
+@marmite_gina
+> image recette
+> eclat marmite ffc080 30
+*: La marmite de Mamou Gina mijote doucement. Il y en a toujours pour tout le monde.
+> choix Manger une assiette | Ne pas y toucher
+> si choix=1
+> son soin
+> soin
+> anim tous victoire
+> eclat effy ffb0c8 30
+*: Toute l'équipe mange de bon appétit. Les voilà en pleine forme !
+> fin
+
+@etabli_gerald
+> si coffret_ok
+> image coffret
+*: Le coffret de Papou Gérald est posé bien en vue, à côté de sa vieille radio. Il l'a ciré.
+effy: Il y a encore écrit « Ne pas ouvrir ». Trois fois.
+> sinon
+*: L'établi de Papou Gérald. Des clés, un marteau, une vieille radio… et une place vide, avec une étiquette : « coffret ».
+> fin
+
+@porte_jeannine
+*: « Jeannine. Sonnez fort. Les histoires se racontent à l'intérieur. »
+> choix Rester dehors | Entrer
+> si choix=2
+> aller maisonjeannine 3.3,2.6;250
+> fin
+
+@auto_sortie_jeannine
+> efface vu:auto_sortie_jeannine jeannine_conte
+> aller valclair -12.2,6.0;115
+
+@arrivee_maisonjeannine
+> si jeannine_conte
+> scene legende
+> fin
+
+@legende
+> pose jeannine assis .46
+> tourne jeannine effy
+> attendre .5
+jeannine: Quand ma propre grand-mère était petite, une étoile est tombée près de la forêt.
+> image legende1
+> ciel .6
+> etoiles 8
+> regarde 0,-3.6 3.4 1.9
+*: Cette nuit-là, tout le village regardait le ciel.
+jeannine: Pas une étoile filante, non. Une étoile qui s'est posée. Doucement. Comme si elle avait un volant.
+effy: Un volant ?
+> image legende2
+> anim jeannine magie
+> eclat effy:1:0 ffd070 50
+jeannine: Le lendemain, plus rien. Sauf un grand rond d'herbe brûlée, et cette épée, plantée au milieu.
+> image non
+belle: J'aime beaucoup cette histoire. Elle manque un peu de croquettes, mais je l'aime beaucoup.
+> quete etoile Le mystère de la vieille étoile : découvrir ce qui est tombé près de la forêt
+> anim jeannine donne
+> donne plume 1
+jeannine: Prends cette plume. Quand un ami tombe, elle le relève. À mon âge, on tombe souvent.
+
+@jeannine_assise
+jeannine: Regarde autour de toi, ma petite. Ces murs ont plus de souvenirs que moi.
+
+@album_jeannine
+*: Un vieil album, avec une étoile dorée sur la couverture.
+> choix Le refermer | Lire la légende de l'étoile
+> si choix=2
+> image legende1
+> etoiles 6
+*: « Une nuit, une étoile s'est posée près de la forêt. Doucement. Comme si elle avait un volant. »
+> image legende2
+*: « Au matin, il ne restait qu'un grand rond d'herbe brûlée. Et une épée, plantée au milieu. »
+> image non
+> si inscription
+effy: C'était un vaisseau, Mamie. Et tu avais raison depuis le début.
+> sinon
+effy: Un volant… Quand même, c'est bizarre, pour une étoile.
+> fin
+> fin
+
+@fenetre_jeannine
+> regarde 0,-3.6 2.6 1.9
+> si fin_histoire
+*: De la fenêtre, on voit l'étoile de la légende. Elle brille de nouveau, juste au-dessus de la forêt.
+> sinon
+*: De la fenêtre, on voit la forêt. Et une étoile, toute seule, juste au-dessus.
+> fin
+
+@photos_jeannine
+> regarde 1.9,-3.6 2.6 1.9
+*: Toute la famille est là. Gina avec une cuillère. Gérald avec une pelle. Luigi, tout petit, avec une épée plus grande que lui.
+effy: Papa a la même tête que maintenant !
 
 @porte_luigi
 > si !luigi_vu
@@ -209,13 +374,27 @@ effy: Je ne pars pas sans l'épée ! Elle est là, accrochée au mur.
 > si !luigi_vu
 > drapeau luigi_vu
 > efface !papa
+> anim papa attaque
+> eclat papa:.8:20 ffd070 30
+> son epee
 papa(joie): Salut ma puce ! Ne marche pas sur les boulons, j'ai démonté la tondeuse. Elle marchait trop bien, c'était louche.
+> va effy papa:1.5
 effy: Papa, j'ai un grand service à te demander. L'épée de la famille, celle qui est accrochée chez toi… tu me la prêtes ?
+> apparait souvenir objet:effy1 effy:1.1:-35 haut 1.0 ech .6 bleu
+> eclat effy:1.1:-35 8ad8ff 30
 papa: L'épée que Mamie Jeannine m'a offerte quand j'étais jeune ? Et c'est pour quoi faire ?
+> anim effy victoire
 effy: C'est pour sauver l'univers.
+> disparait souvenir
+> anim papa coup
 papa: Hmm. Sauver l'univers. Et tu rentres à quelle heure ?
 effy: Dès qu'il est sauvé.
+> anim papa donne
 papa: Bon. C'est raisonnable. Entre, elle est au mur.
+> va papa porte_luigi:.9
+> va effy porte_luigi:1.7
+> attendre 1.2
+> son porte
 > aller maisonluigi
 > fin
 > si !epee
@@ -289,14 +468,11 @@ jeannine: L'étoile de la légende brille de nouveau, au-dessus de la forêt. Je
 > drapeau jeannine_vue
 jeannine: Approche, ma petite Effy, que je te voie mieux… Oh, mais c'est l'épée que j'ai donnée à ton papa !
 effy: Il me l'a prêtée. D'où elle vient, Mamie Jeannine ?
-jeannine: De loin. Assieds-toi, je vais te raconter une histoire. Une vraie.
-jeannine: Quand ma propre grand-mère était petite, une étoile est tombée près de la forêt. Pas une étoile filante, non. Une étoile qui s'est posée. Doucement. Comme si elle avait un volant.
-effy: Un volant ?
-jeannine: Le lendemain, plus rien. Sauf un grand rond d'herbe brûlée, et cette épée, plantée au milieu.
-belle: J'aime beaucoup cette histoire. Elle manque un peu de croquettes, mais je l'aime beaucoup.
-> quete etoile Le mystère de la vieille étoile : découvrir ce qui est tombé près de la forêt
-> donne plume 1
-jeannine: Prends cette plume. Quand un ami tombe, elle le relève. À mon âge, on tombe souvent.
+jeannine: De loin. Viens t'asseoir chez moi, je vais te raconter une histoire. Une vraie.
+> drapeau jeannine_conte
+> noir
+> attendre .5
+> aller maisonjeannine -.6,.95;215
 > sinon
 > si inscription !etoile_ok
 > drapeau etoile_ok
@@ -806,13 +982,27 @@ courantdair|Dame Courant-d'Air: Quelle danse ! Vous avez un pas de travers, mais
 > drapeau nef1_vu
 > acte Acte II | Bienvenue sur Mars
 > chapitre 8 Destination inconnue
+> va effy -.6,-1.2
+> va timeo .9,-1.1
+> va belle -1.7,-1.0
+> va vicky 1.9,-.6
+> regarde 0,-3.6 3.6 1.7
+> attendre 1
+> anim effy victoire
 effy(joie): On vole ! On VOLE ! Regardez, le village ! Il est tout petit !
 timeo: Je vois ma maison. Je vois ma mère. Elle regarde en l'air. Je crois qu'elle a compris.
 vicky: Le sol est très loin. J'aime bien quand le sol est près.
 belle: Il y a trois boutons : « En haut », « En bas » et « Mars ». Même un chien saurait piloter.
 vicky: Hé !
+> meteores 16
+> regarde 0,-3.6 3 1.75
+> attendre 1.2
 > tremble
 > son terre
+> alerte oui
+> eclat reacteur ff5a3a 60
+> anim tous coup
+> tremble
 *: BANG. Puis BANG, BANG. Quelque chose cogne contre la coque. Toutes les lumières passent au rouge.
 timeo(peur): Une pluie de météorites !
 effy: Restez calmes ! Il faut réparer. Le réacteur, la navigation et les boucliers !
@@ -946,6 +1136,7 @@ timeo(joie): Voilà ! Exactement comme je l'avais prévu !
 @nef_poste
 > si trajet_mars !dunes_vues
 > si rep_reacteur rep_navigation rep_bouclier
+> alerte non
 > musique mars
 > regarde 0,-3.6
 *: Le vaisseau sort du nuage de cailloux. Et derrière le hublot, toute ronde, toute rouge, apparaît la planète Mars.
@@ -1039,7 +1230,13 @@ timeo: Ils ont l'air inquiets, non ? Et la moitié des lampes sont éteintes.
 @maurice_accueil
 > si !maurice_vu
 > drapeau maurice_vu
+> place maurice effy:5:0
+> va maurice effy:1.3:0
+> attendre 1.2
+> anim maurice victoire
 maurice(joie): EFFY ! C'est toi ! Le nez ! Je reconnais le nez !
+> anim effy victoire
+> eclat maurice 5affa0 40
 effy(joie): Maurice ! Tu es encore plus vert en vrai !
 maurice: Merci ! Tu es encore plus… rose ! Oh, je suis si content ! Et vous devez être Belle. J'ai lu sur les chats. Vous êtes les chefs de la Terre, n'est-ce pas ?
 belle: Il est très bien renseigné, ce garçon. Vous avez prévu des croquettes ?
@@ -1047,7 +1244,10 @@ maurice: Elle a miaulé quelque chose. C'est un poème ?
 effy: Elle demande des croquettes. Maurice, ton cadeau marche ! Je parle avec les animaux !
 maurice: Je le savais ! Enfin, je l'espérais. La dernière personne à l'essayer s'était mise à comprendre les tables.
 maurice: Et pour tes amis, j'ai fabriqué ceci. Un traducteur d'oreille ! Il ne donne pas le pouvoir. Mais il écoute très bien.
+> va maurice timeo:1
+> attendre .8
 > anim maurice donne
+> eclat timeo 5affa0 40
 > son pc
 timeo(joie): Ça chatouille… Vicky ? Dis quelque chose !
 vicky: Ça fait des jours que je te dis que ton lacet est défait.
@@ -1730,13 +1930,29 @@ fox: Un pas de plus et vous tombez dans mon piège. Il est très bien, mon pièg
 > si !fox_la
 > drapeau fox_la
 > chapitre 19 Fox, le renard solitaire
+> place fox effy:5:10
+> ombre
+> attendre .8
+> va fox effy:1.9:10
+> attendre 1.1
+> anim fox attaque
+> son epee
+> anim tous coup
 fox: Plus un geste. Deux dagues, six pièges, et je suis de mauvaise humeur. Que veulent des humains dans MA forêt ?
 effy: On ne te veut pas de mal. On cherche ce qui fabrique les cristaux noirs.
+> regarde fox 2
 fox: Tu… parles renard ? Avec un accent affreux, mais tu parles renard.
 effy: Le panda nous a dit que tu te battais tout seul.
+> apparait clic robot/7a8a92/ffc84a/100 fox:1.7:120 rouge ech .8
+> tourne fox clic
 fox: C'était mon territoire. Trente-deux terriers, quatorze nids, et une source avec des écrevisses. Les cliquetants ont tout pris. J'en casse un, il en vient trois.
+> anim fox attaque
+> eclat clic ff6a4a 50
+> disparait clic
+> tourne fox effy
 fox: Je n'ai besoin de personne.
 effy: Moi non plus, je croyais. Et puis j'ai eu Belle. Et Timéo. Et tout le monde. On t'aide à récupérer ton territoire, et après, tu fais ce que tu veux.
+> va fox effy:1.3:8
 fox: … D'accord pour ça. Je récupère mon territoire, et je m'en vais. Et à une condition : on ne me donne pas d'ordres.
 effy(joie): Promis !
 fox: C'est un ordre, ça, « promis » ?
@@ -1744,6 +1960,9 @@ effy: Non.
 fox: Alors c'est entendu.
 belle: Super… Encore quelqu'un qui veut donner son avis. On était pourtant très bien avec Maurice et Timéo.
 fox: Je pourrais dire la même chose de toi, petite boule de poils.
+> va belle fox:1
+> anim belle attaque
+> tremble
 belle(peur): BOULE DE… ! Effy ! Il a dit « boule de poils » ! À MOI !
 > rejoint fox
 > quete territoire Le territoire de Fox : aider les animaux à revenir
