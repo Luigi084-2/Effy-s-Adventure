@@ -1,0 +1,85 @@
+# Ce que Belle pense de chaque créature (Menu > Bestiaire). identifiant texte
+scarapince Il pince. Il est petit. Il compense.
+zonzonne Elle fait le bruit d'un aspirateur. Je déteste l'aspirateur.
+gribouillon On dirait un dessin d'Effy, quand elle avait trois ans.
+ecureuilfou Il me devait déjà des excuses avant les cristaux.
+couleuvrille Une ficelle avec un avis sur tout.
+lapinfou Mignon de loin. Restez loin.
+broussard Il fonce d'abord. Il ne réfléchit pas ensuite.
+vasouille Ça fait blop. C'est tout ce que ça sait faire, mais ça le fait bien.
+lumioche Une veilleuse qui pique.
+dronette Ça vole, ça clignote, et ça ne se mange pas. Décevant.
+patrouillon Il fait des rondes. Moi aussi, mais avec élégance.
+fantomante Elle traverse les murs et se cogne aux meubles.
+chuchotis Il parle tout bas pour dire des bêtises.
+mutarat Un rat, mais en trop.
+moustikraz Même sur une autre planète, il a fallu qu'il y en ait.
+cobrouille Il siffle faux.
+rouillopode Il grince à chaque pas. On l'entend venir depuis mardi.
+vrillon Une plante qui bouge. Je préfère celles qu'on renverse.
+boulonnard Il perd une pièce à chaque virage.
+cristalope Il saute très haut pour aller nulle part.
+gardoscar Il garde quelque chose. Il a oublié quoi.
+givrelle Froide, distante, hautaine. Je respecte.
+braisard Parfait pour se réchauffer les pattes. Une seule fois.
+arachnobot Huit pattes, et aucune conversation.
+cristalin Il absorbe la lumière et la bonne humeur.
+ouvriere Elle ne prend jamais de pause. C'est suspect.
+mantefol Elle prie pour que je m'en aille. Raté.
+serpentin On ne l'avait pas invité.
+rizicol Il aime le riz, l'eau et mon oreille gauche.
+jadelle Très jolie. Elle le sait. Ça m'agace.
+luciolune Je ne cours pas après les lumières. J'inspecte.
+lanterneuse Elle éclaire tout, même ce qu'on ne voulait pas voir.
+encensoir Elle sent meilleur que le chien.
+brumelin On ne le voit pas venir. Il en est très fier.
+flocriquet Un criquet, mais froid. Personne n'avait demandé ça.
+pivoinette Une fleur avec des lames. J'aime bien l'idée.
+scorpitre Il se croit drôle. Sa queue, moins.
+crotalfred Il fait maracas avant d'attaquer. C'est courtois.
+criquetaille Il coupe tout, sauf court.
+coyotefou Un chien sans collier ni manières.
+vautourien Il attend qu'on tombe. Il va attendre.
+poussierat Il sort de terre pour se plaindre.
+antennard Il capte tout, et il ne comprend rien.
+croquemitraille Il tire d'abord, et il rate ensuite.
+ressassin Il raconte toujours la même histoire. En sifflant.
+agentcafard Il se croit discret. Je l'ai vu hier.
+soldaton Beaucoup de métal pour très peu d'idées.
+dronoir Comme la Dronette, en plus vexé.
+savantin Il sait tout, sauf se taire.
+mastoquard Une armoire avec des poings.
+neantule Je l'ai regardée. Elle m'a regardée. Il n'y avait personne.
+vipernoir Si sombre qu'on lui marche dessus. J'ai testé.
+oubliette J'avais quelque chose à dire sur elle.
+generateur Ça ronronne. Ce n'est pas une raison pour s'y coucher.
+ombre La mienne est plus belle.
+grandlapin Un lapin grand comme une armoire. Et on me dit que c'est moi, la difficile.
+sentinelle Quarante-deux mille jours toute seule. Je comprends l'accueil.
+courantdair Elle claque les portes mieux que moi.
+grandecho Il a toujours le dernier mot… mot… mot…
+rapace Gros oiseau, petit moral.
+geolier Il voulait mon carnet de vaccination. Il a eu mes griffes.
+pincefer Quarante caisses volées, et pas une seule de croquettes.
+contremaitre Il lui fallait une sieste. J'avais le diagnostic depuis le début.
+gardien Il dit bonjour, merci et pardon. Prenez-en de la graine.
+magmator Il est chaud, il est fâché, il est tombé.
+gardeprofond Il arrosait les plantes. On a tous eu un autre métier.
+vaguenoire Elle avait faim. Je connais ce sentiment.
+merelanterne Elle protège ses petits. Je n'ai rien à redire.
+bananard Il confond sa droite et sa gauche. Et la victoire.
+fabricateur Il fabriquait des ennuis à la chaîne.
+longsifflard Trop long. On aurait pu s'arrêter à la moitié.
+ancestral Mille ans debout. Il n'a jamais découvert le coussin.
+crocfantome Il voulait juste qu'on lui dise bonsoir.
+coyotaupe Il réclame le silence depuis cent ans. Mon héros.
+sujetzero Il s'appelle Gaston. Il aime les siestes. C'est un ami.
+commandant Trois pour cent de chances. Il n'avait pas compté le chat.
+elite Un Soldaton, avec une plus haute opinion de lui-même.
+g_meca Plus ils sont gros, plus on met de temps à en faire le tour.
+g_savant Il parle beaucoup. J'ai dormi pendant la moitié.
+g_vol Il vole la nuit. Moi, la nuit, je cours dans le couloir.
+g_energie Il brille, mais pas par la conversation.
+crados Grand, bruyant, et très seul. Il lui aurait fallu un chat.
+crados2 Le même, avec davantage de cristaux et moins de patience.
+crados3 Une fleur grande comme une ville. J'ai failli éternuer.

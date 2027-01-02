@@ -129,16 +129,16 @@ belle: Et on prend des provisions. J'insiste sur les provisions.
 
 @maman
 > si fin_histoire
-maman(joie): Ma gardienne des étoiles ! Tu as quand même oublié de ranger ta chambre.
+maman(joie): Ma chaussette, gardienne des étoiles ! Tu as quand même oublié de ranger ta chambre.
 > soin
 > sinon
 > si !maman_vue
 > drapeau maman_vue
-maman: Effy ? Tu pars en promenade ?
+maman: Ma chaussette ? Tu pars en promenade ?
 effy: Oui, maman. Assez loin, en fait. Il y a un gorille qui…
 maman: Un gorille. Bien sûr. Tu mets ton pull, tu restes près du chemin, et tu ne parles pas aux inconnus.
 belle: Et les extraterrestres, ça compte ?
-maman: Tiens, Belle est bavarde, aujourd'hui. Prends ça, ma puce. Et s'il t'arrive quoi que ce soit, tu rentres. D'accord ?
+maman: Tiens, Belle est bavarde, aujourd'hui. Prends ça, ma chaussette. Et s'il t'arrive quoi que ce soit, tu rentres. D'accord ?
 effy: D'accord. Je t'aime, maman.
 > donne sante 3
 > donne pouvoir 1
@@ -153,7 +153,7 @@ maman: Sur Mars ! Ma fille est allée sur Mars, et elle n'a même pas pris d'éc
 > image soupe
 *: Un câlin, un bol de soupe, et toute l'équipe est en pleine forme.
 > sinon
-maman: Tu as encore de la confiture sur la joue. Viens là, que je te requinque.
+maman: Tu as encore de la confiture sur la joue, ma chaussette. Viens là, que je te requinque.
 > soin
 *: Toute l'équipe est en pleine forme !
 > fin
@@ -161,7 +161,7 @@ maman: Tu as encore de la confiture sur la joue. Viens là, que je te requinque.
 > fin
 
 @porte_elodie
-*: « Maison d'Élodie. Effy, ta chambre n'est toujours pas rangée. »
+*: « Maison d'Élodie. Ma chaussette, ta chambre n'est toujours pas rangée. »
 > choix Rester dehors | Entrer
 > si choix=2
 > aller maisonelodie 3.3,2.6;250
@@ -200,7 +200,7 @@ effy: Je faisais quoi, avec cette louche ?
 belle: Tu sauvais la purée. Déjà.
 
 @fruits_elodie
-*: Des pommes bien rouges. Un petit mot dit : « Une par jour, ma puce. Même sur une autre planète. »
+*: Des pommes bien rouges. Un petit mot dit : « Une par jour, ma chaussette. Même sur une autre planète. »
 > soin
 *: Toute l'équipe croque une pomme. C'est bon, et ça remet d'aplomb !
 
@@ -287,7 +287,7 @@ jeannine: Prends cette plume. Quand un ami tombe, elle le relève. À mon âge, 
 > fin
 
 @jeannine_assise
-jeannine: Regarde autour de toi, ma petite. Ces murs ont plus de souvenirs que moi.
+jeannine: Regarde autour de toi, ma reinette. Ces murs ont plus de souvenirs que moi.
 
 @album_jeannine
 *: Un vieil album, avec une étoile dorée sur la couverture.
@@ -359,12 +359,12 @@ papa: Elle a connu quelques aventures avant de finir accrochée à ce mur. Prend
 > anim effy victoire
 *: Effy a reçu l'épée familiale !
 belle: J'espère qu'elle est plus efficace que son apparence. Parce que moi, je compte bien garder mes griffes propres !
-papa: Un dernier conseil. En forêt, dans les ruines, partout, regarde en l'air : les meilleures choses sont toujours en haut d'une échelle.
+papa: Un dernier conseil, Louloute. En forêt, dans les ruines, partout, regarde en l'air : les meilleures choses sont toujours en haut d'une échelle.
 > donne sous 40
 > donne pouvoir 1
 > objectif Va voir Mamie Jeannine, Mamou Gina et Papou Gérald, puis explore les environs.
 > sinon
-papa: Alors, elle te plaît, cette épée ?
+papa: Alors, Louloute, elle te plaît, cette épée ?
 > fin
 
 @auto_sortie_luigi
@@ -382,7 +382,7 @@ effy: Je ne pars pas sans l'épée ! Elle est là, accrochée au mur.
 > anim papa attaque
 > eclat papa:.8:20 ffd070 30
 > son epee
-papa(joie): Salut ma puce ! Ne marche pas sur les boulons, j'ai démonté la tondeuse. Elle marchait trop bien, c'était louche.
+papa(joie): Salut Louloute ! Ne marche pas sur les boulons, j'ai démonté la tondeuse. Elle marchait trop bien, c'était louche.
 > va effy papa:1.5
 effy: Papa, j'ai un grand service à te demander. L'épée de la famille, celle qui est accrochée chez toi… tu me la prêtes ?
 > apparait souvenir objet:effy1 effy:1.1:-35 haut 1.0 ech .6 bleu
@@ -395,7 +395,7 @@ effy: C'est pour sauver l'univers.
 papa: Hmm. Sauver l'univers. Et tu rentres à quelle heure ?
 effy: Dès qu'il est sauvé.
 > anim papa donne
-papa: Bon. C'est raisonnable. Entre, elle est au mur.
+papa: Bon. C'est raisonnable, Louloute. Entre, elle est au mur.
 > va papa porte_luigi:.9
 > va effy porte_luigi:1.7
 > attendre 1.2
@@ -407,7 +407,7 @@ papa: L'épée est toujours au mur. Entre, je te la donne.
 > aller maisonluigi
 > fin
 > si fin_histoire
-papa(joie): Ma fille a sauvé l'univers ! Moi, ce matin, j'ai réparé la tondeuse. Chacun son échelle.
+papa(joie): Ma Louloute a sauvé l'univers ! Moi, ce matin, j'ai réparé la tondeuse. Chacun son échelle.
 > soin
 > sinon
 > si retour_terre !papa_retour
@@ -428,9 +428,9 @@ gina(joie): Maurice a repris trois fois du gratin. Voilà un garçon bien élev�
 > sinon
 > si !gina_vue
 > drapeau gina_vue
-gina: Effy, mon trésor ! Tu pars à l'aventure ? Pas le ventre vide, j'espère.
+gina: Pucette ! Tu pars à l'aventure ? Pas le ventre vide, j'espère.
 effy: Mamou, j'ai déjà mangé deux tartines.
-gina: Deux ! Pauvre petite, tu ne tiens plus debout. Tiens, mets ça dans ton sac. Et partage avec le chat.
+gina: Deux ! Ma pauvre Pucette, tu ne tiens plus debout. Tiens, mets ça dans ton sac. Et partage avec le chat.
 belle: Cette femme est la seule personne raisonnable de ce village.
 > donne sante 2
 > image champignon
@@ -456,7 +456,7 @@ gina(joie): Trois beaux bleus ! Donne-moi cinq minutes. Et une cuillère en bois
 > donne vitalite
 > quete_finie champignons
 > sinon
-gina: Tu as bonne mine, mon trésor. Un peu maigre. Reviens dîner quand tu auras sauvé tout le monde.
+gina: Tu as bonne mine, Pucette. Un peu maigre. Reviens dîner quand tu auras sauvé tout le monde.
 > soin
 > image recette
 *: Rien que l'odeur du gratin vous remet sur pied !
@@ -466,15 +466,15 @@ gina: Tu as bonne mine, mon trésor. Un peu maigre. Reviens dîner quand tu aura
 
 @jeannine
 > si !epee
-jeannine: Bonjour, ma petite Effy ! Tu cherches ton papa ? Il est devant sa maison, à côté de celle de ta maman. Reviens me voir après, j'aurai une histoire pour toi.
+jeannine: Bonjour, ma reinette ! Tu cherches ton papa ? Il est devant sa maison, à côté de celle de ta maman. Reviens me voir après, j'aurai une histoire pour toi.
 > stop
 > fin
 > si fin_histoire
-jeannine: L'étoile de la légende brille de nouveau, au-dessus de la forêt. Je la vois de ma fenêtre. Merci, ma petite.
+jeannine: L'étoile de la légende brille de nouveau, au-dessus de la forêt. Je la vois de ma fenêtre. Merci, ma reinette.
 > sinon
 > si !jeannine_vue
 > drapeau jeannine_vue
-jeannine: Approche, ma petite Effy, que je te voie mieux… Oh, mais c'est l'épée que j'ai donnée à ton papa !
+jeannine: Approche, ma reinette, que je te voie mieux… Oh, mais c'est l'épée que j'ai donnée à ton papa !
 effy: Il me l'a prêtée. D'où elle vient, Mamie Jeannine ?
 jeannine: De loin. Viens t'asseoir chez moi, je vais te raconter une histoire. Une vraie.
 > drapeau jeannine_conte
@@ -490,7 +490,7 @@ jeannine(joie): Je le SAVAIS ! Soixante ans que tout le monde me dit : « Mais o
 > donne sous 300
 > quete_finie etoile
 > sinon
-jeannine: Garde ton Élan pour les grosses bêtes, ma petite. Rien ne sert de sortir le grand jeu pour une puce.
+jeannine: Garde ton Élan pour les grosses bêtes, ma reinette. Rien ne sert de sortir le grand jeu pour une puce.
 > fin
 > fin
 > fin
@@ -498,7 +498,7 @@ jeannine: Garde ton Élan pour les grosses bêtes, ma petite. Rien ne sert de so
 @gerald
 > si !gerald_vu
 > drapeau gerald_vu
-gerald: Ah, ma petite Effy ! Tu tombes bien. Toi qui as de bonnes oreilles : tu n'entends rien, la nuit, du côté de la forêt ?
+gerald: Ah, ma patate ! Tu tombes bien. Toi qui as de bonnes oreilles : tu n'entends rien, la nuit, du côté de la forêt ?
 effy: Quel genre de bruit, Papou ?
 gerald: Comme une grosse machine à laver qui aurait mal au ventre. Et les bêtes sont nerveuses. Un écureuil m'a volé mon béret, hier.
 gerald: Il y a un ancien chemin forestier, après le bois et les collines. Plus personne ne le prend. Si j'avais tes jambes, c'est là que j'irais voir.
@@ -513,7 +513,7 @@ gerald: Et si jamais tu tombes sur un petit coffret, là-bas… Il est à moi. J
 > retire coffret 1
 > drapeau coffret_ok
 > image coffret
-gerald(joie): Mon coffret ! Soixante ans ! Tu ne l'as pas ouvert, au moins ?
+gerald(joie): Mon coffret ! Soixante ans ! Tu ne l'as pas ouvert, au moins, ma patate ?
 effy: Non ! Qu'est-ce qu'il y a dedans ?
 > image non
 gerald: Des billes. Les plus belles du canton. Et l'une d'elles n'est pas vraiment une bille. Tiens, elle fait bzzz.
@@ -522,7 +522,7 @@ gerald: Des billes. Les plus belles du canton. Et l'une d'elles n'est pas vraime
 > quete_finie coffret
 > sinon
 > si fin_histoire
-gerald: Cette nuit, j'ai recompté les étoiles. Elles sont toutes là. Merci, ma petite.
+gerald: Cette nuit, j'ai recompté les étoiles. Elles sont toutes là. Merci, ma patate.
 > sinon
 gerald: Le Bois des Noisettes est au nord. Si les écureuils te bombardent, chante ! Ils détestent ça.
 > fin
@@ -853,6 +853,7 @@ belle(joie): Cette femme est une sainte.
 > soin
 > donne sante 3
 > quete vasouilles Lucette : chasser 8 Vasouilles
+lucette: Et si vous voulez essayer la pêche, j'ai une deuxième canne. Revenez me parler.
 > sinon
 > si tue:vasouille>=8 !vasouilles_ok
 > drapeau vasouilles_ok
@@ -863,6 +864,10 @@ lucette(joie): Écoute ! « Blop ». Il rechante ! Tiens, j'ai pêché cette bil
 > sinon
 lucette: Le secret de la pêche, c'est d'attendre. Le secret de l'attente, c'est d'avoir un sandwich.
 > soin
+> choix Pas maintenant | Pêcher avec Lucette
+> si choix=2
+> ecran peche
+> fin
 > fin
 > fin
 
@@ -1711,7 +1716,7 @@ maurice: Une dernière chose. Ma collection ! Des bibelots martiens. J'en ai lai
 > drapeau retour_vu
 > chapitre 16 Les retrouvailles au village
 > accourt gina jeannine maman papa gerald
-maman(joie): EFFY ! Elle est là ! Luigi, elle est LÀ !
+maman(joie): MA CHAUSSETTE ! Elle est là ! Luigi, elle est LÀ !
 *: Tout le village accourt. Élodie, Luigi, Jeannine, Gina, Gérald. Les gens regardent Maurice. Maurice regarde le puits.
 gina: Il est tout vert, ce petit. Il ne mange pas assez.
 maurice: Bonjour, madame. Je viens en paix. Et j'ai un petit creux.
@@ -3714,7 +3719,7 @@ belle: Elle me va très bien. Je dis ça comme ça.
 > fin
 > si etagere_vide
 > efface etagere_vide
-*: Une étagère toute neuve, et toute vide. Élodie a collé un petit mot : « Pour tes souvenirs d'aventure. »
+*: Une étagère toute neuve, et toute vide. Élodie a collé un petit mot : « Pour tes souvenirs d'aventure, ma chaussette. »
 effy: Il va falloir en rapporter, alors !
 > sinon
 > si etagere_lue
@@ -3762,3 +3767,124 @@ effy: Il va falloir en rapporter, alors !
 > son coffre
 *: Sur l'étagère, il y a quelque chose de nouveau.
 > fin
+
+# ---------- les maisons utiles des villes
+@porte_vesta
+*: « Laboratoire de Vesta. Ne touchez à rien. Surtout pas au bouton rouge. Il n'y a pas de bouton rouge. »
+> choix Rester dehors | Entrer
+> si choix=2
+> aller maisonvesta 3.3,2.6;250
+> fin
+
+@auto_sortie_vesta
+> efface vu:auto_sortie_vesta
+> si dest:lumeria2 !fin_histoire
+> aller lumeria2 14.6,-6.5;295
+> sinon
+> aller lumeria 14.6,-6.5;295
+> fin
+
+@arrivee_maisonvesta
+> si !vesta_maison
+> drapeau vesta_maison
+*: Des fioles qui chantent, des plantes qui clignotent, et une grosse machine ronde au milieu.
+effy: Il y a un mot sur la machine : « Posez un souvenir de la créature. Attendez le ding. »
+belle: J'ai des poils de tout le monde sur mon collier. On devrait s'en sortir.
+> fin
+
+@analyseur
+> eclat analyseur 7affe0 40
+> son pc
+> ecran analyse
+
+@bouton_rouge
+*: Un petit écriteau : « CECI N'EST PAS UN BOUTON ROUGE ». En dessous, un bouton rouge.
+> choix Ne pas y toucher | Appuyer
+> si choix=2
+> son pc
+> tremble
+> etoiles 6
+*: DING. Une voix enregistrée dit : « Félicitations. Vous êtes curieux. C'est le début de la science. »
+> si !bouton_ok
+> drapeau bouton_ok
+> donne pouvoir2 1
+> fin
+> sinon
+belle: Déception. Immense déception.
+> fin
+
+@porte_lan
+*: « Atelier de Lan. Nuages sur mesure. Thé offert aux voyageurs. »
+> choix Rester dehors | Entrer
+> si choix=2
+> aller maisonlan 3.3,2.6;250
+> fin
+
+@auto_sortie_lan
+> efface vu:auto_sortie_lan
+> aller longyun 13.0,-7.8;300
+
+@arrivee_maisonlan
+> si !lan_maison
+> drapeau lan_maison
+*: Des fils blancs pendent partout. Près du plafond, un petit nuage tourne en rond, comme s'il cherchait la sortie.
+belle: Il y a un nuage à l'intérieur. Je note que personne ne trouve ça étrange.
+> fin
+
+@theiere
+> eclat theiere fff0d0 30
+*: Trois théières fument doucement. Sur chacune, une petite étiquette peinte à la main.
+> choix Thé du tigre : plus de force | Thé de la tortue : plus de défense | Thé du vent : plus de vitesse | Rien, merci
+> si choix=1
+> the 1
+> fin
+> si choix=2
+> the 2
+> fin
+> si choix=3
+> the 3
+> fin
+> si choix=4
+belle: Moi non plus. Il n'y a pas de thé au thon.
+> sinon
+> son soin
+> anim tous victoire
+*: C'est chaud, et ça sent la montagne. L'effet durera pendant les trois prochains combats.
+> fin
+
+@metier_lan
+*: Un métier à tisser. Le tissu est si léger qu'il faut le tenir avec des cailloux.
+effy: C'est un nuage, ou une couverture ?
+belle: Si on peut dormir dessus, c'est une couverture.
+
+@porte_rosa
+*: « Bureau du shérif. Ouvert. Essuyez vos bottes. Ou vos pattes. »
+> choix Rester dehors | Entrer
+> si choix=2
+> aller maisonrosa 3.3,2.6;250
+> fin
+
+@auto_sortie_rosa
+> efface vu:auto_sortie_rosa
+> aller dusty 14.6,0;270
+
+@arrivee_maisonrosa
+> si !rosa_maison
+> drapeau rosa_maison
+*: Un bureau, une cellule vide, et un ventilateur qui fait surtout du bruit. Au mur, des affiches : « RECHERCHÉ ».
+effy: Il y a des primes !
+belle: Il n'y a pas MA photo. C'est vexant.
+> fin
+
+@tableau_avis
+> ecran avis
+
+@cellule_rosa
+*: La cellule est vide. Le lit est fait. Sur l'oreiller, un chocolat.
+belle: Je plaide coupable. De ce que vous voulez.
+
+@statue_chambre
+*: Une petite statue de Belle, en or. Elle se tient très droite, et elle regarde tout le monde de haut.
+belle: Enfin. Quelqu'un a fini le bestiaire, et quelqu'un a compris.
+effy: Tu pleures ?
+belle: C'est le pollen.

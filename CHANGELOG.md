@@ -1,5 +1,13 @@
 # Journal des versions
 
+## 0.6.1
+- Trois maisons où entrer dans les villes : le laboratoire de Vesta (elle analyse les créatures vaincues, et leur faiblesse s'affiche en combat), l'atelier de Lan (un thé qui aide pendant trois combats) et le bureau de la shérif Rosa (huit avis de recherche, avec des primes)
+- Bestiaire vivant : chaque créature tourne en 3D sur le coussin de Belle, qui donne son avis sur les 84. Récompenses à 25, 50 et 84 créatures
+- La pêche avec Lucette, au Marais des Chandelles : sept prises différentes, dont une légendaire
+- La famille appelle Effy par ses petits noms : Ma chaussette, Louloute, Ma reinette, Ma patate et Pucette
+- Corrigé : un ennemi ne peut plus apparaître là où on ne peut pas aller
+- Les parties en cours restent valables
+
 ## 0.6.0
 - La chambre d'Effy se remplit : une étagère aux souvenirs, où huit objets viennent se poser au fil de l'aventure, avec un mot d'Effy ou de Belle sur chacun
 - « Précédemment… » : en reprenant une partie, l'histoire est résumée en deux ou trois phrases, avec l'objectif en cours

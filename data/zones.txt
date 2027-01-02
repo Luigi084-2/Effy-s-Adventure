@@ -13,6 +13,8 @@ apres maisonelodie cadeau
 sortie -3.3,2.3;90
 pnj belle belle -1.2,1.4 90 belle_dort Belle
 pnj deco_coussin objet:coussin -2.55,.55 0 rien Le coussin de Belle
+pnj statue objet:invisible 4.3,1.3 270 statue_chambre La statue de Belle si bestiaire84
+pnj deco_statue objet:souv_statue 4.70,1.45 270 rien La statue de Belle si bestiaire84
 pnj etagere objet:invisible -4.25,.4 90 etagere L'étagère aux souvenirs
 pnj deco_s_noisette objet:souv_noisette -4.72,-0.35 90 rien La noisette du Grand Lapin si boss:bois
 pnj deco_s_ruban objet:souv_ruban -4.72,0.15 90 rien Le ruban de Dame Courant-d'Air si boss:chateau
@@ -90,6 +92,36 @@ pnj album objet:invisible -4.2,2.5 0 album_jeannine Un vieil album
 pnj fenetre objet:invisible 0,-3.2 0 fenetre_jeannine La fenêtre
 pnj photos objet:invisible 1.9,-3.2 0 photos_jeannine Les photos de famille
 declencheur 4.4,2.9 1.0 auto_sortie_jeannine
+
+zone maisonvesta
+nom Laboratoire de Vesta
+biome labovesta
+type interieur
+musique mars
+arrivee arrivee_maisonvesta
+pnj analyseur objet:invisible 0,-.9 0 analyseur L'analyseur
+pnj bouton objet:invisible -4.1,1.6 0 bouton_rouge Un bouton
+declencheur 4.4,2.9 1.0 auto_sortie_vesta
+
+zone maisonlan
+nom Atelier de Lan
+biome atelierlan
+type interieur
+musique chine
+arrivee arrivee_maisonlan
+pnj theiere objet:invisible .3,.3 0 theiere Les trois théières
+pnj metier objet:invisible -2.9,-2.1 0 metier_lan Le métier à tisser
+declencheur 4.4,2.9 1.0 auto_sortie_lan
+
+zone maisonrosa
+nom Bureau de la shérif Rosa
+biome bureaurosa
+type interieur
+musique nevada
+arrivee arrivee_maisonrosa
+pnj tableau objet:invisible .4,-3.1 0 tableau_avis Les avis de recherche
+pnj cellule objet:invisible -3.2,-1.0 0 cellule_rosa La cellule
+declencheur 4.4,2.9 1.0 auto_sortie_rosa
 
 zone maisonluigi
 nom Maison de Luigi
@@ -277,6 +309,7 @@ pnj ziloune alien:2 0,-5 0 ziloune Doyenne Ziloune
 pnj bloup alien:1 -10,2 90 boutique_lumeria Bloup, le marchand
 pnj vesta alien:4 11,-3 270 vesta Vesta, la scientifique
 pnj krik alien:3 9,8 240 krik Krik, le mécanicien
+pnj porte_vesta objet:panneau 20.0,-7.2 295 porte_vesta Laboratoire de Vesta
 pnj pim alien:0 -7,-11 30 pim Pim
 pnj nova alien:4 -13,-10 40 nova Nova
 pnj gorn alien:2 14,-12 300 gorn Gorn, chasseur retraité
@@ -445,6 +478,7 @@ pnj wen pnj:f 0,-6 0 wen Maître Wen
 pnj meilin pnj:e -10,3 90 boutique_longyun Mei-Lin, la marchande
 pnj bao pnj:i 7,8 210 bao Bao
 pnj lan pnj:e 11,-6 280 lan Lan, la tisserande
+pnj porte_lan objet:panneau 17.4,-8.2 300 porte_lan Atelier de Lan
 pnj huo pnj:f -9,-12 40 huo Vieux Huo
 
 zone bambous
@@ -627,6 +661,7 @@ apres sel dusty_vu
 arrivee arrivee_dusty
 coffres sante3 sous*3000
 pnj rosa pnj:h 0,-6 0 rosa Shérif Rosa
+pnj porte_rosa objet:panneau 18.7,1.9 270 porte_rosa Bureau du shérif
 pnj hank pnj:g -10,2 90 boutique_dusty Hank, du bazar
 pnj billy pnj:i 8,8 200 billy Billy
 pnj jo pnj:g 11,-6 280 jo Vieux Jo
@@ -803,6 +838,7 @@ pnj ziloune alien:2 0,-5 0 ziloune2 Doyenne Ziloune
 pnj bloup alien:1 -10,2 90 boutique_abri Bloup, le marchand
 pnj vesta alien:4 11,-3 270 vesta2 Vesta, la scientifique
 pnj krik alien:3 9,8 240 krik2 Krik, le mécanicien
+pnj porte_vesta objet:panneau 20.0,-7.2 295 porte_vesta Laboratoire de Vesta
 pnj pim alien:0 -7,-11 30 pim2 Pim
 pnj statue objet:statue_belle -4,10 160 statue Une statue toute neuve si trois_generateurs
 
