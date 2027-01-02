@@ -286,6 +286,7 @@ boss contremaitre boss_contremaitre
 zone cristal
 nom Les mines oubliées
 biome cristal
+interieur cristaux
 musique grotte
 niveau 15
 graine 107
@@ -350,6 +351,7 @@ boss magmator boss_magmator
 zone labo
 nom Le laboratoire interdit
 biome labo
+interieur labo
 musique grotte
 niveau 20
 graine 533
@@ -451,6 +453,7 @@ declencheur p:0.75 5 territoire_terriers
 zone lanternes
 nom Grotte des Mille Lanternes
 biome lanternes
+interieur lanternes
 musique grotte
 niveau 26
 graine 377
@@ -482,6 +485,7 @@ boss bananard boss_bananard
 zone racines
 nom Sous l'arbre millénaire
 biome racines
+interieur racines
 musique grotte
 niveau 28
 graine 555
@@ -546,6 +550,7 @@ boss longsifflard boss_longsifflard
 zone temple
 nom Temple des Étoiles
 biome temple
+interieur temple
 niveau 33
 graine 188
 longueur 13
@@ -646,6 +651,7 @@ boss crocfantome boss_crocfantome
 zone mine
 nom Sous le sable
 biome mine
+interieur mine
 musique grotte
 niveau 40
 graine 225
@@ -662,6 +668,7 @@ boss coyotaupe boss_coyotaupe
 zone reseau
 nom Le réseau souterrain
 biome base
+interieur base
 musique grotte
 niveau 41
 graine 236
@@ -680,6 +687,7 @@ pnj carte3 objet:terminal b:4 180 carte3 Salle des archives
 zone experiences
 nom Le laboratoire des expériences
 biome labo
+interieur labo
 musique grotte
 niveau 43
 graine 443
@@ -698,6 +706,7 @@ boss sujetzero boss_sujetzero
 zone detention
 nom La zone de détention
 biome hangar
+interieur prison
 musique nevada
 niveau 44
 graine 566
@@ -716,6 +725,7 @@ pnj cage3 objet:cage p:0.74 0 cage3 Cellule des oiseaux si !cage3_ok
 zone commande
 nom Le centre de commandement
 biome base
+interieur base
 musique grotte
 niveau 45
 graine 577
@@ -800,6 +810,7 @@ pnj gen3 objet:generateur p:0.90 0 generateur3 Générateur des Observatoires
 zone centrale
 nom La centrale de lumière
 biome labo
+interieur energie
 niveau 50
 graine 622
 longueur 13
@@ -830,6 +841,7 @@ declencheur p:0.5 5 etoile_morte
 zone hangars
 nom Forteresse : les hangars
 biome hangar
+interieur hangar
 niveau 52
 graine 633
 longueur 13
@@ -846,6 +858,7 @@ boss g_meca boss_g_meca
 zone labocrados
 nom Forteresse : les laboratoires
 biome labo
+interieur sombre
 musique grotte
 niveau 53
 graine 644
@@ -863,6 +876,7 @@ boss g_savant boss_g_savant
 zone casernes
 nom Forteresse : les quartiers des soldats
 biome hangar
+interieur caserne
 niveau 54
 graine 655
 longueur 13
@@ -879,6 +893,7 @@ boss g_vol boss_g_vol
 zone controle
 nom Forteresse : les salles de contrôle
 biome station
+interieur espace
 niveau 55
 graine 666
 longueur 13
@@ -895,6 +910,7 @@ pnj panneau1 objet:terminal p:0.85 180 panneau_controle Panneau de contrôle gé
 zone generateurs
 nom Forteresse : les générateurs
 biome labo
+interieur energie
 niveau 56
 graine 677
 longueur 13
@@ -911,6 +927,7 @@ boss g_energie boss_g_energie
 zone eteigneur
 nom Le cœur de l'Éteigneur
 biome station
+interieur espace
 niveau 57
 graine 247
 longueur 12

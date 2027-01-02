@@ -1,5 +1,14 @@
 # Journal des versions
 
+## 0.5.7
+- Dix-sept nouveaux lieux où l'on entre vraiment : avec ceux de la 0.5.6, tous les bâtiments et souterrains de l'histoire sont maintenant fermés
+- Souterrains : les mines oubliées et leurs cristaux, la Grotte des Mille Lanternes, les racines de l'arbre millénaire, la mine étayée du Nevada
+- Le Temple des Étoiles : colonnes rouges, lanternes, gongs et rouleaux peints
+- Laboratoires : cuves, paillasses et étagères de fioles ; le réseau souterrain et le centre de commandement, avec le portrait de Crados partout
+- La zone de détention a de vraies cellules, et on y est parfois observé
+- La forteresse : hangars, laboratoires, quartiers des soldats, salles de contrôle ouvertes sur l'espace, générateurs, et la salle finale
+- Une porte verrouillée par l'histoire, ou par un gardien, reste fermée
+
 ## 0.5.6
 - Cinq lieux où l'on entre vraiment : l'installation oubliée, le Château des Courants d'Air, la Grotte aux Échos, les Serres Suspendues et l'Usine à Boulons
 - De vrais murs, un plafond ou une voûte, des lampes, et des portes qui s'ouvrent devant Effy

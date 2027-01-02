@@ -11,7 +11,7 @@ struct Sky { vec3 sunDir, sunCol, ambUp, ambDn, fog, top, hor, mount; float fogD
 struct Inst { int model; vec3 p; float yaw, s, tilt; u32 tint; bool deco; };
 struct Prop { int mesh = -1, low = -1; vec3 lo, hi; float rad = 0; MeshData cpu; bool ok = false; }; // modèle de décor chargé
 struct Chunk { int mesh; vec3 lo, hi; bool deco; bool mur = false; }; // mur : ne se voit que de face, pour ne jamais cacher l'équipe
-struct Porte { vec3 p; float yaw, g, h, larg; std::string style; bool cloison; float ht; float ouv = 0; }; // porte coulissante : demi-largeur, hauteur, demi-largeur du mur percé, ouverture
+struct Porte { vec3 p; float yaw, g, h, larg; std::string style; bool cloison; float ht; int sens = 0; float ouv = 0; }; // porte : demi-largeur, hauteur, demi-largeur du mur percé, « bois » ou « metal » ; sens 1 : retour, 2 : suite du chemin
 struct ZoneFile { // contenu d'un fichier .zone
     int sky = 0; u32 water = 0; float waterY = -1.15f, waterGlow = 0; std::vector<Capsule> path; std::vector<vec2> mainNodes, branchEnds, freeSpots; std::vector<Collider> col; std::vector<Plate> plates; std::vector<Ladder> ladders; std::vector<Light> lights; std::vector<vec3> spinners; std::vector<std::string> names; std::vector<Inst> insts; MeshData st;
     vec2 entryPos, exitPos, shipPos; float entryYaw = 0, exitYaw = 0; bool hasShip = false, interior = false; int gx = 0, gz = 0; float ox = 0, oz = 0, cs = 1; std::vector<float> hg; std::vector<u32> gc; std::vector<u8> gm; // hauteurs, couleurs, matières

@@ -102,7 +102,7 @@ L'outil trace les chemins, les escaliers, les échelles et les ponts, puis véri
 
 - `graine` : un nombre au hasard ; le changer donne un autre tracé.
 - `biome` : campagne, foret, collines, marais, chateau, grotte, clairiere, mars, marsville, serre, glace, cristal, ruines, volcan, ruche, chineville, bambou, riziere, fleuve, lanternes, montagne, neige, muraille, racines, relique, labo, marsnuit, hangar, station, jardin, temple, nevadaville, sel, fantome, canyon, mine, nuit, base, memoire, vide, tour.
-- `interieur style` : ferme le lieu, avec murs, plafond, portes et mobilier, sans refaire son terrain. Styles : relique, chateau, grotte, serre, usine (voir `src/interieur.cpp`).
+- `interieur style` : ferme le lieu, avec murs, plafond, portes et mobilier, sans refaire son terrain. Styles : relique, chateau, serre, usine, labo, temple, base, prison, energie, hangar, caserne, sombre, espace ; souterrains : grotte, cristaux, mine, lanternes, racines (voir `src/interieur.cpp`).
 - `pnj id modele endroit angle scene Nom affiché si condition`
 - Modèles des personnages : `pnj:a` à `pnj:o`, `alien:1`, un héros, `bete:chat` (panda, coyote, blaireau, écureuil sans accent), ou un décor à examiner comme `objet:levier`.
 - `declencheur endroit rayon scene si condition`
