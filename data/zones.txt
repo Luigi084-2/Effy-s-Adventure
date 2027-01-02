@@ -55,6 +55,7 @@ pnj aurora aurora 0.6,11.8 170 aurora Aurora si retour_terre
 pnj depart objet:panneau 12.5,12 230 depart_valclair Le vaisseau, posé derrière le village si pret_chine
 pnj nefposee objet:../decor/vaisseau_1 16.5,15 230 depart_valclair Le vaisseau si retour_terre
 pnj lison pnj:b -7,-12 40 lison Lison
+pnj maman_timeo pnj:r 13.2,9.0 235 rien La maman de Timéo si trajet_mars !nef1_vu
 pnj ronron bete:chat 8.4,7.6 230 ronron Ronron, le chat d'Odette
 
 zone maisonelodie
@@ -287,6 +288,10 @@ pnj reacteur objet:generateur 2.9,1.9 0 nef_reacteur Réacteur
 pnj navigation objet:terminal -2.6,-1.2 40 nef_navigation Navigation
 pnj bouclier objet:terminal 3.1,-1.2 -40 nef_bouclier Boucliers
 pnj poste objet:levier 0,-2.5 0 nef_poste Poste de pilotage
+pnj deco_hmars objet:hublot_mars^1.95 1.05,-3.945 0 rien Mars si trajet_mars !trajet_terre
+pnj deco_hterre objet:hublot_terre^1.95 1.05,-3.945 0 rien La Terre si trajet_terre !trajet_mars2
+pnj deco_hmars2 objet:hublot_mars^1.95 1.05,-3.945 0 rien Mars si trajet_mars2 !trajet_forteresse
+pnj deco_hsombre objet:hublot_sombre^1.95 1.05,-3.945 0 rien Une étoile si trajet_forteresse
 
 # ============================== ACTE II : BIENVENUE SUR MARS ==============================
 region mars

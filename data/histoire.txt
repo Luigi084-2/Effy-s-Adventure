@@ -113,7 +113,47 @@ effy: Pas tout de suite ! L'ordinateur fait un bruit bizarre.
 @bloque:valclair
 belle: Tu comptes sauver l'univers les mains vides ? Va d'abord demander l'épée à ton papa. Il est devant sa maison, juste à côté de celle de ta maman.
 
+@survol_village
+> cache effy belle timeo vicky maurice fox aurora
+> apparait camp objet:campagne 0,0 haut -1.4 cap 0 ech 24
+> apparait vol objet:@vaisseau_1 20,26 haut 9 cap 215
+> filme 11,11 12 -3,-6 1.7 coupe
+> son vaisseau
+> attendre .4
+> vole vol -4,-16 3.4 30
+> travelling -2,-6 21 -3,-2 1.7 2.8
+> attendre 3
+> disparait vol
+> apparait nu1 objet:nuage -34,20 haut 52 ech 9 cap 20
+> apparait nu2 objet:nuage 38,-6 haut 60 ech 11 cap 160
+> apparait nu3 objet:nuage -22,-46 haut 46 ech 10 cap 80
+> apparait nu4 objet:nuage 44,48 haut 66 ech 8 cap 200
+> filme 0,2 1 0,24 20 coupe
+> travelling 0,2 1 0,50 96 8
+> attendre 1.2
+effy(joie): On vole ! On VOLE ! Regardez, le village !
+> attendre 1.6
+effy(joie): Il est tout petit !
+> attendre .8
+> disparait nu1 nu2 nu3 nu4
+> filme maman_timeo 1.35 10.6,6.4 1.5 coupe
+> leve maman_timeo 32
+> attendre .9
+timeo: Je vois ma maison. Je vois ma mère.
+> apparait vol2 objet:@vaisseau_1 -26,-24 haut 20 ech .8 cap 200
+> vole vol2 -52,-38 9 34
+> filme 8.6,5.4 2.3 16.5,11.6 1 coupe
+> attendre .6
+> anim maman_timeo victoire
+timeo: Elle regarde en l'air. Je crois qu'elle a compris.
+> noir
+> attendre .8
+> aller nef
+
 @arrivee_valclair
+> si trajet_mars !nef1_vu
+> scene survol_village
+> fin
 > si retour_terre !retour_vu
 > scene retour_valclair
 > sinon
@@ -1093,7 +1133,7 @@ grandecho|Le Grand Écho: Promis ?… Promis. Tenez.
 effy(joie): Le voilà ! Un vrai vaisseau spatial !
 > filme p:1.0 1.8 p:1.0+5.5+7 3.6 coupe
 > attendre 1.4
-> filme p:1.0+1.3+1.4 2.3 p:1.0+4.2+5 3.9
+> filme p:1.0+1.3+1.4 1.4 p:1.0+3.6+4.4 3.1
 timeo: Il a des herbes sur le toit. Et un nid. Et… c'est normal, le trou ?
 > filme non
 > son pc
@@ -1163,7 +1203,7 @@ belle: … Alors décollez. Qu'est-ce que vous attendez ?
 > tremble
 > noir
 > attendre 1.0
-> aller nef
+> aller valclair
 > sinon
 > si partir
 > efface partir
@@ -1241,8 +1281,7 @@ timeo: Et de deux ! Il reste la Grotte aux Échos, et ce truc qui bat comme un c
 > regarde 0,-3.6 3.6 1.7
 > attendre 1
 > anim effy victoire
-effy(joie): On vole ! On VOLE ! Regardez, le village ! Il est tout petit !
-timeo: Je vois ma maison. Je vois ma mère. Elle regarde en l'air. Je crois qu'elle a compris.
+effy(joie): Et maintenant, l'espace !
 vicky: Le sol est très loin. J'aime bien quand le sol est près.
 belle: Il y a trois boutons : « En haut », « En bas » et « Mars ». Même un chien saurait piloter.
 vicky: Hé !
@@ -1391,10 +1430,46 @@ timeo(joie): Voilà ! Exactement comme je l'avais prévu !
 > alerte non
 > musique mars
 > regarde 0,-3.6
-*: Le vaisseau sort du nuage de cailloux. Et derrière le hublot, toute ronde, toute rouge, apparaît la planète Mars.
+> noir
+> apparait esp objet:ciel_espace 200,0 haut 50 ech 190
+> apparait pla objet:planete_mars 200,-95 haut 50 ech 9 cap 20 tourne .03
+> apparait vais objet:@vaisseau_1 200,6 haut 48 ech 1 cap 180
+> apparait r0 objet:asteroide_1 191,-22 haut 56 ech 1.6 tourne 1.1
+> apparait r1 objet:asteroide_2 208,-30 haut 46 ech 2.4 tourne -0.8
+> apparait r2 objet:asteroide_1 195,-40 haut 45 ech 1.9 tourne 0.9
+> apparait r3 objet:asteroide_2 212,-48 haut 57 ech 2.8 tourne 0.6
+> apparait r4 objet:asteroide_1 186,-55 haut 50 ech 2.2 tourne -1.2
+> apparait r5 objet:asteroide_2 204,-60 haut 59 ech 1.5 tourne 1.4
+> apparait r6 objet:asteroide_1 197,-14 haut 58 ech 1.1 tourne -1.6
+> apparait r7 objet:asteroide_2 216,-20 haut 51 ech 1.3 tourne 1.0
+> lueur mot 200,8 48.4 7ad8ff 2.6 doux
+> filme 200,-30 50 209,24 53 coupe
+> clair
+> vole r0 186.5,40 3.2 58
+> vole r1 212.0,32 3.6 44
+> vole r2 192.5,22 4 42
+> vole r3 218.0,14 4.4 60
+> vole r4 179.0,7 4.8 50
+> vole r5 206.0,2 4.6 64
+> vole r6 195.5,48 2.8 61
+> vole r7 224.0,42 3 50
+> travelling 200,-40 50 200,26 54 5
+> attendre 1.6
+*: Le vaisseau sort du nuage de cailloux.
+> lueur non
+> disparait r0 r1 r2 r3 r4 r5 r6 r7
+> son elan
+> grandit pla 30 6
+> travelling 200,-95 50 200,20 52 5
+> attendre 2.2
+*: Et là, toute ronde, toute rouge, apparaît la planète Mars.
+> attendre 1.4
 effy: Elle est tellement belle…
 vicky: C'est une balle ?
 > son vaisseau
+> vole vais 206,-64 3.4 52
+> grandit vais .12 3.4
+> attendre 2.6
 > noir
 > attendre 0.6
 > aller dunes

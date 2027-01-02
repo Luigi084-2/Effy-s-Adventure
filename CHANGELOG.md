@@ -1,5 +1,14 @@
 # Journal des versions
 
+## 0.7.0
+- Carte : les coffres déjà ouverts restent affichés, en gris avec une coche
+- La flèche jaune marche aussi dans les lieux qui finissent un chemin : elle mène au gardien, puis au vaisseau
+- Le trou du vaisseau ressemble à de la tôle déchirée, avec ses câbles qui pendent
+- Nouvelle scène du départ : le village vu du ciel, qui rapetisse, et la maman de Timéo qui regarde en l'air
+- Nouvelle scène de l'arrivée sur Mars, vue de l'espace
+- Le hublot montre la bonne planète selon le voyage
+- Ces scènes sont aussi dans Menu > Revoir
+
 ## 0.6.9
 - Fabrication plus légère : plus aucun fichier temporaire gardé dans le stockage du compte GitHub
 - Aucun changement dans l'aventure

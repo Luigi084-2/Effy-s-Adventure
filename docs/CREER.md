@@ -70,6 +70,9 @@ wen|Voix lointaine: Le nom affiché peut être changé après la barre.
 | `porte ferme`, `porte ouvre` | Tient les portes fermées pendant la scène |
 | `ouvre n`, `claque n force` | Tient ouverte, puis claque la porte n du lieu (`-1` : la sortie) |
 | `onde lieu hauteur couleur taille n` | Des ronds qui s'élargissent, comme un son |
+| `travelling lieuVisé h lieuCaméra h durée` | Après `filme` : la caméra glisse jusqu'à ce cadrage en tant de secondes |
+| `grandit id taille durée` | Un objet de la scène grandit ou rapetisse peu à peu |
+| `leve id degrés` | Un personnage lève la tête (0 pour la baisser) |
 | `vague lieu couleur rayon durée [hauteur]` | Une grande onde de lumière qui court au ras du sol |
 | `essaim lieu objet n rayon durée` | Des objets qui volent de partout pour s'assembler en un point (`disparait essaim` pour finir) |
 | `vole id lieu durée hauteur` | Déplace un figurant en ligne droite, sans marcher |

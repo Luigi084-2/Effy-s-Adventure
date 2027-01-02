@@ -184,7 +184,7 @@ scene boss_echo
 
 [clairiere] Un vaisseau dans la clairière
 quand clairiere_vue
-version 606
+version 700
 zone clairiere
 place p:0.02
 equipe effy belle timeo vicky
@@ -209,13 +209,30 @@ equipe effy belle timeo vicky
 drapeaux epee timeo_la vicky_la clairiere_vue boss:clairiere
 scene vaisseau
 
+[survol] Le village vu du ciel
+quand nef1_vu
+version 700
+zone valclair
+place 0,-6
+equipe effy belle timeo vicky
+drapeaux epee timeo_la vicky_la valclair_vu inscription decollage trajet_mars dest:clairiere
+scene survol_village
+
 [meteorites] Premier vol, première pluie de météorites
 quand nef1_vu
-version 508
+version 700
 zone nef
 equipe effy belle timeo vicky
 drapeaux epee timeo_la vicky_la decollage trajet_mars dest:clairiere
 scene arrivee_nef
+
+[planete] Toute ronde, toute rouge
+quand dunes_vues
+version 700
+zone nef
+equipe effy belle timeo vicky
+drapeaux epee timeo_la vicky_la decollage trajet_mars nef1_vu rep_reacteur rep_navigation rep_bouclier dest:clairiere
+scene nef_poste
 
 [dunes] Une ville sous des bulles
 quand dunes_vues
