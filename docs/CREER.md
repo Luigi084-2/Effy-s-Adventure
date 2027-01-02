@@ -128,7 +128,7 @@ L'outil trace les chemins, les escaliers, les échelles et les ponts, puis véri
 - `pnj id modele endroit angle scene Nom affiché si condition`
 - Modèles des personnages : `pnj:a` à `pnj:o`, `alien:1`, un héros, `bete:chat` (panda, coyote, blaireau, écureuil sans accent), ou un décor à examiner comme `objet:levier`.
 - `declencheur endroit rayon scene si condition`
-- `traces 0.02 0.14 [objet]` : traces de pattes en métal le long du chemin, ou une autre empreinte
+- `traces 0.02 0.14 [objet]` : traces de pattes en métal le long du chemin, ou une autre empreinte ; `rail` pose une voie ferrée continue sur le côté
 - Un objet posé comme un personnage peut être en hauteur : `objet:nid^2.6`. Les modèles de `modeles/decor` s'écrivent `objet:@dome_1`
 - `--automate --chemin` vérifie que la flèche de la carte mène partout à la sortie
 - `maison x,z style` : place une maison à un endroit précis (style 1 à 4). `sortie x,z;angle` : où l'on arrive dans la zone suivante.

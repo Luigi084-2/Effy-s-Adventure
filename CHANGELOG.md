@@ -1,5 +1,10 @@
 # Journal des versions
 
+## 0.6.8
+- Le désert et le retour dans l'espace : les dix-huit derniers passages qui étaient seulement racontés se voient maintenant à l'écran
+- De nouveaux décors dans dix lieux, dont certains changent pour de bon selon ce qu'on y fait
+- Cinq scènes refaites et huit de plus dans Menu > Revoir
+
 ## 0.6.7
 - Le retour sur Terre et la Chine : onze passages qui étaient seulement racontés se voient maintenant à l'écran
 - Nouveaux décors dans les Lanternes, sous les racines et au Temple des Étoiles

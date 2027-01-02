@@ -757,6 +757,7 @@ avant canyon
 apres fantome relais_actif
 musique nevada
 arrivee arrivee_radar
+pnj deco_antenne objet:antenne p:0.97:4.6 131 rien L'antenne
 pnj relais objet:terminal fin 180 relais Le relais de communication
 declencheur p:0.92 5 relais si !relais_actif
 
@@ -774,6 +775,10 @@ avant radar
 apres mine
 musique nevada
 arrivee arrivee_fantome
+pnj deco_piano objet:piano p:0.03:2.9 312 rien Un piano
+pnj deco_table objet:table_tasse p:0.04:-2.9 132 rien Une table
+pnj deco_bar objet:bar_saloon p:0.975:3.8 15 rien Le bar
+pnj deco_trappe objet:trappe_fermee p:0.975:5.2 15 rien Une trappe
 pnj coyote bete:coyote p:0.45 200 vieux_coyote Le vieux coyote
 boss crocfantome boss_crocfantome
 
@@ -792,6 +797,7 @@ coffres pepite maurice8 sante3*2 pouvoir2*3 garde sous*8000
 avant fantome
 apres reseau
 arrivee arrivee_mine
+traces 0.01 0.2 rail
 boss coyotaupe boss_coyotaupe
 
 zone reseau
@@ -828,6 +834,7 @@ coffres timeo8 drain sante3*3 pouvoir2*4 elixir friandise
 avant reseau
 apres detention
 arrivee arrivee_experiences
+pnj deco_cuve objet:cuve_geante p:1.0 50 rien Une cuve si !boss:experiences
 declencheur p:0.35 5 dossier1
 declencheur p:0.70 5 dossier2
 boss sujetzero boss_sujetzero
@@ -847,6 +854,18 @@ coffres aurora8 sante3*3 pouvoir2*4 plume*4 sous*12000
 avant experiences
 apres commande cellules_ouvertes
 arrivee arrivee_detention
+pnj deco_cage1 objet:cage p:0.016:3.5 60 rien Une cage si !cellules_ouvertes
+pnj deco_bete1 bete:lapin p:0.016:3.5 60 rien Un prisonnier si !cellules_ouvertes
+pnj deco_cage2 objet:cage p:0.016:-3.5 240 rien Une cage si !cellules_ouvertes
+pnj deco_bete2 bete:coyote p:0.016:-3.5 240 rien Un prisonnier si !cellules_ouvertes
+pnj deco_cage3 objet:cage p:0.03:3.5 60 rien Une cage si !cellules_ouvertes
+pnj deco_bete3 bete:oiseau p:0.03:3.5 60 rien Un prisonnier si !cellules_ouvertes
+pnj deco_cage4 objet:cage p:0.03:-3.5 240 rien Une cage si !cellules_ouvertes
+pnj deco_bete4 bete:lapin p:0.03:-3.5 240 rien Un prisonnier si !cellules_ouvertes
+pnj deco_cage5 objet:cage p:0.044:3.5 60 rien Une cage si !cellules_ouvertes
+pnj deco_bete5 bete:coyote p:0.044:3.5 60 rien Un prisonnier si !cellules_ouvertes
+pnj deco_cage6 objet:cage p:0.044:-3.5 240 rien Une cage si !cellules_ouvertes
+pnj deco_bete6 bete:oiseau p:0.044:-3.5 240 rien Un prisonnier si !cellules_ouvertes
 pnj cage1 objet:cage p:0.30 0 cage1 Cellule des lapins si !cage1_ok
 pnj cage2 objet:cage p:0.52 0 cage2 Cellule des coyotes si !cage2_ok
 pnj cage3 objet:cage p:0.74 0 cage3 Cellule des oiseaux si !cage3_ok
@@ -903,6 +922,16 @@ avant lumeria2
 apres quartier2 generateur1
 musique nevada
 arrivee arrivee_quartier1
+pnj deco_a1 objet:maison_eteinte p:0.82:6.5 340 rien Une maison si !generateur1
+pnj deco_b1 objet:maison_allumee p:0.82:6.5 340 rien Une maison si generateur1
+pnj deco_a2 objet:maison_eteinte p:0.85:-6.5 141 rien Une maison si !generateur1
+pnj deco_b2 objet:maison_allumee p:0.85:-6.5 141 rien Une maison si generateur1
+pnj deco_a3 objet:maison_eteinte p:0.875:6.5 321 rien Une maison si !generateur1
+pnj deco_b3 objet:maison_allumee p:0.875:6.5 321 rien Une maison si generateur1
+pnj deco_a4 objet:maison_eteinte p:0.93:-6.5 176 rien Une maison si !generateur1
+pnj deco_b4 objet:maison_allumee p:0.93:-6.5 176 rien Une maison si generateur1
+pnj deco_a5 objet:maison_eteinte p:0.96:6.5 14 rien Une maison si !generateur1
+pnj deco_b5 objet:maison_allumee p:0.96:6.5 14 rien Une maison si generateur1
 pnj gen1 objet:generateur p:0.90 0 generateur1 Générateur des Jardins
 
 zone quartier2
@@ -919,6 +948,16 @@ avant quartier1
 apres quartier3 generateur2
 musique nevada
 arrivee arrivee_quartier2
+pnj deco_a1 objet:maison_eteinte p:0.82:6.5 77 rien Une maison si !generateur2
+pnj deco_b1 objet:maison_allumee p:0.82:6.5 77 rien Une maison si generateur2
+pnj deco_a2 objet:maison_eteinte p:0.85:-6.5 289 rien Une maison si !generateur2
+pnj deco_b2 objet:maison_allumee p:0.85:-6.5 289 rien Une maison si generateur2
+pnj deco_a3 objet:maison_eteinte p:0.875:6.5 109 rien Une maison si !generateur2
+pnj deco_b3 objet:maison_allumee p:0.875:6.5 109 rien Une maison si generateur2
+pnj deco_a4 objet:maison_eteinte p:0.93:-6.5 255 rien Une maison si !generateur2
+pnj deco_b4 objet:maison_allumee p:0.93:-6.5 255 rien Une maison si generateur2
+pnj deco_a5 objet:maison_eteinte p:0.96:6.5 57 rien Une maison si !generateur2
+pnj deco_b5 objet:maison_allumee p:0.96:6.5 57 rien Une maison si generateur2
 pnj gen2 objet:generateur p:0.90 0 generateur2 Générateur du Marché
 
 zone quartier3
@@ -935,6 +974,16 @@ avant quartier2
 apres centrale generateur3
 musique nevada
 arrivee arrivee_quartier3
+pnj deco_a1 objet:maison_eteinte p:0.82:6.5 347 rien Une maison si !generateur3
+pnj deco_b1 objet:maison_allumee p:0.82:6.5 347 rien Une maison si generateur3
+pnj deco_a2 objet:maison_eteinte p:0.85:-6.5 226 rien Une maison si !generateur3
+pnj deco_b2 objet:maison_allumee p:0.85:-6.5 226 rien Une maison si generateur3
+pnj deco_a3 objet:maison_eteinte p:0.875:6.5 46 rien Une maison si !generateur3
+pnj deco_b3 objet:maison_allumee p:0.875:6.5 46 rien Une maison si generateur3
+pnj deco_a4 objet:maison_eteinte p:0.93:-6.5 206 rien Une maison si !generateur3
+pnj deco_b4 objet:maison_allumee p:0.93:-6.5 206 rien Une maison si generateur3
+pnj deco_a5 objet:maison_eteinte p:0.96:6.5 15 rien Une maison si !generateur3
+pnj deco_b5 objet:maison_allumee p:0.96:6.5 15 rien Une maison si generateur3
 pnj gen3 objet:generateur p:0.90 0 generateur3 Générateur des Observatoires
 
 zone centrale
@@ -983,6 +1032,7 @@ avant rivage
 apres labocrados
 musique nevada
 arrivee arrivee_hangars
+pnj deco_plan objet:plan_evac p:0.027:-2.4 109 rien Un plan
 boss g_meca boss_g_meca
 
 zone labocrados
@@ -1000,6 +1050,8 @@ coffres sante3*4 pouvoir2*4 elixir plume*4 sagesse esprit
 avant hangars
 apres casernes
 arrivee arrivee_labocrados
+pnj deco_crayons objet:bureau_crayons p:0.03:2.2 36 rien Un bureau
+pnj deco_cahier objet:bureau_cahier p:0.455:3.2 301 rien Un bureau immense
 declencheur p:0.45 5 journal_crados
 boss g_savant boss_g_savant
 
@@ -1018,6 +1070,8 @@ avant labocrados
 apres controle
 musique nevada
 arrivee arrivee_casernes
+pnj deco_lit objet:@lit_camp_1 p:0.04:3 114 rien Un lit
+pnj deco_ours objet:ours_peluche p:0.04:2.1 114 rien Un ours
 boss g_vol boss_g_vol
 pnj barnabe pnj:q p:0.155:-2.9 90 boutique_amb8 Barnabé, le marchand ambulant
 pnj deco_charrette objet:charrette p:0.155:-4.6 90 rien La charrette de Barnabé

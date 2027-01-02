@@ -424,14 +424,50 @@ equipe effy belle timeo vicky maurice aurora fox
 drapeaux epee fox_la temple_vu temple_ouvert
 scene boss_ancestral
 
+[relais] Le convoi sur l'écran
+quand relais_actif
+version 608
+zone radar
+place p:0.95
+equipe effy belle timeo vicky maurice aurora fox
+drapeaux epee timeo_la vicky_la decollage retour_terre fox_la radar_vu
+scene relais
+
+[fantome] La ville sans personne
+quand fantome_vu
+version 608
+zone fantome
+place p:0.01
+equipe effy belle timeo vicky maurice aurora fox
+drapeaux epee timeo_la vicky_la decollage retour_terre fox_la relais_actif
+scene arrivee_fantome
+
+[duel] Le duel de vingt heures
+quand boss:fantome
+version 608
+zone fantome
+place boss
+equipe effy belle timeo vicky maurice aurora fox
+drapeaux epee timeo_la vicky_la decollage retour_terre fox_la fantome_vu
+scene boss_crocfantome
+
 [gaston] Gaston retrouve son nom
 quand boss:experiences
-version 505
+version 608
 zone experiences
 place boss
 equipe effy belle timeo vicky maurice aurora fox
 drapeaux epee fox_la experiences_vues
 scene boss_sujetzero
+
+[cages] Des rangées de cages
+quand detention_vue
+version 608
+zone detention
+place p:0.005
+equipe effy belle timeo vicky maurice aurora fox
+drapeaux epee timeo_la vicky_la decollage retour_terre fox_la 
+scene arrivee_detention
 
 [cellule] Vingt lapins en file indienne
 quand cage1_ok
@@ -444,25 +480,43 @@ scene cage1
 
 [commandant] Le message de Crados
 quand boss:commande
-version 505
+version 608
 zone commande
 place boss
 equipe effy belle timeo vicky maurice aurora fox
 drapeaux epee fox_la commande_vue
 scene boss_commandant
 
+[jardins] Ohé ! Il y a quelqu'un ?
+quand generateur1
+version 608
+zone quartier1
+place p:0.875
+equipe effy belle timeo vicky maurice aurora fox
+drapeaux epee timeo_la vicky_la decollage retour_terre fox_la quartier1_vu lumeria2_vue
+scene generateur1
+
 [valse] La valse du Grand Marché
 quand generateur2
-version 505
+version 608
 zone quartier2
 place p:0.87
 equipe effy belle timeo vicky maurice aurora fox
 drapeaux epee fox_la quartier2_vu lumeria2_vue generateur1
 scene generateur2
 
+[lunettes] Les trois quartiers rallumés
+quand generateur3
+version 608
+zone quartier3
+place p:0.875
+equipe effy belle timeo vicky maurice aurora fox
+drapeaux epee timeo_la vicky_la decollage retour_terre fox_la quartier3_vu lumeria2_vue generateur1 generateur2
+scene generateur3
+
 [fragment] Le dernier fragment
 quand boss:centrale
-version 505
+version 608
 zone centrale
 place boss
 equipe effy belle timeo vicky maurice aurora fox
@@ -478,11 +532,29 @@ equipe effy belle timeo vicky maurice aurora fox
 drapeaux epee fox_la lumeria2_vue ziloune2_vue boss:centrale
 scene pouvoir_aurora
 
+[obsidius] Les mots sur la garde
+quand boss:generateurs
+version 608
+zone generateurs
+place boss
+equipe effy belle timeo vicky maurice aurora fox
+drapeaux epee timeo_la vicky_la decollage retour_terre fox_la generateurs_vus
+scene boss_g_energie
+
 [crados] Crados, le maître des étoiles
 quand crados_vaincu
-version 505
+version 608
 zone eteigneur
 place boss
 equipe effy belle timeo vicky maurice aurora fox
 drapeaux epee fox_la eteigneur_vu
 scene boss_crados
+
+[fete] La nuit où tout Mars a dansé
+quand fin_histoire
+version 608
+zone lumeria
+place 0,-4 180
+equipe effy belle timeo vicky maurice aurora fox
+drapeaux epee timeo_la vicky_la decollage retour_terre fox_la crados_vaincu lumeria_vue
+scene fete_lumeria

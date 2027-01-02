@@ -3087,8 +3087,33 @@ belle: Il va l'embrasser.
 > drapeau relais_actif vu:relais
 maurice: Un fil par-ci, un fil par-là… et un coup de pied. On ne tape pas sur les machines, mais celle-ci a l'air d'en avoir envie.
 > son pc
-> regarde relais
-*: L'antenne se met à tourner en grinçant. Des points s'allument sur l'écran. Un convoi. Dix camions. Tous entrent dans une montagne, juste derrière une ville abandonnée. Un nom clignote : SILVER GULCH.
+> filme deco_antenne 2.7 deco_antenne:5.6:25 2.4 coupe
+> lueur an deco_antenne 1.2 bfd8ff 1.6 doux
+> apparait ant objet:antenne deco_antenne tourne .9
+> cache deco_antenne
+> son terre
+> attendre 1.5
+*: L'antenne se met à tourner en grinçant.
+> apparait plan objet:carte_relief relais holo haut 1.55 ech .8 cap 0
+> apparait c0 objet:point_carte relais+0.62+0.62 haut 1.68 ech .55
+> apparait c1 objet:point_carte relais+0.57+0.44 haut 1.68 ech .55
+> apparait c2 objet:point_carte relais+0.52+0.58 haut 1.68 ech .55
+> apparait c3 objet:point_carte relais+0.47+0.40 haut 1.68 ech .55
+> apparait c4 objet:point_carte relais+0.42+0.54 haut 1.68 ech .55
+> filme relais 1.6 relais:1.9:15 2.5 coupe
+> son pc
+> attendre .9
+*: Des points s'allument sur l'écran. Un convoi. Dix camions.
+> vole c0 relais+-.18+-.40 2.00 1.72
+> vole c1 relais+-.18+-.40 2.25 1.72
+> vole c2 relais+-.18+-.40 2.50 1.72
+> vole c3 relais+-.18+-.40 2.75 1.72
+> vole c4 relais+-.18+-.40 3.00 1.72
+> attendre 2.2
+*: Tous entrent dans une montagne, juste derrière une ville abandonnée. Un nom clignote : SILVER GULCH.
+> disparait c0 c1 c2 c3 c4 plan
+> lueur non
+> filme non
 effy: Silver Gulch… Une ville fantôme. C'est là que ça se passe.
 > objectif Fouille Silver Gulch, la ville fantôme.
 > sinon
@@ -3102,8 +3127,13 @@ effy: On ne sait pas encore où chercher. Il faut d'abord allumer le relais.
 > si !fantome_vu
 > drapeau fantome_vu
 > chapitre 25 La ville fantôme
+> filme deco_piano .8 deco_piano:2.5:-25 1.6 coupe
+> attendre .7
 timeo: Il n'y a personne. Personne du tout. Alors pourquoi le piano est-il ouvert ?
+> filme deco_table .95 deco_table:1.6:20 1.45 coupe
+> attendre .7
 effy: Et cette tasse. Elle est encore chaude.
+> filme non
 belle: Je déteste quand elle est encore chaude.
 > objectif Cherche des indices dans la ville fantôme.
 > fin
@@ -3127,7 +3157,16 @@ crocfantome|Croc-Fantôme: Tout le monde veut juste passer. Personne ne reste ja
 belle: Il est vingt heures.
 crocfantome|Croc-Fantôme: … Alors on tire en avance !
 > combat crocfantome
-crocfantome|Croc-Fantôme: Touché. Beau duel. La trappe est derrière le bar. Et… bonsoir.
+crocfantome|Croc-Fantôme: Touché. Beau duel. La trappe est derrière le bar.
+> filme deco_trappe .3 deco_trappe:2.6:35 2.6 coupe
+> attendre .8
+> son porte
+> apparait ouverte objet:trappe_bois deco_trappe cap 15
+> cache deco_trappe
+> lueur tr ouverte .2 ffb04a .8
+> attendre 1.1
+> filme non
+crocfantome|Croc-Fantôme: Et… bonsoir.
 effy: Bonsoir, monsieur Croc-Fantôme.
 crocfantome|Croc-Fantôme(joie): Cent ans. Cent ans que j'attendais qu'on me le dise.
 > donne sous 7000
@@ -3137,8 +3176,16 @@ crocfantome|Croc-Fantôme(joie): Cent ans. Cent ans que j'attendais qu'on me le 
 @arrivee_mine
 > si !mine_vue
 > drapeau mine_vue
+> filme p:0.055:-1.9 .3 p:0.02:.3 1.5 coupe
+> attendre .8
 fox: Des rails. Neufs. Au fond d'une mine abandonnée depuis cent ans.
+> apparait wag objet:wagonnet p:0.025:-1.9 haut .15 cap 82
+> vole wag p:0.095:-1.9 3.2 .15
+> son porte
+> attendre 1.2
 maurice: Ils transportent les cristaux par là. Suivons les rails.
+> disparait wag
+> filme non
 > fin
 
 @boss_coyotaupe
@@ -3259,8 +3306,27 @@ effy: Alors il va attaquer Mars.
 maurice: Il faut que je les prévienne. Il faut… Il faut qu'on sorte d'ici.
 
 @boss_sujetzero
-> regarde sujetzero 5
-*: Une cuve se fissure. Une bête énorme en sort, hérissée de cristaux. Elle ne regarde personne. Elle tremble.
+> filme deco_cuve 1.9 deco_cuve:7:20 2 coupe
+> lueur cu deco_cuve 1.8 4affb0 1.6 clignote
+> attendre .8
+> apparait fis objet:cuve_fissuree deco_cuve cap 50
+> cache deco_cuve
+> son glace
+> tremble
+*: Une cuve se fissure.
+> son glace
+> attendre .4
+> lueur non
+> tremble
+> son foudre
+> eclat fis b0ffe0 120
+> eclat fis ffffff 80
+> disparait fis
+> montre sujetzero
+> son rugir
+> attendre .9
+*: Une bête énorme en sort, hérissée de cristaux. Elle ne regarde personne. Elle tremble.
+> filme non
 sujetzero|Sujet Zéro: Froid… Trop de lumière… QUI ÊTES-VOUS ? QUI SUIS-JE ?
 effy: Tu es un sanglier ! Un très beau sanglier ! On va t'aider !
 sujetzero|Sujet Zéro: ILS DISENT TOUJOURS ÇA !
@@ -3285,10 +3351,19 @@ sujetzero|Gaston: Il y en a d'autres. Derrière cette porte. Beaucoup d'autres. 
 > si !detention_vue
 > drapeau detention_vue
 > chapitre 28 Les prisonniers du désert
-> apparait z1 bete:lapin cage1:1.9:-25 ech .9
-> apparait z2 bete:lapin cage1:2:25 ech .8
-> regarde cage1 6
-*: Des cages. Des rangées de cages. Des lapins de la campagne, des coyotes du désert, des oiseaux de Chine.
+> filme p:0.04 .7 p:0.0 2.6 coupe
+> attendre 1
+*: Des cages. Des rangées de cages.
+> filme deco_bete1 .45 p:0.026:1.1 .9 coupe
+> attendre .5
+*: Des lapins de la campagne…
+> filme deco_bete2 .45 p:0.026:-1.1 .9 coupe
+> attendre .5
+*: … des coyotes du désert…
+> filme deco_bete3 .45 p:0.040:1.1 .9 coupe
+> attendre .5
+*: … et des oiseaux de Chine.
+> filme non
 vicky: Moi aussi, j'ai été dans une cage. On les ouvre. TOUTES. Maintenant.
 > objectif Ouvre les trois blocs de cellules.
 > fin
@@ -3372,6 +3447,11 @@ fox: Pour une fois, il a une idée. Je suis presque ému.
 > fin
 
 @boss_commandant
+> apparait ecr objet:mur_ecrans commandant:5.2:180
+> apparait pup objet:pupitre commandant:3.2:180
+> apparait cri objet:cristal_noir commandant:3.2:170 haut .95 ech .45
+> tourne ecr effy
+> tourne pup effy
 commandant|Commandant des Machines: INTRUS : SEPT. DONT UN CHAT. PROBABILITÉ DE VICTOIRE DES INTRUS : TROIS POUR CENT.
 timeo(joie): Trois ! C'est plus que d'habitude !
 commandant|Commandant des Machines: PHASE UN : ÉCRASER. PHASE DEUX : ARMURE. PHASE TROIS : RENFORTS. FIN DE LA PRÉSENTATION.
@@ -3380,19 +3460,35 @@ effy: Merci, c'était très clair !
 commandant|Commandant des Machines: ERREUR… LES TROIS POUR CENT… ÉTAIENT… SUFFISANTS…
 > pose commandant ko
 > son pc
-*: Dans tout le réseau, les machines s'arrêtent. Le silence fait presque mal aux oreilles. Un disque sort lentement du pupitre.
+> sombre .5 .6
+*: Dans tout le réseau, les machines s'arrêtent. Le silence fait presque mal aux oreilles.
+> filme pup 1.1 pup:1.8:-20 1.7 coupe
+> apparait disq objet:disque_donnees pup haut .7 ech .8
+> vole disq pup+0+0 2 1.45
+> son pc
+> attendre 2
+*: Un disque sort lentement du pupitre.
+> disparait disq
 > donne plans 1
 > chapitre 30 La révélation de Crados
 > musique souvenir
-> apparait crados crados commandant:1.6:-90 rouge haut .35 ech 1.15
-> regarde crados 6
-*: Effy glisse le disque dans le lecteur. Un visage immense apparaît sur tous les écrans à la fois.
+> son pc
+*: Effy glisse le disque dans le lecteur.
+> filme ecr 2 pup:3.2:12 2 coupe
+> apparait crados crados ecr:.55 rouge haut .1 ech 1.35
+> apparait cr2 crados ecr:.5:75 rouge haut 2.1 ech .42
+> apparait cr3 crados ecr:.5:-75 rouge haut 2.1 ech .42
+> son elan
+> attendre .7
+*: Un visage immense apparaît sur tous les écrans à la fois.
 crados: Ça enregistre ? Le voyant est rouge, donc ça enregistre. Hum. MOI, CRADOS, GORILLE LE PLUS INTELLIGENT DE L'UNIVERS…
 crados: J'étais le meilleur. Le meilleur ! Et qui l'a dit ? PERSONNE. Ils ont dit : « C'est dangereux, Crados. » « Fais attention, Crados. » « Mets un casque, Crados. »
 crados: Ils m'ont chassé de MON projet. Alors je vais prendre toute l'énergie de l'univers. TOUTE. Et quand il fera noir partout, il n'y aura plus qu'une seule lumière à regarder. MOI.
 crados: Je lancerai l'Éteigneur Stellaire depuis ma forteresse. Il me manque un fragment. Un tout petit. Et il est à Luméria. … On coupe où ? Là ? Non, là ? —
 > son pc
-> disparait crados
+> disparait crados cr2 cr3
+> sombre 0 .8
+> filme non
 > musique zone
 > attendre 0.6
 maurice: Il n'a jamais accepté. Toutes ces années. Je me disais qu'il allait se calmer. J'aurais dû aller le voir. J'aurais dû lui dire…
@@ -3400,7 +3496,20 @@ effy: Lui dire quoi ?
 maurice: Que son nœud papillon était très beau.
 effy: Il veut juste qu'on le regarde. Mais on ne peut pas éteindre le ciel pour ça.
 belle: Quand je veux qu'on me regarde, je pousse un verre de la table. Ça suffit largement.
-*: Le grand cristal du pupitre se fend. Il était noir, il devient blanc. Sa lumière coule le long de l'épée, et y reste.
+> filme cri .5 effy:2.4:60 2 coupe
+> attendre .6
+> son glace
+> eclat cri a04aff 40
+*: Le grand cristal du pupitre se fend.
+> devient cri objet:cristal_repos .45
+> lueur cb cri .4 ffffff 1.2 doux
+> attendre .6
+> rayon cri effy ffffff
+> rayon cri effy bfe0ff
+> attendre .8
+*: Il était noir, il devient blanc. Sa lumière coule le long de l'épée, et y reste.
+> filme non
+> lueur non
 > evolue effy4
 aurora: Elle a bu une étoile, ton épée.
 effy: On retourne sur Mars. Tout de suite. Avant lui.
@@ -3514,12 +3623,61 @@ belle: Il ne tremble plus des genoux. Quelqu'un d'autre l'a remarqué ?
 > si !generateur1
 > combat soldaton mastoquard
 > drapeau generateur1
+> sombre .5 .4
+> filme gen1 1.6 gen1:7:20 4.2 coupe
+> montre deco_a1
+> cache deco_b1
+> montre deco_a2
+> cache deco_b2
+> montre deco_a3
+> cache deco_b3
+> montre deco_a4
+> cache deco_b4
+> montre deco_a5
+> cache deco_b5
+> attendre .6
 > son elan
 > eclat gen1 fff2a0 120
-> rayon gen1 devant:4 fff2a0
+> eclat deco_a1 fff2a0 40
+> lueur r1 deco_a1 1.6 ffd870 1.8
+> cache deco_a1
+> montre deco_b1
+> son pc
+> attendre .35
+> eclat deco_a2 fff2a0 40
+> lueur r2 deco_a2 1.6 ffd870 1.8
+> cache deco_a2
+> montre deco_b2
+> son pc
+> attendre .35
+> eclat deco_a3 fff2a0 40
+> lueur r3 deco_a3 1.6 ffd870 1.8
+> cache deco_a3
+> montre deco_b3
+> son pc
+> attendre .35
+> eclat deco_a4 fff2a0 40
+> lueur r4 deco_a4 1.6 ffd870 1.8
+> cache deco_a4
+> montre deco_b4
+> son pc
+> attendre .35
+> eclat deco_a5 fff2a0 40
+> lueur r5 deco_a5 1.6 ffd870 1.8
+> cache deco_a5
+> montre deco_b5
+> son pc
+> attendre .35
+> sombre 0 1
+*: Vrooouum. Une rue s'allume. Puis une autre.
 > etoiles 6
-> regarde gen1 4.5
-*: Vrooouum. Une rue s'allume. Puis une autre. Une fenêtre s'ouvre, et une voix crie : « OHÉ ! IL Y A QUELQU'UN ? »
+> filme deco_b4 1.4 deco_b4:6:15 1.8 coupe
+> apparait voisin alien:1 deco_b4:2.4:10
+> son porte
+> anim voisin victoire
+*: Une porte s'ouvre, et une voix crie : « OHÉ ! IL Y A QUELQU'UN ? »
+> filme non
+> lueur non
 effy(joie): OHÉ ! ON EST LÀ !
 > sinon
 *: Le générateur ronronne. Quelqu'un a posé des fleurs dessus.
@@ -3542,9 +3700,56 @@ vicky: J'aime bien les gens de ce quartier.
 > si !generateur2
 > combat dronoir mastoquard dronoir
 > drapeau generateur2
+> sombre .5 .4
+> filme p:0.9 1.8 p:0.825 6.5 coupe
+> montre deco_a1
+> cache deco_b1
+> montre deco_a2
+> cache deco_b2
+> montre deco_a3
+> cache deco_b3
+> montre deco_a4
+> cache deco_b4
+> montre deco_a5
+> cache deco_b5
+> attendre .6
 > son elan
 > eclat gen2 fff2a0 120
-> feux 7
+> feux 9
+> eclat deco_a1 fff2a0 40
+> lueur r1 deco_a1 1.6 ffd870 1.8
+> cache deco_a1
+> montre deco_b1
+> son pc
+> attendre .35
+> eclat deco_a2 fff2a0 40
+> lueur r2 deco_a2 1.6 ffd870 1.8
+> cache deco_a2
+> montre deco_b2
+> son pc
+> attendre .35
+> eclat deco_a3 fff2a0 40
+> lueur r3 deco_a3 1.6 ffd870 1.8
+> cache deco_a3
+> montre deco_b3
+> son pc
+> attendre .35
+> eclat deco_a4 fff2a0 40
+> lueur r4 deco_a4 1.6 ffd870 1.8
+> cache deco_a4
+> montre deco_b4
+> son pc
+> attendre .35
+> eclat deco_a5 fff2a0 40
+> lueur r5 deco_a5 1.6 ffd870 1.8
+> cache deco_a5
+> montre deco_b5
+> son pc
+> attendre .35
+> sombre 0 1
+*: Le marché s'illumine.
+> filme non
+> lueur non
 > apparait m1 alien:1 effy:2.6:-35
 > apparait m2 alien:3 effy:3:0
 > apparait m3 alien:2 effy:2.6:35
@@ -3552,7 +3757,7 @@ vicky: J'aime bien les gens de ce quartier.
 > anim m1 victoire
 > anim m2 victoire
 > anim m3 victoire
-*: Le marché s'illumine. De vieux haut-parleurs grésillent, puis se mettent à jouer une valse. Des volets s'ouvrent. Des gens sortent, d'abord un, puis dix, puis cent.
+*: De vieux haut-parleurs grésillent, puis se mettent à jouer une valse. Des volets s'ouvrent. Des gens sortent, d'abord un, puis dix, puis cent.
 belle: Ils nous applaudissent ?
 effy: Ils t'applaudissent, toi. Regarde, ils crient ton nom.
 belle: Bon, je suppose qu'il va falloir prévoir une statue pour moi aussi. Après tout, je suis présente depuis le début.
@@ -3576,13 +3781,58 @@ maurice: Quand elles seront rallumées. Il y a beaucoup de couplets.
 > si !generateur3
 > combat soldaton cristalin soldaton
 > drapeau generateur3 trois_generateurs
+> sombre .5 .4
+> filme p:0.9 1.8 p:0.825 6.5 coupe
+> montre deco_a1
+> cache deco_b1
+> montre deco_a2
+> cache deco_b2
+> montre deco_a3
+> cache deco_b3
+> montre deco_a4
+> cache deco_b4
+> montre deco_a5
+> cache deco_b5
+> attendre .6
 > son elan
 > eclat gen3 fff2a0 120
+> eclat deco_a1 fff2a0 40
+> lueur r1 deco_a1 1.6 ffd870 1.8
+> cache deco_a1
+> montre deco_b1
+> son pc
+> attendre .35
+> eclat deco_a2 fff2a0 40
+> lueur r2 deco_a2 1.6 ffd870 1.8
+> cache deco_a2
+> montre deco_b2
+> son pc
+> attendre .35
+> eclat deco_a3 fff2a0 40
+> lueur r3 deco_a3 1.6 ffd870 1.8
+> cache deco_a3
+> montre deco_b3
+> son pc
+> attendre .35
+> eclat deco_a4 fff2a0 40
+> lueur r4 deco_a4 1.6 ffd870 1.8
+> cache deco_a4
+> montre deco_b4
+> son pc
+> attendre .35
+> eclat deco_a5 fff2a0 40
+> lueur r5 deco_a5 1.6 ffd870 1.8
+> cache deco_a5
+> montre deco_b5
+> son pc
+> attendre .35
+> sombre 0 1
 > feux 8
 > etoiles 8
 > anim tous victoire
-> regarde gen3 5
 *: Les trois quartiers sont rallumés. D'un bout à l'autre de la ville, les gens s'appellent, se répondent, se retrouvent.
+> filme non
+> lueur non
 ziloune|Voix de Ziloune: Je t'entends, petite ! On t'entend TOUS ! La route de la centrale est ouverte !
 > objectif Entre dans la centrale de lumière et protège le dernier fragment.
 > sinon
@@ -3610,8 +3860,13 @@ elite|Capitaine Soldaton: JE NE RÊVE PAS. JE ME METS EN VEILLE.
 > musique boss
 > apparait fragment objet:fragment devant:7:16
 > apparait crados crados devant:5.6
-> regarde crados 7
+> sombre .7 .5
+> lueur or fragment 1.2 ffd060 2.6 doux
+> filme crados 1.7 effy:1.5:170 1.5 coupe
+> attendre 1
 *: Derrière la dernière porte, une lumière dorée. Et devant la lumière, une ombre immense, avec une couronne.
+> sombre 0 1
+> filme non
 crados: Tiens. La petite puce. Et le chat. Et… Maurice. Toujours aussi vert.
 maurice: Crados, arrête. Je t'en prie. Tu n'as pas lu les avertissements !
 crados: JE LES AI LUS ! J'ai trouvé le style ennuyeux !
@@ -3621,6 +3876,7 @@ crados: JE LES AI LUS ! J'ai trouvé le style ennuyeux !
 > va maurice crados:1.6
 > eclat fragment fff0a0 60
 > disparait fragment
+> eteint or
 > regarde crados 6
 *: Crados referme sa main sur le dernier fragment. Maurice se jette sur lui. Un éclair violet. Toute l'équipe est projetée contre le mur.
 > tremble
@@ -3635,7 +3891,36 @@ crados: Tu pensais vraiment pouvoir m'arrêter avec ta petite bande d'amis ? Tu 
 > attendre 1
 > clair
 > musique souvenir
-*: Il n'y a plus personne. Plus de fragment. Dans toute la centrale, les lampes s'éteignent, l'une après l'autre.
+> filme devant:5 1.4 effy:3.2:175 2.6 coupe
+> lueur la0 devant:7:-38 2.3 ffe08a 1.5
+> lueur la1 devant:7:38 2.3 ffe08a 1.5
+> lueur la2 devant:6:-14 2.3 ffe08a 1.5
+> lueur la3 devant:6:14 2.3 ffe08a 1.5
+> lueur la4 devant:4:0 2.3 ffe08a 1.5
+> attendre .8
+*: Il n'y a plus personne. Plus de fragment.
+> eteint la0
+> son pc
+> sombre 0.15 .25
+> attendre .5
+> eteint la1
+> son pc
+> sombre 0.30 .25
+> attendre .5
+> eteint la2
+> son pc
+> sombre 0.45 .25
+> attendre .5
+> eteint la3
+> son pc
+> sombre 0.60 .25
+> attendre .5
+> eteint la4
+> son pc
+> sombre 0.75 .25
+> attendre .5
+*: Dans toute la centrale, les lampes s'éteignent, l'une après l'autre.
+> filme non
 maurice: C'est fini. On a perdu.
 vicky: … Non. Non ? Si ?
 aurora: Attendez. Regardez l'air, là où il était. Vous ne voyez pas ? Ça brille encore. Un tout petit peu.
@@ -3698,7 +3983,10 @@ aurora: Pas toute seule. Pas encore. Mais je lui ai dit de tenir bon.
 > drapeau hangars_vus
 > chapitre 36 La forteresse de Crados
 timeo: C'est grand comme… comme tout le village. Dix fois. Empilé.
+> filme deco_plan 1.5 p:0.031:.2 1.65 coupe
+> attendre .8
 fox: Hangars, laboratoires, quartiers des soldats, salles de contrôle, générateurs. Et au centre, la machine. J'ai lu le plan d'évacuation. Il est affiché.
+> filme non
 belle: Un méchant qui respecte les normes de sécurité.
 > objectif Traverse la forteresse, secteur par secteur.
 > fin
@@ -3716,16 +4004,22 @@ g_meca|Titanus: BLINDAGE : ZÉRO. FIERTÉ : UN PEU ABÎMÉE. PASSEZ. ESSUYEZ VOS
 @arrivee_labocrados
 > si !labocrados_vu
 > drapeau labocrados_vu
+> filme deco_crayons 1.25 deco_crayons:2.1:15 1.75 coupe
+> attendre .8
 maurice: Ses laboratoires. Regardez comme c'est bien rangé. Il classait ses crayons par ordre d'intelligence.
+> filme non
 > fin
 
 @journal_crados
 > anim effy donne
 > eclat devant:1 f2e2b8 20
+> filme deco_cahier 1.4 deco_cahier:2:10 2.3 coupe
+> attendre .7
 > image cahier
 *: Un cahier, posé bien droit sur un bureau immense. La dernière page est toute froissée.
 *: « Jour 900. Tout est prêt. Personne n'est venu voir. J'ai invité Bananard à visiter. Il a dit : “C'est grand.” C'est tout. “C'est grand.” »
 *: Et en dessous, écrit plus petit : « Maurice aurait compris, lui. »
+> filme non
 maurice: …
 effy: Tu lui diras. Quand on aura arrêté la machine, tu iras lui dire.
 
@@ -3743,7 +4037,10 @@ g_savant|Professeur Zéphyrin: Hypothèse… réfutée. C'est merveilleux. Je n'
 > si !casernes_vues
 > drapeau casernes_vues
 timeo: Des centaines de lits. Avec des couvertures bien pliées. Les robots dorment avec des couvertures ?
+> filme deco_ours .35 deco_ours:1.5:20 .8 coupe
+> attendre .8
 fox: Celui-ci a un ours en peluche.
+> filme non
 effy: Quand tout sera fini, on leur demandera ce qu'ils veulent faire. Eux.
 > fin
 
@@ -3822,9 +4119,19 @@ g_energie|Obsidius: C'est léger. C'est donc ça, léger. Prenez ma lumière. El
 > regarde effy 3
 *: Des milliers d'étincelles se posent sur l'épée. Celles de Mars, de la Chine, du désert. L'une après l'autre, elles s'endorment dans la lame.
 > evolue effy5
-> regarde effy 2.6
+> apparait garde objet:garde_epee effy:1.5 haut 1.1
+> sombre .6 .5
+> filme effy:1.5 1.5 effy:3.3 1.55 coupe
+> tourne garde effy:3.3
+> attendre .6
+> lueur gr effy:1.55 1.35 ffe08a .8 doux niveau
+> attendre .6
 *: Sur la garde, une inscription apparaît, gravée depuis toujours, sous la rouille :
 *: « Le courage ne se mesure pas à la force de son épée, mais à ce que l'on choisit de protéger avec elle. »
+> disparait garde
+> sombre 0 .6
+> lueur non
+> filme non
 effy: Papa a gardé ça au-dessus de son établi pendant tout ce temps.
 > donne sous 25000
 > donne elixir 2
@@ -3845,12 +4152,48 @@ effy: Tu me rediras ça à la maison.
 crados: Sept. Vous êtes sept. J'ai une armée, une forteresse, quatre gardiens, et vous venez à SEPT ?
 effy: Crados, arrête la machine. Si tu prends tout, il n'y aura plus rien. Même plus de gens pour te regarder.
 crados: MENSONGE ! Ils me regarderont ! Ils seront bien OBLIGÉS !
-> tremble
+> apparait lev objet:levier_geant crados:2.2:95
+> tourne lev effy
+> tourne crados lev
+> filme lev 2 effy:2.2:180 2.3 coupe
+> attendre .9
 > anim crados attaque
-> ciel .1
+> attendre .4
+> devient lev objet:levier_geant_bas
+> son terre
+> tremble
+*: Crados abaisse un levier plus grand que lui.
+> lueur s0 deco_fleur+24+0 33 ffffff 2.2
+> lueur s1 deco_fleur+21.5+0 34 ffffff 2.2
+> lueur s2 deco_fleur+19+0 32.5 ffffff 2.2
+> lueur s3 deco_fleur+17+0 31 ffffff 2.2
+> lueur s4 deco_fleur+16.5+0 27.5 ffffff 2.2
+> lueur s5 deco_fleur+12.5+0 27 ffffff 2.2
+> lueur s6 deco_fleur+12+0 30.5 ffffff 2.2
+> lueur s7 deco_fleur+-13+0 29 ffffff 2.2
+> lueur s8 deco_fleur+-18+0 33 ffffff 2.2
+> lueur s9 deco_fleur+-22+0 27 ffffff 2.2
+> lueur s10 deco_fleur+-15+0 22 ffffff 2.2
+> lueur s11 deco_fleur+-24+0 22 ffffff 2.2
+> filme deco_fleur 27 deco_fleur:40 9 coupe
 > rayon crados deco_fleur a04aff
-> regarde deco_fleur 40 24
-*: Crados abaisse un levier plus grand que lui. Une immense lumière traverse la forteresse. Dehors, les étoiles commencent à disparaître. Une. Trois. Douze.
+> son foudre
+> attendre 1
+*: Une immense lumière traverse la forteresse. Dehors, les étoiles commencent à disparaître.
+> eteint s0
+> son pc
+> attendre .5
+> eteint s1 s2 s3
+> ciel .6
+> son pc
+> attendre .5
+> eteint s4 s5 s6 s7 s8 s9 s10 s11
+> ciel .1
+> son elan
+> attendre .7
+*: Une. Trois. Douze.
+> disparait lev
+> filme non
 belle: Bon. Moi, j'avais une sieste prévue. Il va le regretter.
 > combat crados
 crados: Pfff… Pas mal. PAS MAL ! Mais ça, c'était pour m'échauffer !
@@ -3873,8 +4216,14 @@ crados: ASSEZ ! ASSEZ JOUÉ ! ÉTEIGNEUR ! DONNE-MOI TOUT !
 > rayon deco_fleur crados 6a2aff 26
 > rayon deco_fleur crados a04aff 26
 > rayon deco_fleur crados a04aff 24
-> regarde crados 11 4.5
+> filme crados 4 crados:10:25 1.6 coupe
+> lueur nuit crados 2.5 6a2aff 3.4
+> rayon deco_fleur crados 6a2aff 26
+> rayon deco_fleur crados a04aff 26
+> attendre .8
 *: La fleur de métal se penche. Un rayon de nuit tombe sur Crados. Sa voix sort de partout à la fois.
+> filme non
+> lueur non
 aurora: Je peux purifier la machine ! Mais il me faut du temps ! Cassez les générateurs !
 effy: On te couvre ! Belle, Vicky, Fox, Timéo, Maurice : tout le monde autour d'Aurora !
 belle: Si tu la touches, gros singe, tu auras affaire à MES GRIFFES PROPRES !
@@ -3884,9 +4233,23 @@ belle: Si tu la touches, gros singe, tu auras affaire à MES GRIFFES PROPRES !
 > blanc
 > clair
 > apparait coeur objet:maquette_etoile crados:2.3:-115 ech 1.4
+> apparait cab objet:cables coeur:3.2
+> tourne cab coeur
+> filme coeur:2.2 1.1 coeur:6.2:22 1.9 coupe
 > va effy coeur:1.1
-> regarde coeur 4 1.2
-*: Effy court. Elle passe sous les câbles, entre les étincelles. Elle arrive devant le cœur de la machine, et lève l'épée.
+> eclat cab ffe08a 50
+> son foudre
+> attendre .5
+> eclat cab a04aff 50
+> attendre .4
+> eclat cab ffe08a 40
+*: Effy court. Elle passe sous les câbles, entre les étincelles.
+> disparait cab
+> filme coeur .9 coeur:2.6:-40 1.5
+> attendre .5
+> anim effy magie
+*: Elle arrive devant le cœur de la machine, et lève l'épée.
+> filme non
 crados: NON ! C'EST À MOI ! TOUT EST À M—
 > anim crados attaque
 > rayon coeur crados fff0b0 1.8
@@ -3911,9 +4274,56 @@ aurora: MAINTENANT, EFFY !
 > disparait coeur
 > cache deco_fleur
 > montre deco_fleur2
-> regarde deco_fleur2 40 26
-*: Dehors, une étoile se rallume. Puis une autre. Puis cent. Puis tellement qu'on ne peut plus compter.
+> ciel .1
+> filme deco_fleur2 27 deco_fleur2:40 9 coupe
+> attendre .6
+> lueur s0 deco_fleur2+24+0 33 ffffff 2.2 niveau
+> attendre .9
+*: Dehors, une étoile se rallume.
+> lueur s1 deco_fleur2+21.5+0 34 ffffff 2.2 niveau
+> attendre .6
+*: Puis une autre.
+> lueur s2 deco_fleur2+19+0 32.5 ffffff 2.2
+> lueur s3 deco_fleur2+17+0 31 ffffff 2.2 delai 0.1
+> lueur s4 deco_fleur2+16.5+0 27.5 ffffff 2.2 delai 0.2
+> lueur s5 deco_fleur2+12.5+0 27 ffffff 2.2 delai 0.3
+> lueur s6 deco_fleur2+12+0 30.5 ffffff 2.2 delai 0.4
+> lueur s7 deco_fleur2+-13+0 29 ffffff 2.2 delai 0.5
+> lueur s8 deco_fleur2+-18+0 33 ffffff 2.2 delai 0.6
+> lueur s9 deco_fleur2+-22+0 27 ffffff 2.2 delai 0.7
+> lueur s10 deco_fleur2+-15+0 22 ffffff 2.2 delai 0.8
+> lueur s11 deco_fleur2+-24+0 22 ffffff 2.2 delai 0.9
+> attendre .4
+> lueur t0 deco_fleur2+13.8+1.2 12.9 ffffff 0.9 delai 0.00
+> lueur t1 deco_fleur2+-26.0+-2.8 19.2 cfe0ff 1.1 delai 0.07
+> lueur t2 deco_fleur2+-19.4+-0.6 30.6 cfe0ff 0.9 delai 0.14
+> lueur t3 deco_fleur2+9.4+-0.2 22.0 cfe0ff 1.2 delai 0.21
+> lueur t4 deco_fleur2+-22.9+-2.6 32.8 fff0c8 1.3 delai 0.28
+> lueur t5 deco_fleur2+-11.3+1.1 17.8 cfe0ff 1.3 delai 0.35
+> lueur t6 deco_fleur2+-19.9+-2.1 23.4 ffffff 1.1 delai 0.42
+> lueur t7 deco_fleur2+-9.8+2.2 13.4 cfe0ff 1.2 delai 0.49
+> lueur t8 deco_fleur2+27.5+2.1 22.8 cfe0ff 0.9 delai 0.56
+> lueur t9 deco_fleur2+-25.1+-1.1 22.2 cfe0ff 1.4 delai 0.63
+> lueur t10 deco_fleur2+-26.7+-0.9 17.1 cfe0ff 1.1 delai 0.70
+> lueur t11 deco_fleur2+-10.5+2.4 17.9 cfe0ff 1.0 delai 0.77
+> lueur t12 deco_fleur2+14.6+-1.2 15.9 fff0c8 1.3 delai 0.84
+> lueur t13 deco_fleur2+12.7+2.6 12.7 ffffff 0.9 delai 0.91
+> lueur t14 deco_fleur2+25.1+1.8 12.7 cfe0ff 1.0 delai 0.98
+> lueur t15 deco_fleur2+12.6+-2.2 30.8 fff0c8 1.1 delai 1.05
+> lueur t16 deco_fleur2+-17.8+-2.4 16.6 ffffff 1.2 delai 1.12
+> lueur t17 deco_fleur2+25.0+2.6 13.5 cfe0ff 1.2 delai 1.19
+> lueur t18 deco_fleur2+-29.6+2.5 14.4 cfe0ff 1.0 delai 1.26
+> lueur t19 deco_fleur2+21.0+2.8 18.1 ffffff 1.2 delai 1.33
+> ciel .7
+> attendre .5
+*: Puis cent.
+> ciel 1.8
+> son elan
+> attendre .9
+*: Puis tellement qu'on ne peut plus compter.
 timeo(joie): LA GRANDE OURSE ! ELLE EST LÀ ! ELLE EST TOUTE LÀ !
+> filme non
+> lueur non
 > attendre 0.6
 > va aurora effy:1.5:150
 > devient crados crados:sans 1.45
@@ -3960,7 +4370,14 @@ maurice(joie): J'ai quelque chose pour toi ! Et cette fois, je te dis ce que c'e
 > anim maurice donne
 > son niveau
 > donne medaille 1
+> apparait med objet:medaille effy:1 haut 1.35 tourne 1.4
+> lueur ml med 1.35 ffd060 1 doux
+> filme med 1.25 med:1.7:172 1.5
+> attendre 1
 *: GARDIENNE OFFICIELLE DES ÉTOILES DE L'UNIVERS.
+> disparait med
+> lueur non
+> filme non
 > anim effy victoire
 effy: C'est pour nous tous, alors. On la portera chacun un jour. Belle commence.
 belle: Évidemment que je commence.
