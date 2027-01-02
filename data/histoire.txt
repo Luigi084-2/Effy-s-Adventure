@@ -35,6 +35,8 @@ effy: Voilà, voilà, je suis debout !
 *: Bip. Bip-bip. BIIIP.
 effy: Tiens ? Un message ?
 > objectif Regarde le message sur l'ordinateur, sur le bureau.
+> sinon
+> scene arrivee_chambre
 > fin
 
 @belle_dort
@@ -3619,3 +3621,138 @@ aurora: Je sens les étoiles, derrière les murs. Elles attendent.
 maurice: Crados, tu m'entends ? On arrive.
 
 @rien
+
+# ---------- les souvenirs de la chambre d'Effy
+@etagere
+> drapeau etagere_vide
+> va effy -2.8,.4
+> attendre .5
+> tourne effy etagere
+> si boss:bois
+> efface etagere_vide
+> si !souvenir_noisette
+> drapeau souvenir_noisette etagere_lue
+> regarde -4.72,-0.35 1.25 1.12
+*: Une noisette bien ronde, offerte par le Grand Lapin. Il y a encore une petite trace de dent.
+belle: Il a mordu un arbre, et il offre des noisettes. Il y a du progrès.
+> fin
+> fin
+> si boss:chateau
+> efface etagere_vide
+> si !souvenir_ruban
+> drapeau souvenir_ruban etagere_lue
+> regarde -4.72,0.15 1.25 1.12
+*: Un ruban de soie pâle. Il bouge tout seul, même quand la fenêtre est fermée.
+effy: Elle danse encore, je crois.
+> fin
+> fin
+> si boss:grotte
+> efface etagere_vide
+> si !souvenir_echo
+> drapeau souvenir_echo etagere_lue
+> regarde -4.72,0.65 1.25 1.12
+*: Un petit cristal bleu, rapporté de la Grotte aux Échos.
+effy: Hé ho !
+*: Hé ho… Promis ?… Promis.
+belle: Génial. Maintenant, la chambre aussi répond.
+> fin
+> fin
+> si parle_pim
+> efface etagere_vide
+> si !souvenir_dessin
+> drapeau souvenir_dessin etagere_lue
+> regarde -4.72,1.15 1.25 1.12
+*: Un dessin du petit Pim. On y voit un gorille géant, une caisse de cailloux, et une toute petite Effy avec une très grande épée.
+effy: Il m'a fait six doigts.
+belle: C'est un Martien. Il a arrondi.
+> fin
+> fin
+> si vu:territoire_nids
+> efface etagere_vide
+> si !souvenir_plume
+> drapeau souvenir_plume etagere_lue
+> regarde -4.72,-0.35 1.25 1.66
+*: Une longue plume blanche. C'est celle du héron numéro vingt-sept.
+effy: Fox fait semblant de ne pas la regarder, quand il vient.
+belle: C'est le pollen.
+> fin
+> fin
+> si boss:commande
+> efface etagere_vide
+> si !souvenir_sherif
+> drapeau souvenir_sherif etagere_lue
+> regarde -4.72,0.15 1.25 1.66
+*: Une étoile de shérif, un peu cabossée. Au dos, quelqu'un a gravé : « Bois de l'eau. C'est un ordre. »
+effy: Je suis shérif adjointe !
+belle: Alors arrête le chien. Je trouverai un motif.
+> fin
+> fin
+> si carte1_ok
+> efface etagere_vide
+> si !souvenir_tasse
+> drapeau souvenir_tasse etagere_lue
+> regarde -4.72,0.65 1.25 1.66
+*: La tasse « Meilleur patron de l'univers ». Crados se l'était offerte lui-même.
+belle: J'ai essayé de la pousser de l'étagère. Deux fois. Elle est solide.
+> fin
+> fin
+> si crados_vaincu
+> efface etagere_vide
+> si !souvenir_couronne
+> drapeau souvenir_couronne etagere_lue
+> regarde -4.72,1.15 1.25 1.66
+*: La couronne de Crados. Elle est bien plus légère qu'elle n'en a l'air.
+effy: Il m'a dit qu'il n'en avait plus besoin.
+belle: Elle me va très bien. Je dis ça comme ça.
+> fin
+> fin
+> si etagere_vide
+> efface etagere_vide
+*: Une étagère toute neuve, et toute vide. Élodie a collé un petit mot : « Pour tes souvenirs d'aventure. »
+effy: Il va falloir en rapporter, alors !
+> sinon
+> si etagere_lue
+> efface etagere_lue
+> sinon
+*: L'étagère aux souvenirs. Chaque objet a son histoire.
+> choix La laisser tranquille | Tout regarder de nouveau
+> si choix=2
+> efface souvenir_noisette souvenir_ruban souvenir_echo souvenir_dessin souvenir_plume souvenir_sherif souvenir_tasse souvenir_couronne
+> scene etagere
+> fin
+> fin
+> fin
+
+@arrivee_chambre
+> si boss:bois !pose_noisette
+> drapeau pose_noisette souvenir_neuf
+> fin
+> si boss:chateau !pose_ruban
+> drapeau pose_ruban souvenir_neuf
+> fin
+> si boss:grotte !pose_echo
+> drapeau pose_echo souvenir_neuf
+> fin
+> si parle_pim !pose_dessin
+> drapeau pose_dessin souvenir_neuf
+> fin
+> si vu:territoire_nids !pose_plume
+> drapeau pose_plume souvenir_neuf
+> fin
+> si boss:commande !pose_sherif
+> drapeau pose_sherif souvenir_neuf
+> fin
+> si carte1_ok !pose_tasse
+> drapeau pose_tasse souvenir_neuf
+> fin
+> si crados_vaincu !pose_couronne
+> drapeau pose_couronne souvenir_neuf
+> fin
+> si souvenir_neuf
+> efface souvenir_neuf
+> attendre .6
+> regarde -4.72,.4 3.2 1.3
+> eclat -4.5,.4 ffe08a 40
+> son coffre
+*: Sur l'étagère, il y a quelque chose de nouveau.
+> fin

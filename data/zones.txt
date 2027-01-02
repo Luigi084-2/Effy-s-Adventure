@@ -13,6 +13,15 @@ apres maisonelodie cadeau
 sortie -3.3,2.3;90
 pnj belle belle -1.2,1.4 90 belle_dort Belle
 pnj deco_coussin objet:coussin -2.55,.55 0 rien Le coussin de Belle
+pnj etagere objet:invisible -4.25,.4 90 etagere L'étagère aux souvenirs
+pnj deco_s_noisette objet:souv_noisette -4.72,-0.35 90 rien La noisette du Grand Lapin si boss:bois
+pnj deco_s_ruban objet:souv_ruban -4.72,0.15 90 rien Le ruban de Dame Courant-d'Air si boss:chateau
+pnj deco_s_echo objet:souv_echo -4.72,0.65 90 rien Le cristal de la grotte si boss:grotte
+pnj deco_s_dessin objet:souv_dessin -4.72,1.15 90 rien Le dessin de Pim si parle_pim
+pnj deco_s_plume objet:souv_plume -4.72,-0.35 90 rien La plume du numéro vingt-sept si vu:territoire_nids
+pnj deco_s_sherif objet:souv_sherif -4.72,0.15 90 rien L'étoile de la shérif Rosa si boss:commande
+pnj deco_s_tasse objet:souv_tasse -4.72,0.65 90 rien Une tasse très modeste si carte1_ok
+pnj deco_s_couronne objet:souv_couronne -4.72,1.15 90 rien La couronne de Crados si crados_vaincu
 declencheur 2.5,-0.9 1.7 ordinateur si reveil !fin_histoire
 
 zone valclair

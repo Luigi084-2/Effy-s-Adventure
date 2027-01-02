@@ -1,5 +1,11 @@
 # Journal des versions
 
+## 0.6.0
+- La chambre d'Effy se remplit : une étagère aux souvenirs, où huit objets viennent se poser au fil de l'aventure, avec un mot d'Effy ou de Belle sur chacun
+- « Précédemment… » : en reprenant une partie, l'histoire est résumée en deux ou trois phrases, avec l'objectif en cours
+- Menu > Voyager : le nombre de coffres ouverts dans chaque lieu déjà visité, en vert quand tout est trouvé
+- Les parties en cours restent valables : les souvenirs déjà mérités attendent sur l'étagère
+
 ## 0.5.9
 - Objectifs en plusieurs parties : une liste à cocher s'affiche en haut à gauche, avec le compte et le lieu (les trois pièces du vaisseau, les réparations, les habitants de Luméria, les cartes d'accès, les générateurs…)
 - Tous les autres objectifs indiquent le lieu où aller et la dernière étape réussie

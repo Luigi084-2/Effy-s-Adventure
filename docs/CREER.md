@@ -70,6 +70,8 @@ wen|Voix lointaine: Le nom affiché peut être changé après la barre.
 Un *lieu* s'écrit `x,z`, `p:0.5`, `devant:2:30` (distance et angle devant Effy) ou `id:1.5:60` (autour de quelqu'un). Celui qui parle et ceux qui l'écoutent se tournent d'eux-mêmes. `--automate` signale les répliques dites par quelqu'un qu'on ne voit pas.
 | `stop` | Termine la scène |
 
+Résumés « Précédemment… » : `data/resumes.txt`, une ligne par chapitre (`numéro texte`). Souvenirs de la chambre : la scène `@etagere`, et les objets `deco_s_…` de la zone `chambre`.
+
 Maisons (`zones.txt`) : biomes `cuisine`, `salon` et `sejour`. `repos x,z` y pose un cristal de repos, et le modèle `objet:invisible` rend un meuble examinable.
 
 Scènes appelées toutes seules : `feu:01_nom` au repos près d'un cristal, et `apres_combat:mars` (ou une autre région) après certains combats. Leur première ligne peut être `> quand condition`.
