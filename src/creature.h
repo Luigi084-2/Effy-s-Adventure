@@ -10,7 +10,7 @@ struct Model {
     float l1 = 0, l2 = 0, hipY = 0, ankle = 0; bool sword = false, gun = false, ape = false, wings = false, cobra = false, tailSting = false, claws = false; float legSpan = 0, segLen = 0; int nseg = 0; vec3 headC; MeshData cpu; std::vector<u32> lod; int tex = 0, meshLow = -1; // lod : triangles allégés
 };
 struct Anim {
-    float assis = 0, assisV = 0; /* demandé, atteint */ float t = 0, phase = 0, speed = 0, spd = 0, walk = 0, blink = 0, nextBlink = 2; Act act = Act::None; float actT = 0, actLen = 1; float look = 0, lagX = 0, lagZ = 0, turn = 0, prevYaw = 0; bool armed = false, ready = false, talking = false, happy = false; int variant = 0; float hurt = 0; vec3 hop; bool hold = false; float climbSp = .27f, climbY = 1.17f; float climb = 0, climbPh = 0, still = 0, lookT = 0, nextLook = 1; int fid = 0; float fidT = -1, nextFid = 3;
+    float assis = 0, assisV = 0; /* demandé, atteint */ bool siege = false; /* dans un fauteuil, et non par terre */ float t = 0, phase = 0, speed = 0, spd = 0, walk = 0, blink = 0, nextBlink = 2; Act act = Act::None; float actT = 0, actLen = 1; float look = 0, lagX = 0, lagZ = 0, turn = 0, prevYaw = 0; bool armed = false, ready = false, talking = false, happy = false; int variant = 0; float hurt = 0; vec3 hop; bool hold = false; float climbSp = .27f, climbY = 1.17f; float climb = 0, climbPh = 0, still = 0, lookT = 0, nextLook = 1; int fid = 0; float fidT = -1, nextFid = 3;
     void play(Act a, float len, int var = 0) { act = a; actT = 0; actLen = len; variant = var; hold = false; }
     void update(const Model& m, float dt, float yaw);
 };

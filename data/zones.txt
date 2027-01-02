@@ -163,7 +163,9 @@ avant bois
 apres vieilleforet blaireau_vu
 arrivee arrivee_collines
 pnj meunier pnj:c p:0.40 90 meunier Le meunier Anselme
-pnj blaireau bete:blaireau p:0.86 200 blaireau Le vieux blaireau
+pnj blaireau bete:blaireau p:0.94:1.6 200 blaireau Le vieux blaireau
+pnj deco_ronces_g objet:ronces sortie:0:-1.5 0 rien Les ronces si !blaireau_vu
+pnj deco_ronces_d objet:ronces sortie:0:1.5 0 rien Les ronces si !blaireau_vu
 declencheur p:0.62 5 cristaux_noirs
 
 zone vieilleforet
@@ -181,6 +183,8 @@ avant collines
 apres installation inscription
 arrivee arrivee_vieilleforet
 declencheur p:0.90 6 inscription
+pnj barnabe pnj:q p:0.155:-2.9 90 boutique_amb1 Barnabé, le marchand ambulant
+pnj deco_charrette objet:charrette p:0.155:-4.6 90 rien La charrette de Barnabé
 
 zone installation
 nom Installation oubliée
@@ -217,6 +221,8 @@ apres chateau
 arrivee arrivee_marais
 pnj lucette pnj:b p:0.5 90 lucette Lucette, la pêcheuse
 declencheur p:0.93 5 piece_boussole
+pnj barnabe pnj:q p:0.155:-2.9 90 boutique_amb2 Barnabé, le marchand ambulant
+pnj deco_charrette objet:charrette p:0.155:-4.6 90 rien La charrette de Barnabé
 
 zone chateau
 nom Château des Courants d'Air
@@ -328,6 +334,8 @@ avant lumeria
 apres serres
 arrivee arrivee_rouille
 boss pincefer boss_pincefer
+pnj barnabe pnj:q p:0.155:-2.9 90 boutique_amb3 Barnabé, le marchand ambulant
+pnj deco_charrette objet:charrette p:0.155:-4.6 90 rien La charrette de Barnabé
 
 zone serres
 nom Serres Suspendues
@@ -395,6 +403,8 @@ avant cristal
 apres glace
 arrivee arrivee_ruines
 boss gardien boss_gardien
+pnj barnabe pnj:q p:0.35:-2.9 90 boutique_amb4 Barnabé, le marchand ambulant
+pnj deco_charrette objet:charrette p:0.35:-4.6 90 rien La charrette de Barnabé
 
 zone glace
 nom Mer de Glace
@@ -530,6 +540,8 @@ musique chine
 arrivee arrivee_fleuve
 pnj passeur pnj:f p:0.45 90 passeur Le passeur Yu
 declencheur p:0.75 5 territoire_terriers
+pnj barnabe pnj:q p:0.155:-2.9 90 boutique_amb5 Barnabé, le marchand ambulant
+pnj deco_charrette objet:charrette p:0.155:-4.6 90 rien La charrette de Barnabé
 
 zone lanternes
 nom Grotte des Mille Lanternes
@@ -595,6 +607,8 @@ apres muraille
 musique chine
 arrivee arrivee_neige
 declencheur p:0.5 5 bonhomme
+pnj barnabe pnj:q p:0.45:-2.9 90 boutique_amb6 Barnabé, le marchand ambulant
+pnj deco_charrette objet:charrette p:0.45:-4.6 90 rien La charrette de Barnabé
 
 zone muraille
 nom Muraille des Brumes
@@ -695,6 +709,8 @@ avant sel
 apres radar
 arrivee arrivee_canyon
 declencheur p:0.5 5 feu_de_camp
+pnj barnabe pnj:q p:0.155:-2.9 90 boutique_amb7 Barnabé, le marchand ambulant
+pnj deco_charrette objet:charrette p:0.155:-4.6 90 rien La charrette de Barnabé
 
 zone radar
 nom Relais Radar 7
@@ -972,6 +988,8 @@ apres controle
 musique nevada
 arrivee arrivee_casernes
 boss g_vol boss_g_vol
+pnj barnabe pnj:q p:0.155:-2.9 90 boutique_amb8 Barnabé, le marchand ambulant
+pnj deco_charrette objet:charrette p:0.155:-4.6 90 rien La charrette de Barnabé
 
 zone controle
 nom Forteresse : les salles de contrôle
@@ -1043,3 +1061,19 @@ boutique dusty Bazar de Hank
 vend sante2 sante3 pouvoir pouvoir2 antidote plume belle7 maurice7 vicky7 fox7 timeo7 aurora7 belle8 maurice8 vicky8 fox8 timeo8 aurora8 reveil hate force sagesse vitesse drain echo
 boutique abri Chez Bloup, sous les bombes
 vend sante2 sante3 pouvoir pouvoir2 antidote plume elixir belle8 maurice8 vicky8 fox8 timeo8 aurora8 reveil hate force sagesse vitesse garde vitalite esprit echo
+boutique amb1 La charrette de Barnabé
+vend sante pouvoir antidote plume belle2 timeo2 soin feu
+boutique amb2 La charrette de Barnabé
+vend sante sante2 pouvoir antidote plume belle2 timeo2 vicky2 soin glace foudre
+boutique amb3 La charrette de Barnabé
+vend sante sante2 pouvoir antidote plume belle3 timeo3 vicky3 soin glace foudre vent
+boutique amb4 La charrette de Barnabé
+vend sante sante2 pouvoir antidote plume belle4 timeo4 vicky4 soin feu terre vitalite esprit
+boutique amb5 La charrette de Barnabé
+vend sante sante2 pouvoir pouvoir2 antidote plume belle5 maurice5 vicky5 fox5 timeo5 aurora5 soin vent reveil barriere
+boutique amb6 La charrette de Barnabé
+vend sante2 pouvoir pouvoir2 antidote plume belle6 maurice6 vicky6 fox6 timeo6 aurora6 reveil hate garde
+boutique amb7 La charrette de Barnabé
+vend sante2 sante3 pouvoir pouvoir2 antidote plume belle7 maurice7 vicky7 fox7 timeo7 aurora7 reveil hate force sagesse vitesse
+boutique amb8 La charrette de Barnabé
+vend sante2 sante3 pouvoir2 antidote plume elixir belle8 maurice8 vicky8 fox8 timeo8 aurora8 reveil garde vitalite esprit echo

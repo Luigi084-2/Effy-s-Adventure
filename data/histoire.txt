@@ -261,7 +261,7 @@ effy: Il y a encore écrit « Ne pas ouvrir ». Trois fois.
 > fin
 
 @legende
-> pose jeannine assis .46
+> pose jeannine fauteuil
 > tourne jeannine effy
 > attendre .5
 jeannine: Quand ma propre grand-mère était petite, une étoile est tombée près de la forêt.
@@ -622,12 +622,27 @@ lison: Quand tu vois un cristal bleu qui flotte, approche-toi ! Il rend toutes l
 > si !tuto_combat_vu
 > drapeau tuto_combat_vu
 > chapitre 4 Les animaux ne sont plus eux-mêmes
+> apparait vus1 fou/ecureuil/0/62 devant:3.1:-16 ech 1.15
+> apparait vus2 fou/ecureuil/0/62 devant:3.4:17
+> attendre .8
+> son griffe
+> regarde vus1 3.4
+*: Deux écureuils barrent le chemin. Leurs yeux brillent d'une drôle de lumière violette. Ils ne clignent pas.
 belle: Il y a quelque chose qui cloche. Ces écureuils me regardent de travers. D'habitude, c'est moi qui regarde de travers.
+> anim effy donne
 effy: Bonjour ! Vous nous laissez passer ?
+> anim vus1 attaque
+> anim vus2 attaque
 belle: Ils ne répondent même pas. Si on les touche, on se bat. Chacun a une jauge de temps : quand la tienne est pleine, c'est ton tour.
 belle: Tu peux attaquer, lancer une technique ou de la magie, te soigner ou te défendre. Et l'autre jauge, la rose, c'est l'Élan. Pleine, on fait quelque chose de spectaculaire.
 effy: On ne leur fera pas de mal, hein ?
 belle: On va juste leur remettre les idées en place. Moi, on me fait ça avec un balai.
+> va vus1 devant:11:-45
+> va vus2 devant:11:40
+> regarde vus1 4
+*: Les deux écureuils filent dans les fourrés. Il y en a d'autres, plus loin sur le chemin.
+> disparait vus1
+> disparait vus2
 > objectif Traverse le Bois des Noisettes et découvre ce qu'ont les animaux.
 > fin
 
@@ -686,8 +701,8 @@ meunier: Encore un peu de brioche ? Allez, encore un peu de brioche.
 
 @cristaux_noirs
 > musique grotte
-> apparait cristaux objet:cristal_noir devant:2.2:15
-> regarde cristaux
+> apparait cristaux objet:cristal_noir devant:3.6:18
+> regarde cristaux 6.4
 *: Au bord du chemin, quelque chose dépasse de la terre : une grappe de cristaux, noirs comme la nuit, avec une lueur violette tout au fond.
 effy: Voilà les cailloux dont parlait Noisette. On dirait qu'ils… respirent.
 belle: Mes poils se dressent. Tous. Même ceux des pattes.
@@ -706,9 +721,27 @@ effy: Monsieur Blaireau, d'où viennent les cristaux noirs ?
 blaireau: De la vieille forêt. Trois nuits de suite, j'ai vu des lumières. Vertes, d'abord. Puis violettes. Et puis des choses sont sorties. Avec des pattes qui cliquettent.
 effy: Des choses qui cliquettent ?
 blaireau: Aucun animal ne cliquette, petite. Le passage est caché derrière les ronces. Je vais vous l'ouvrir. Mais moi, je n'y retourne pas.
-> son terre
+> noir
+> attendre .6
+> place effy sortie:6.4:-.6
+> place belle sortie:6.8:1.1
+> place blaireau sortie:3.6:0
+> clair
+> attendre .6
+> regarde sortie:0:0 6.6 1.9
+*: Au bout du chemin, un mur de ronces. Épais, noueux, et plein d'épines.
+> va blaireau sortie:1.5:0
+> attendre .9
 > anim blaireau attaque
-*: Le vieux blaireau écarte les ronces d'un coup d'épaule. Un sentier oublié s'enfonce sous les arbres.
+> son terre
+> tremble
+> eclat sortie:.6:0 5a9a44 50
+> glisse deco_ronces_g 2.7 1.3
+> glisse deco_ronces_d -2.7 1.3
+> attendre 1.3
+> va blaireau sortie:2.4:-2.4
+> regarde sortie:-.5:0 6.6 1.9
+*: Le vieux blaireau écarte les ronces d'un coup d'épaule. Derrière, un sentier oublié s'enfonce sous les arbres.
 > objectif Entre dans la vieille forêt par le passage du blaireau.
 > sinon
 blaireau: Faites attention. Et ne marchez pas sur les champignons, je les connais personnellement.
@@ -723,6 +756,17 @@ effy: Le chemin s'arrête dans les ronces. Le vieux blaireau doit savoir où il 
 > drapeau vieilleforet_vue
 > chapitre 5 Le secret de la vieille forêt
 effy: Papou avait raison : personne n'est venu ici depuis très longtemps.
+> apparait petitchampi objet:champi_pattes belle:2.6:150 ech 1.1
+> regarde belle 3.4 .45
+> va petitchampi belle:.75:172
+*: Derrière Belle, quelque chose de tout petit traverse le sentier. Sur la pointe des pattes.
+> son vent
+> eclat petitchampi fff0d0 14
+> anim belle coup
+> va petitchampi belle:3.4:-120
+*: Frrrt.
+> disparait petitchampi
+> attendre .5
 belle: Et je comprends pourquoi. Il fait sombre, c'est humide, et quelque chose m'a frôlé la queue. Je refuse de savoir quoi.
 > objectif Explore la vieille forêt jusqu'au bout du chemin.
 > fin
@@ -1485,8 +1529,8 @@ jardinier: Fais dodo, petite courgette, fais dodo, t'auras de l'eau…
 
 @echantillon1
 > son glace
-> apparait cristaux objet:cristal_noir devant:2 ech .8
-> regarde cristaux
+> apparait cristaux objet:cristal_noir devant:3 ech .8
+> regarde cristaux 5.6
 *: Sous une feuille large comme une table, un cristal noir bourdonne. Une seule note. Toujours la même.
 effy: Je le prends pour Vesta. Bien emballé. Avec deux chaussettes de Timéo.
 timeo: Hé ! Je me demandais où elles étaient !
@@ -3577,7 +3621,7 @@ belle: … J'ai dit ce que j'ai dit.
 belle: Et voilà. Sans même décoiffer une moustache.
 belle: Je note que personne n'a applaudi.
 effy: Ils ont l'air d'aller mieux, maintenant.
-effy: Désolée, les amis ! Rentrez chez vous !
+effy: Voilà, vous êtes guéris. Rentrez chez vous, les amis !
 timeo: J'ai fermé les yeux à la fin. Mais juste à la fin.
 timeo: Vous avez vu mon coup de bouclier ? Vous l'avez VU ?
 vicky: Encore ! On recommence ?
@@ -3888,3 +3932,93 @@ belle: Je plaide coupable. De ce que vous voulez.
 belle: Enfin. Quelqu'un a fini le bestiaire, et quelqu'un a compris.
 effy: Tu pleures ?
 belle: C'est le pollen.
+
+# ---------- Barnabé, le marchand ambulant
+@boutique_amb1
+> si !vu_amb1
+> drapeau vu_amb1
+barnabe: Entrez, entrez ! Enfin, restez dehors, il n'y a pas de dedans. Barnabé, marchand ambulant. J'étais là avant vous.
+effy: Comment vous avez fait pour traverser les ronces ?
+barnabe: Quelles ronces ?
+> sinon
+barnabe: Faites comme chez vous. Ne touchez pas aux roues.
+> fin
+> boutique amb1
+
+@boutique_amb2
+> si !vu_amb2
+> drapeau vu_amb2
+barnabe: Tiens, encore vous ! J'ai mis les fioles au sec. C'est le seul endroit sec du marais.
+effy: On vient de vous quitter dans la forêt !
+barnabe: Et vous voilà. Le monde est petit.
+> sinon
+barnabe: Faites comme chez vous. Ne touchez pas aux roues.
+> fin
+> boutique amb2
+
+@boutique_amb3
+> si !vu_amb3
+> drapeau vu_amb3
+barnabe: Ah ! Mes meilleurs clients ! Le sable, c'est mauvais pour les roues, mais excellent pour les affaires.
+effy: Barnabé ?! On est sur MARS !
+barnabe: Je sais. J'ai pris à gauche.
+> sinon
+barnabe: Faites comme chez vous. Ne touchez pas aux roues.
+> fin
+> boutique amb3
+
+@boutique_amb4
+> si !vu_amb4
+> drapeau vu_amb4
+barnabe: Un gros robot très poli m'a dit bonjour. Je lui ai vendu de l'huile.
+effy: Vous êtes venu comment, cette fois ?
+barnabe: À pied. Pourquoi, on peut venir autrement ?
+> sinon
+barnabe: Faites comme chez vous. Ne touchez pas aux roues.
+> fin
+> boutique amb4
+
+@boutique_amb5
+> si !vu_amb5
+> drapeau vu_amb5
+barnabe: Bienvenue, bienvenue ! Les lucioles éclairent la marchandise. C'est gratuit, j'apprécie.
+effy: Il y avait une muraille, des bambous et un océan…
+barnabe: Oui, j'ai trouvé ça un peu long aussi.
+> sinon
+barnabe: Faites comme chez vous. Ne touchez pas aux roues.
+> fin
+> boutique amb5
+
+@boutique_amb6
+> si !vu_amb6
+> drapeau vu_amb6
+barnabe: Regardez ces traces dans la neige ! Ce sont les vôtres. Moi, je n'en laisse pas.
+effy: Ça, ça fait un peu peur.
+barnabe: Un client sur deux me le dit.
+> sinon
+barnabe: Faites comme chez vous. Ne touchez pas aux roues.
+> fin
+> boutique amb6
+
+@boutique_amb7
+> si !vu_amb7
+> drapeau vu_amb7
+barnabe: Il fait chaud, hein ? J'ai de quoi boire, j'ai de quoi taper. L'essentiel.
+effy: Belle, tu crois que c'est un fantôme ?
+barnabe: Un fantôme ne rend pas la monnaie, mademoiselle.
+> sinon
+barnabe: Faites comme chez vous. Ne touchez pas aux roues.
+> fin
+> boutique amb7
+
+@boutique_amb8
+> si !vu_amb8
+> drapeau vu_amb8
+barnabe: Les soldats n'achètent jamais rien. Aucune conversation, aucun goût. Ah, vous voilà !
+effy: Vous avez une boutique DANS la forteresse de Crados ?
+barnabe: Le loyer est très raisonnable.
+> sinon
+barnabe: Faites comme chez vous. Ne touchez pas aux roues.
+> fin
+> boutique amb8
+

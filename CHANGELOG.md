@@ -1,5 +1,16 @@
 # Journal des versions
 
+## 0.6.2
+- Barnabé, le marchand ambulant : sa charrette vous attend dans huit lieux, de la vieille forêt jusqu'à la forteresse de Crados
+- Au début de chaque combat, Belle donne son avis sur la créature
+- Après la victoire, l'éclat noir se brise et les animaux repartent, guéris
+- Scènes montrées à l'écran : les écureuils qui barrent le chemin, le blaireau qui ouvre le mur de ronces, et ce qui a frôlé la queue de Belle
+- Techniques et Élans d'Effy, Maurice et Aurora : on voit maintenant aussi la créature touchée
+- Mamie Jeannine est assise pour de bon dans son fauteuil, et porte un pantalon noir
+- Les cristaux noirs sont vraiment noirs, avec une lueur violette au pied
+- Corrigé : Effy ne disparaît plus pendant les dialogues ; la caméra évite les rochers et ne se colle plus aux objets
+- Les parties en cours restent valables
+
 ## 0.6.1
 - Trois maisons où entrer dans les villes : le laboratoire de Vesta (elle analyse les créatures vaincues, et leur faiblesse s'affiche en combat), l'atelier de Lan (un thé qui aide pendant trois combats) et le bureau de la shérif Rosa (huit avis de recherche, avec des primes)
 - Bestiaire vivant : chaque créature tourne en 3D sur le coussin de Belle, qui donne son avis sur les 84. Récompenses à 25, 50 et 84 créatures
